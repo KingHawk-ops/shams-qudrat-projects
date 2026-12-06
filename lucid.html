@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوسِد إير | LUCID AIR — الفخامة تُعاد كتابتها بالكهرباء</title>
+<meta name="description" content="لوسِد إير جراند تورينج: 819 حصان، مدى 824 كم، 0-100 في 3 ثوانٍ. تجربة عرض سينمائية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@200;300;400;500;600;700&family=Tajawal:wght@300;400;500;700&family=Marcellus&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050507;
+  --bg2:#0a0a10;
+  --panel:rgba(255,255,255,.028);
+  --line:rgba(212,175,110,.16);
+  --gold:#d4af6e;
+  --gold2:#e9cf9a;
+  --gold-dim:#8a744d;
+  --txt:#f2efe9;
+  --txt-dim:#9b978e;
+  --serif:'Marcellus',serif;
+  --ar:'Noto Kufi Arabic',sans-serif;
+  --ar2:'Tajawal',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:var(--ar);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.9;
+}
+::selection{background:var(--gold);color:#0a0a0a}
+.en{font-family:var(--serif);letter-spacing:.35em}
+.en2{font-family:'Cormorant Garamond',serif}
+
+/* ---------- preloader ---------- */
+#loader{
+  position:fixed;inset:0;background:var(--bg);z-index:1000;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:26px;
+  transition:opacity 1s ease,visibility 1s;
+}
+#loader.done{opacity:0;visibility:hidden}
+#loader .word{
+  font-family:var(--serif);font-size:clamp(26px,4vw,44px);letter-spacing:.55em;color:var(--gold);
+  padding-inline-start:.55em;
+}
+#loader .word span{display:inline-block;opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+#loader .bar{width:180px;height:1px;background:rgba(255,255,255,.1);overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:var(--gold);animation:fill 1.3s ease forwards .2s}
+@keyframes fill{to{width:100%}}
+#loader{background:#000}
+#loader .lb{position:absolute;left:0;right:0;height:9vh;background:#000;z-index:2;transition:transform 1.1s cubic-bezier(.7,0,.3,1)}
+#loader .lb-t{top:0;border-bottom:1px solid rgba(212,175,110,.18)}
+#loader .lb-b{bottom:0;border-top:1px solid rgba(212,175,110,.18)}
+#loader.done .lb-t{transform:translateY(-102%)}
+#loader.done .lb-b{transform:translateY(102%)}
+.cine{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;z-index:3}
+.cine-line{position:absolute;width:100%;text-align:center;font-size:clamp(17px,2.4vw,26px);color:#cfc6b0;letter-spacing:.14em;font-weight:300;opacity:0;transition:opacity .9s ease}
+.cine-line.on{opacity:1}
+.cine-title{position:absolute;width:100%;text-align:center;font-family:var(--serif);font-size:clamp(42px,8.5vw,116px);letter-spacing:.22em;padding-inline-start:.22em;opacity:0;transition:opacity 1.4s ease,letter-spacing 2.4s ease;background:linear-gradient(180deg,#fff,#d4af6e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cine-title.on{opacity:1;letter-spacing:.4em;padding-inline-start:.4em}
+.cine-sub{position:absolute;width:100%;text-align:center;top:calc(50% + clamp(48px,7vw,90px));font-size:clamp(20px,3vw,32px);color:var(--gold2);font-weight:200;letter-spacing:.2em;opacity:0;transition:opacity 1.2s ease}
+.cine-sub.on{opacity:1}
+.cine-skip{position:absolute;bottom:calc(9vh + 22px);left:50%;transform:translateX(-50%);z-index:4;background:none;border:1px solid rgba(255,255,255,.22);color:#9a937f;font-family:inherit;font-size:13px;padding:9px 26px;border-radius:999px;cursor:pointer;transition:color .3s,border-color .3s}
+.cine-skip:hover{color:#fff;border-color:rgba(255,255,255,.5)}
+#loader.done .cine-skip{display:none}
+
+/* ---------- progress + header ---------- */
+#progress{position:fixed;top:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold2),var(--gold));width:0;z-index:200}
+header{
+  position:fixed;top:0;right:0;left:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px clamp(20px,5vw,64px);
+  transition:background .5s,backdrop-filter .5s,padding .5s,border-color .5s;
+  border-bottom:1px solid transparent;
+}
+header.scrolled{background:rgba(5,5,7,.72);backdrop-filter:blur(18px);padding:13px clamp(20px,5vw,64px);border-color:rgba(255,255,255,.05)}
+.logo{font-family:var(--serif);font-size:19px;letter-spacing:.5em;color:var(--txt);text-decoration:none;padding-inline-start:.5em}
+.logo em{font-style:normal;color:var(--gold)}
+nav{display:flex;gap:clamp(14px,3vw,38px)}
+nav a{color:var(--txt-dim);text-decoration:none;font-size:13.5px;font-weight:400;transition:color .3s;position:relative}
+nav a::after{content:"";position:absolute;bottom:-6px;right:0;width:0;height:1px;background:var(--gold);transition:width .35s}
+nav a:hover{color:var(--gold2)}
+nav a:hover::after{width:100%}
+@media(max-width:720px){nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,5,7,.62),rgba(5,5,7,.3) 38%,rgba(5,5,7,.55) 72%,var(--bg) 100%)}
+#dust{position:absolute;inset:0;z-index:2}
+.hero-glow{
+  position:absolute;left:50%;bottom:-12%;transform:translateX(-50%);
+  width:130vw;height:60vh;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(212,175,110,.14),rgba(212,175,110,.04) 40%,transparent 70%);
+}
+.hero-content{position:relative;z-index:3;text-align:center;padding:44px 20px 0}
+.kicker{
+  font-family:var(--serif);font-size:clamp(11px,1.4vw,14px);letter-spacing:.6em;color:var(--gold);
+  text-transform:uppercase;padding-inline-start:.6em;margin-bottom:26px;direction:ltr;
+}
+@media(max-width:560px){.kicker{letter-spacing:.28em;font-size:10px;padding-inline-start:.28em}}
+.hero h1{
+  font-size:clamp(46px,9.5vw,128px);font-weight:200;line-height:1.15;letter-spacing:.01em;
+  background:linear-gradient(180deg,#fff 30%,#b9b2a4 75%,#6e675a);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero h1 b{font-weight:600}
+.hero .sub{
+  margin-top:16px;font-size:clamp(15px,2vw,21px);color:var(--txt-dim);font-weight:300;max-width:640px;margin-inline:auto;
+}
+.hero .sub .gt{color:var(--gold2);font-weight:500}
+.hero-cta{margin-top:32px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  font-family:var(--ar);font-size:14px;font-weight:500;padding:14px 38px;border-radius:60px;
+  transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s,background .35s,color .35s;
+}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171205;box-shadow:0 8px 32px -8px rgba(212,175,110,.45)}
+.btn.gold:hover{transform:translateY(-3px);box-shadow:0 16px 44px -8px rgba(212,175,110,.55)}
+.btn.ghost{border:1px solid rgba(255,255,255,.18);color:var(--txt)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold2);transform:translateY(-3px)}
+.hero-car{position:relative;z-index:2;width:min(1080px,94vw);margin-top:1vh}
+.hero-car svg{width:100%;height:auto;display:block;overflow:visible}
+.scroll-cue{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--txt-dim);font-size:11.5px;letter-spacing:.2em;
+}
+.scroll-cue .line{width:1px;height:44px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+.scroll-cue .line::after{content:"";position:absolute;top:-40%;left:0;width:100%;height:40%;background:var(--gold);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{to{top:110%}}
+.streaks{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.streak{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(233,207,154,.5),transparent);animation:streak linear infinite;opacity:0}
+@keyframes streak{0%{transform:translateX(-30vw);opacity:0}8%{opacity:.8}60%{opacity:.25}100%{transform:translateX(130vw);opacity:0}}
+
+/* ---------- marquee ---------- */
+.marquee{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:20px 0;overflow:hidden;white-space:nowrap;position:relative;background:var(--bg2);
+}
+.marquee .track{display:inline-flex;gap:0;animation:mq 36s linear infinite}
+.marquee span{
+  font-family:var(--serif);font-size:clamp(15px,2vw,22px);letter-spacing:.45em;color:var(--gold-dim);
+  padding:0 34px;text-transform:uppercase;direction:ltr;unicode-bidi:isolate;
+}
+.marquee span i{font-style:normal;color:var(--gold);padding:0 6px}
+@keyframes mq{to{transform:translateX(50%)}}
+
+/* ---------- sections common ---------- */
+section{position:relative;padding:clamp(90px,12vh,150px) clamp(20px,6vw,80px)}
+.wrap{max-width:1220px;margin:0 auto;position:relative}
+.sec-head{margin-bottom:clamp(44px,7vh,80px)}
+.sec-head .no{font-family:var(--serif);color:var(--gold-dim);font-size:13px;letter-spacing:.5em;direction:ltr;text-align:right}
+.sec-head h2{font-size:clamp(30px,4.6vw,56px);font-weight:300;margin-top:14px;line-height:1.5}
+.sec-head h2 b{color:var(--gold2);font-weight:500}
+.sec-head p{color:var(--txt-dim);max-width:560px;margin-top:16px;font-size:15.5px;font-weight:300}
+
+.reveal{opacity:0;transform:translateY(46px);transition:opacity 1s cubic-bezier(.2,.7,.3,1),transform 1s cubic-bezier(.2,.7,.3,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- stats ---------- */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);border-radius:22px;overflow:hidden}
+.stat{background:var(--bg2);padding:clamp(28px,4vw,52px) 20px;text-align:center;position:relative;transition:background .5s}
+.stat:hover{background:#0e0d13}
+.stat .num{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(44px,6vw,76px);font-weight:300;color:var(--txt);line-height:1.2;direction:ltr;
+}
+.stat .num small{font-size:.42em;color:var(--gold);letter-spacing:.08em}
+.stat .lbl{margin-top:10px;color:var(--txt-dim);font-size:13.5px;font-weight:300}
+@media(max-width:820px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+
+section>.wrap,section>.container{position:relative;z-index:1}
+
+/* ---------- the scroll road ---------- */
+#road{position:fixed;top:0;bottom:0;right:16px;width:56px;z-index:60;pointer-events:none}
+.road-line{
+  position:absolute;top:5vh;bottom:5vh;left:50%;width:2px;transform:translateX(-50%);
+  background:rgba(255,255,255,.07);border-radius:2px;
+}
+.road-fill{
+  position:absolute;top:0;left:0;width:100%;height:0;border-radius:2px;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 0 10px rgba(212,175,110,.5);
+}
+.road-stop{
+  position:absolute;left:50%;width:7px;height:7px;border-radius:50%;transform:translate(-50%,-3px);
+  background:#3a352c;border:1px solid rgba(212,175,110,.4);
+}
+#roadCar{
+  position:absolute;left:50%;top:5vh;width:74px;transform:translateX(-50%) rotate(-90deg);
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.7));
+}
+@media(max-width:720px){
+  #road{right:2px;width:34px}
+  #roadCar{width:44px}
+}
+
+/* ---------- watermarks ---------- */
+.wm{
+  position:absolute;top:34px;left:50%;transform:translateX(-50%);z-index:0;
+  font-size:clamp(72px,17vw,260px);font-weight:700;line-height:1;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:1px rgba(212,175,110,.09);pointer-events:none;
+}
+
+.compare .wm{top:auto;bottom:26px}
+/* ---------- slanted edges ---------- */
+.trims{clip-path:polygon(0 2.5vw,100% 0,100% 100%,0 100%);padding-top:calc(2.5vw + clamp(70px,9vh,120px))}
+.compare{clip-path:polygon(0 0,100% 2.5vw,100% 100%,0 100%);padding-top:calc(2.5vw + clamp(70px,9vh,120px))}
+
+/* ---------- launch ---------- */
+.launch{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#050507;text-align:center}
+#launchCv{position:absolute;inset:0;width:100%;height:100%}
+.launch-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 62%,transparent 34%,rgba(5,5,7,.72) 100%);pointer-events:none}
+.launch-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:40px;min-height:100vh}
+.launch-inner .sec-head{margin-bottom:6px}
+.speedo{margin-top:6px}
+.speedo-num{direction:ltr;font-family:'Cormorant Garamond',serif;font-size:clamp(64px,11vw,120px);line-height:1;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.speedo-num small{font-size:18px;color:var(--gold);font-family:var(--ar);margin-inline-start:8px}
+.speedo-mark{margin-top:8px;color:var(--gold2);font-size:15px;min-height:22px;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.launch-btn{margin-top:16px}
+
+/* ---------- range / charging ---------- */
+.range-sec{background:linear-gradient(180deg,var(--bg) 0%,#0b0a12 50%,var(--bg) 100%)}
+.range-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,90px);align-items:center}
+@media(max-width:900px){.range-grid{grid-template-columns:1fr}}
+.batt{
+  border:1px solid rgba(255,255,255,.14);border-radius:14px;height:64px;position:relative;padding:6px;
+}
+.batt::after{content:"";position:absolute;left:-14px;top:50%;transform:translateY(-50%);width:8px;height:26px;background:rgba(255,255,255,.14);border-radius:4px 0 0 4px}
+.batt .fill{
+  height:100%;width:0;border-radius:8px;
+  background:linear-gradient(90deg,#5f4e2c,var(--gold) 60%,var(--gold2));
+  box-shadow:0 0 34px rgba(212,175,110,.35);
+  transition:width 2.4s cubic-bezier(.25,.8,.25,1);
+}
+.batt .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:24px;color:#fff;mix-blend-mode:difference;letter-spacing:.1em;direction:ltr}
+.range-scale{display:flex;justify-content:space-between;margin-top:12px;color:var(--txt-dim);font-size:12px;direction:ltr;font-family:'Cormorant Garamond',serif;letter-spacing:.1em}
+.charge-cards{display:grid;gap:14px;margin-top:8px}
+.charge-card{
+  display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:18px;
+  background:var(--panel);border:1px solid rgba(255,255,255,.06);transition:transform .4s,border-color .4s;
+}
+.charge-card:hover{transform:translateX(-6px);border-color:var(--line)}
+.charge-card .ic{
+  width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);color:var(--gold);
+}
+.charge-card h4{font-size:15px;font-weight:500}
+.charge-card p{font-size:13px;color:var(--txt-dim);font-weight:300}
+.big-figure{direction:ltr;text-align:left}
+.big-figure .v{font-family:'Cormorant Garamond',serif;font-size:clamp(64px,9vw,120px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(233,207,154,.7)}
+.big-figure .v b{color:var(--gold2);-webkit-text-stroke:0;font-weight:400}
+.big-figure .u{color:var(--txt-dim);font-size:14px;margin-top:8px}
+@media(max-width:900px){.big-figure{text-align:right}}
+
+/* ---------- aero / design ---------- */
+.aero{overflow:hidden}
+#wind{position:absolute;inset:0;opacity:.5;pointer-events:none}
+.aero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px);align-items:center;position:relative}
+@media(max-width:900px){.aero-grid{grid-template-columns:1fr}}
+.cd-figure{position:relative;text-align:center}
+.cd-figure .cd{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(110px,16vw,220px);line-height:1;direction:ltr;
+  background:linear-gradient(180deg,#fff,#d4af6e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.cd-figure .cap{color:var(--txt-dim);font-size:14px;margin-top:6px}
+.design-list{display:grid;gap:0}
+.d-item{display:flex;gap:22px;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.d-item:last-child{border-bottom:none}
+.d-item .n{font-family:var(--serif);color:var(--gold-dim);font-size:14px;padding-top:4px;min-width:34px}
+.d-item h4{font-size:17px;font-weight:500;margin-bottom:6px}
+.d-item p{font-size:13.5px;color:var(--txt-dim);font-weight:300}
+
+/* ---------- grain ---------- */
+#grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+
+/* ---------- colors ---------- */
+.colors{background:var(--bg2)}
+.color-stage{max-width:980px;margin:0 auto;text-align:center}
+.color-stage svg{width:100%;height:auto;display:block;overflow:visible}
+.color-name{margin-top:26px;font-size:22px;font-weight:500}
+.color-name small{display:block;font-family:var(--serif);font-size:12px;letter-spacing:.4em;color:var(--gold-dim);margin-top:6px;direction:ltr}
+.dots{display:flex;gap:16px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+stop{transition:stop-color .7s ease}
+.dot{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.15);cursor:pointer;transition:transform .3s,border-color .3s,box-shadow .3s;padding:0}
+.dot:hover{transform:scale(1.12)}
+.dot.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,110,.25);transform:scale(1.12)}
+
+/* ---------- trims (light, lucid compare style) ---------- */
+.trims{background:#ebe9e4;color:#17150f}
+.trims .sec-head h2{color:#17150f}
+.trims .sec-head p{color:#5c594f}
+.trim-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1080px){.trim-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.trim-grid{grid-template-columns:1fr}}
+.trim{
+  position:relative;border-radius:22px;padding:28px 24px 30px;cursor:default;
+  background:#f6f5f2;border:1px solid rgba(0,0,0,.07);
+  transition:transform .5s cubic-bezier(.2,.7,.3,1),border-color .5s,box-shadow .5s;
+  transform-style:preserve-3d;will-change:transform;
+}
+.trim:hover{border-color:rgba(160,125,60,.5);box-shadow:0 30px 60px -30px rgba(60,45,15,.35)}
+.trim.star{
+  background:linear-gradient(170deg,#fdf6e7,#f6f5f2 60%);
+  border:1px solid rgba(180,140,70,.6);
+}
+.trim .badge{
+  position:absolute;top:-12px;right:24px;background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:#171205;font-size:11px;font-weight:700;padding:5px 16px;border-radius:40px;letter-spacing:.05em;
+}
+.trim .jelly{width:100%;height:auto;display:block;margin:2px auto 12px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.18))}
+.trim .name{font-family:var(--serif);font-size:15px;letter-spacing:.28em;color:#17150f;text-transform:uppercase}
+.trim .arname{color:#7a7668;font-size:13px;margin-top:4px}
+.trim .hp{font-family:'Cormorant Garamond',serif;font-size:52px;margin-top:18px;direction:ltr;text-align:right;line-height:1;color:#17150f}
+.trim .hp small{font-size:14px;color:#a07d3c;font-family:var(--ar)}
+.trim .specs{list-style:none;margin-top:18px;display:grid;gap:9px}
+.trim .specs li{display:flex;justify-content:space-between;font-size:13px;color:#6d695c;border-bottom:1px dashed rgba(0,0,0,.12);padding-bottom:8px}
+.trim .specs li b{color:#17150f;font-weight:600;direction:ltr}
+.trim .price{margin-top:20px;font-size:13px;color:#6d695c}
+.trim .price b{display:block;font-family:'Cormorant Garamond',serif;font-size:26px;color:#8a6a2a;font-weight:600;direction:ltr;text-align:right}
+
+/* ---------- compare ---------- */
+.compare{background:var(--bg2)}
+.cmp-bars{display:grid;gap:26px;margin-top:14px}
+.cmp-row{display:grid;grid-template-columns:230px 1fr 90px;align-items:center;gap:18px}
+@media(max-width:720px){.cmp-row{grid-template-columns:120px 1fr 70px;gap:10px}}
+.cmp-row .who{font-size:14px;color:var(--txt-dim)}
+.cmp-row .who b{display:block;color:var(--txt);font-weight:600;direction:ltr;text-align:right;unicode-bidi:plaintext}
+.cmp-row .track{position:relative;height:34px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.cmp-row .fill{
+  position:relative;height:100%;width:0;border-radius:10px;direction:ltr;margin-right:auto;
+  background:linear-gradient(90deg,rgba(120,116,104,.35),rgba(120,116,104,.7));
+  transition:width 1.6s cubic-bezier(.2,.7,.2,1);
+}
+.cmp-row.me .who b{color:var(--gold2)}
+.cmp-row.me .fill{background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 24px rgba(212,175,110,.35)}
+.cmp-row .racer{
+  position:absolute;top:-13px;right:-26px;width:78px;height:auto;transform:scaleX(-1);
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.6));animation:bob 1.1s ease-in-out infinite alternate;
+}
+@keyframes bob{from{translate:0 0}to{translate:0 -3px}}
+.cmp-row .val{direction:ltr;text-align:left;font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--txt-dim)}
+.cmp-row.me .val{color:var(--gold2)}
+.cmp-note{margin-top:22px;font-size:12px;color:var(--txt-dim)}
+
+/* ---------- banner ---------- */
+.banner{position:relative;height:82vh;min-height:420px;overflow:hidden;padding:0}
+.banner .bimg{
+  position:absolute;inset:-12% 0;background:url('gt-02.webp') center/cover no-repeat;
+  animation:kb 26s ease-in-out infinite alternate;
+}
+@keyframes kb{from{transform:scale(1) translateY(0)}to{transform:scale(1.12) translateY(2.5%)}}
+.banner .bcap{
+  position:absolute;bottom:34px;right:clamp(20px,6vw,80px);z-index:2;
+  font-family:var(--serif);letter-spacing:.5em;font-size:clamp(12px,1.6vw,16px);color:#fff;
+  text-shadow:0 2px 20px rgba(0,0,0,.6);direction:ltr;
+}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,transparent 18%,transparent 78%,var(--bg) 100%)}
+
+/* ---------- interior ---------- */
+.interior-photo{margin-bottom:20px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.interior-photo img{width:100%;display:block;aspect-ratio:2/1;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.3,1)}
+.interior-photo:hover img{transform:scale(1.04)}
+.interior-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.interior-grid{grid-template-columns:1fr}}
+.glass-card{
+  position:relative;border-radius:22px;overflow:hidden;padding:38px 30px;min-height:230px;
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.07);
+  display:flex;flex-direction:column;justify-content:flex-end;gap:8px;
+  transition:transform .5s,border-color .5s;
+}
+.glass-card:hover{transform:translateY(-6px);border-color:var(--line)}
+.glass-card .big{font-family:'Cormorant Garamond',serif;font-size:46px;color:var(--gold2);direction:ltr;text-align:right;line-height:1}
+.glass-card .big small{font-size:16px;color:var(--gold)}
+.glass-card h4{font-size:16.5px;font-weight:500}
+.glass-card p{font-size:13px;color:var(--txt-dim);font-weight:300}
+.glass-card.dd-card{background:linear-gradient(180deg,rgba(5,5,7,.25),rgba(5,5,7,.78)),url('gt-04.webp') center/cover}
+.glass-card::before{
+  content:"";position:absolute;top:-60%;right:-30%;width:70%;height:180%;transform:rotate(20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);transition:right 1.2s ease;
+}
+.glass-card:hover::before{right:130%}
+
+.gtk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.gtk-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.gtk-grid{grid-template-columns:1fr}}
+
+/* ---------- ksa ---------- */
+.ksa{
+  text-align:center;background:
+  radial-gradient(ellipse 60% 55% at 50% 110%,rgba(212,175,110,.12),transparent 70%),var(--bg);
+}
+.ksa .flag-line{font-family:var(--serif);letter-spacing:.55em;color:var(--gold-dim);font-size:12px;padding-inline-start:.55em}
+.ksa h3{font-size:clamp(26px,4vw,44px);font-weight:300;margin-top:22px;line-height:1.8}
+.ksa h3 b{color:var(--gold2);font-weight:500}
+.journey{margin-top:44px;display:flex;align-items:stretch;justify-content:center;gap:10px;flex-wrap:wrap}
+.chapter{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;
+  padding:22px 20px;width:180px;text-align:center;
+}
+.chapter .ch-no{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--gold);line-height:1}
+.chapter h5{margin-top:10px;font-size:15px;font-weight:700}
+.chapter p{margin-top:6px;font-size:12px;color:var(--txt-dim)}
+.ch-arrow{align-self:center;color:var(--gold-dim);font-size:18px}
+@media(max-width:860px){.ch-arrow{transform:rotate(-90deg)}}
+.ksa p{color:var(--txt-dim);max-width:620px;margin:20px auto 0;font-size:15px;font-weight:300}
+
+.factory{
+  position:relative;height:72vh;min-height:440px;border-radius:24px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);margin-top:44px;
+}
+#factCv{position:absolute;inset:0;width:100%;height:100%;background:#08080b}
+.fact-cap{
+  position:absolute;bottom:86px;width:100%;text-align:center;font-size:clamp(18px,3vw,30px);
+  color:var(--gold2);text-shadow:0 2px 20px #000;transition:opacity .5s;pointer-events:none;
+}
+.fact-btn{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3}
+
+#road{transition:opacity .5s}
+/* ---------- THE FILM ---------- */
+.film{position:relative;height:720vh;margin-inline:calc(-1 * clamp(20px,6vw,80px));margin-top:60px}
+.film-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#050508}
+#filmCv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.film-cap{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-size:clamp(19px,2.6vw,30px);color:#efe9db;text-shadow:0 2px 24px rgba(0,0,0,.85);opacity:0;transition:opacity .6s;padding:0 22px;font-weight:300;pointer-events:none;z-index:2}
+.film-cap.on{opacity:1}
+.film-cap.big{font-size:clamp(34px,6vw,74px);font-weight:700;color:var(--gold2);text-shadow:0 4px 40px rgba(0,0,0,.9)}
+.film-ch{position:absolute;top:calc(9% + 16px);right:6vw;z-index:2;text-align:right;pointer-events:none}
+#filmChT{display:block;font-size:12.5px;letter-spacing:.3em;color:var(--gold-dim);font-weight:500}
+#filmBar{display:block;height:1px;background:linear-gradient(90deg,var(--gold2),var(--gold));width:0;margin-top:9px;transition:width .25s linear}
+.film-hint{position:absolute;bottom:12%;width:100%;text-align:center;color:var(--txt-dim);font-size:14px;animation:hintbob 1.7s ease-in-out infinite;transition:opacity .6s;z-index:2;pointer-events:none}
+.film-hint.off{opacity:0}
+@keyframes hintbob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.film-credit{position:absolute;bottom:1.4%;left:2.2%;z-index:2;font-size:11px;color:rgba(255,255,255,.34);letter-spacing:.04em;pointer-events:none}
+.film-end{position:absolute;top:15%;left:50%;transform:translateX(-50%);z-index:2;max-width:min(600px,86%);text-align:center;opacity:0;transition:opacity 1.2s ease;pointer-events:none;background:rgba(5,5,10,.55);backdrop-filter:blur(6px);border:1px solid rgba(212,175,110,.18);border-radius:16px;padding:16px 22px}
+.film-end.on{opacity:1}
+.film-end .fe-t{font-family:var(--serif);letter-spacing:.4em;font-size:12px;color:var(--gold);margin-bottom:8px}
+.film-end p{font-size:13px;line-height:2;color:#d8d2c2;font-weight:300;margin:0}
+.film-end .fe-s{margin-top:10px;font-size:11px;color:var(--gold-dim);direction:ltr}
+
+/* ---------- finale ---------- */
+.finale{min-height:88svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}
+.finale .glow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:90vw;height:70vh;background:radial-gradient(ellipse,rgba(212,175,110,.1),transparent 65%);pointer-events:none}
+.finale h2{
+  font-family:var(--serif);font-size:clamp(44px,9vw,120px);letter-spacing:.3em;padding-inline-start:.3em;
+  background:linear-gradient(180deg,#fff,#6e675a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.finale .ar{margin-top:18px;font-size:clamp(18px,2.6vw,28px);font-weight:200;color:var(--txt-dim)}
+.finale .price-line{margin-top:34px;color:var(--txt-dim);font-size:14px}
+.finale .price-line b{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--gold2);font-weight:400;direction:ltr;display:inline-block}
+footer{
+  border-top:1px solid rgba(255,255,255,.06);padding:44px clamp(20px,6vw,80px);
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;
+  color:var(--txt-dim);font-size:12.5px;font-weight:300;
+}
+footer .f-logo{font-family:var(--serif);letter-spacing:.4em;color:var(--txt)}
+footer .src{max-width:520px;line-height:2}
+footer .src b{color:var(--gold-dim);font-weight:500}
+footer .src a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotted rgba(212,175,110,.4)}
+
+/* Shams platform credit treatment */
+.credit-foot{margin-top:10px;padding:10px 0 0;border-top:1px solid rgba(212,175,110,.18);text-align:center;color:var(--gold-dim);font-family:var(--ar2);font-size:13px;font-weight:400;letter-spacing:.02em}
+
+/* Shams X full-credit watermark style */
+.watermark-pattern{position:fixed;inset:0;z-index:90;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22260%22%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20transform%3D%22rotate(-25%20230%20130)%22%20font-family%3D%22Tajawal%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%20fill%3D%22%23ffb020%22%20fill-opacity%3D%220.10%22%3E%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%20%D9%88%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%3A%20%D8%A8%D8%AA%D8%A7%D9%84%20%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D9%86%D9%8A%20%E2%80%94%20%D8%B4%D8%B9%D8%A8%D8%A9%20%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D8%A9%3C%2Ftext%3E%3C%2Fsvg%3E");background-repeat:repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+</style>
+</head>
+<body>
+<div class="watermark-pattern" aria-hidden="true"></div>
+
+<div id="grain"></div>
+
+<div id="loader">
+  <div class="lb lb-t"></div><div class="lb lb-b"></div>
+  <div class="cine">
+    <div class="cine-line" id="cl1">عرض خاص</div>
+    <div class="cine-line" id="cl2">من أمريكا… إلى السعودية</div>
+    <div class="cine-line" id="cl3">قصة سيارة تستحق أن تُروى</div>
+    <div class="cine-title" id="cl4">LUCID AIR</div>
+    <div class="cine-sub" id="cl5">لوسيد إير</div>
+  </div>
+  <button class="cine-skip" id="cineSkip">تخطي</button>
+</div>
+
+<div id="progress"></div>
+
+<div id="road" aria-hidden="true">
+  <div class="road-line"><div class="road-fill" id="roadFill"></div></div>
+  <img id="roadCar" src="jb-gt.webp" alt="">
+</div>
+
+<header id="hdr">
+  <a class="logo" href="#">LUCID <em>AIR</em></a>
+  <nav>
+    <a href="#perf">الأداء</a>
+    <a href="#range">المدى والشحن</a>
+    <a href="#design">التصميم</a>
+    <a href="#colors">الألوان</a>
+    <a href="#trims">الفئات</a>
+    <a href="#interior">المقصورة</a>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+  <video class="hero-video" autoplay muted loop playsinline poster="gt-02.webp">
+    <source src="https://videos.ctfassets.net/5ky6szwjj7ya/6KRBGI1wyOep8RrUHp7iLi/f2f9d28c13571d1e3f82581772dc8d0f/LM25-0227e_Autumn-Rush_Web-Loop_Desktop.mp4?q=50" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
+  <canvas id="dust"></canvas>
+  <div class="streaks" id="streaks"></div>
+  <div class="hero-content">
+    <div class="kicker">Lucid Air Grand Touring</div>
+    <h1>لوسِد <b>إير</b></h1>
+    <p class="sub">حين تلتقي الفخامة المطلقة بقوة الكهرباء الصامتة<br><span class="gt">819 حصانًا · 824 كم من المدى · 0–100 في 3 ثوانٍ</span></p>
+    <div class="hero-cta">
+      <a class="btn gold" href="#trims">اكتشف الفئات</a>
+      <a class="btn ghost" href="#perf">الأرقام الكاملة</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>اسحب للأسفل</span><div class="line"></div></div>
+</div>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee"><div class="track" id="mq">
+  <span>819 <i>HP</i></span><span>824 <i>KM EPA</i></span><span>0–100 <i>IN 3.0 S</i></span><span>0.197 <i>CD</i></span><span>118 <i>kWh</i></span><span>900V <i>Architecture</i></span>
+</div></div>
+
+<!-- ================= PERFORMANCE ================= -->
+<section id="perf">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="no">01 — PERFORMANCE</div>
+      <h2>أرقام لا تعرف <b>الرحمة</b></h2>
+      <p>سيارة سيدان فاخرة بأداء سيارات خارقة، من دون قطرة وقود واحدة.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat reveal" style="--d:.0s"><div class="num"><span data-count="819">0</span> <small>HP</small></div><div class="lbl">حصان — محركان كهربائيان ودفع رباعي</div></div>
+      <div class="stat reveal" style="--d:.12s"><div class="num"><span data-count="3" data-dec="1">0</span> <small>SEC</small></div><div class="lbl">من 0 إلى 100 كم/س</div></div>
+      <div class="stat reveal" style="--d:.24s"><div class="num"><span data-count="824">0</span> <small>KM</small></div><div class="lbl">مدى معتمد EPA — الأطول في فئتها</div></div>
+      <div class="stat reveal" style="--d:.36s"><div class="num"><span data-count="270">0</span> <small>KM/H</small></div><div class="lbl">السرعة القصوى</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LAUNCH (0-100 cinematic) ================= -->
+<section class="launch" id="launch">
+  <canvas id="launchCv"></canvas>
+  <div class="launch-shade"></div>
+  <div class="wrap launch-inner">
+    <div class="sec-head reveal">
+      <div class="no">02 — THE LAUNCH</div>
+      <h2>جرّب <b>التسارع</b> بنفسك</h2>
+      <p>اضغط الزر، وانطلق بجولة غروب من برج المملكة إلى صخور العلا.</p>
+    </div>
+    <div class="speedo reveal">
+      <div class="speedo-num"><span id="spd">0</span><small>كم/س</small></div>
+      <div class="speedo-mark" id="spdMark">جاهز؟</div>
+    </div>
+    <button class="btn btn-gold launch-btn" id="launchBtn">انطلق</button>
+  </div>
+</section>
+
+<!-- ================= RANGE ================= -->
+<section class="range-sec" id="range">
+  <div class="wm">المدى</div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="no">03 — RANGE & CHARGING</div>
+      <h2>المدى الذي <b>يلغي القلق</b></h2>
+      <p>بطارية 118 كيلوواط/ساعة بمعمارية 900+ فولت، الأكفأ في عالم السيارات الكهربائية.</p>
+    </div>
+    <div class="range-grid">
+      <div>
+        <div class="batt reveal"><div class="fill" id="battFill"></div><div class="pct">824 KM · EPA</div></div>
+        <div class="range-scale reveal"><span>0</span><span>206</span><span>412</span><span>618</span><span>824</span></div>
+        <div class="charge-cards">
+          <div class="charge-card reveal" style="--d:.1s">
+            <div class="ic">⚡</div>
+            <div><h4>12 دقيقة = 320 كم</h4><p>شحن DC فائق السرعة حتى 300 كيلوواط</p></div>
+          </div>
+          <div class="charge-card reveal" style="--d:.22s">
+            <div class="ic">◈</div>
+            <div><h4>Wunderbox بجهد 900+ فولت</h4><p>شحن ثنائي الاتجاه وكفاءة قياسية عالميًا</p></div>
+          </div>
+          <div class="charge-card reveal" style="--d:.34s">
+            <div class="ic">❖</div>
+            <div><h4>7.4 كم لكل كيلوواط/ساعة</h4><p>كفاءة استهلاك طاقة تتصدر الفئة</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="big-figure reveal" style="--d:.15s">
+        <div class="v"><b>12</b> MIN</div>
+        <div class="u">تكفيك وقفة قهوة واحدة<br>لتقطع 320 كم إضافية</div>
+        <div class="v" style="margin-top:44px"><b>118</b> kWh</div>
+        <div class="u">أكبر بطارية في فئة السيدان الفاخرة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESIGN ================= -->
+<section class="aero" id="design">
+  <div class="wm">الهواء</div>
+  <canvas id="wind"></canvas>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="no">05 — DESIGN & AERO</div>
+      <h2>منحوتة بيد <b>الريح</b></h2>
+      <p>أكثر سيارة إنتاجية انسيابية في العالم — كل منحنى له وظيفة.</p>
+    </div>
+    <div class="aero-grid">
+      <div class="cd-figure reveal">
+        <div class="cd">0.197</div>
+        <div class="cap">أكثر سيارة انسيابية في العالم — الهواء يمر حولها بأقل مقاومة ممكنة، فتقطع مسافة أطول بنفس الشحنة</div>
+      </div>
+      <div class="design-list">
+        <div class="d-item reveal" style="--d:.05s"><div class="n">أ</div><div><h4>سقف زجاجي بانورامي</h4><p>زجاج ممتد من الزجاج الأمامي حتى المقاعد الخلفية يغمر المقصورة بالضوء</p></div></div>
+        <div class="d-item reveal" style="--d:.15s"><div class="n">ب</div><div><h4>مصابيح ذكية فائقة الدقة</h4><p>آلاف العدسات الصغيرة تنور الطريق بوضوح — وتوقيعها الضوئي ما يتكرر</p></div></div>
+        <div class="d-item reveal" style="--d:.25s"><div class="n">ج</div><div><h4>مقابض أبواب مخفية</h4><p>تطلع لك لما توصل للسيارة وتختفي وهي ماشية عشان الهواء ما يعيقها</p></div></div>
+        <div class="d-item reveal" style="--d:.35s"><div class="n">د</div><div><h4>كاميرات من كل الجهات</h4><p>تشوف كل اللي حواليك على الشاشة — مواقف وممرات ضيقة بدون توتر</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section class="compare section" id="compare">
+  <div class="wm">السباق</div>
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker" style="direction:ltr">04 — THE GAP</div>
+      <h2>المدى.. <em>بالأرقام</em></h2>
+      <p>مدى EPA الرسمي لأطول سيدان كهربائية فاخرة مدىً في 2025-2026.</p>
+    </div>
+    <div class="cmp-bars">
+      <div class="cmp-row me reveal" data-mi="824">
+        <div class="who"><b>Lucid Air Grand Touring</b>لوسيد إير جراند تورينج</div>
+        <div class="track"><div class="fill"><img class="racer" src="jb-gt.webp" alt=""></div></div>
+        <div class="val">824 km</div>
+      </div>
+      <div class="cmp-row reveal" data-mi="647">
+        <div class="who"><b>Tesla Model S AWD</b>تسلا موديل S</div>
+        <div class="track"><div class="fill"></div></div>
+        <div class="val">647 km</div>
+      </div>
+      <div class="cmp-row reveal" data-mi="627">
+        <div class="who"><b>Mercedes EQS 450+</b>مرسيدس EQS</div>
+        <div class="track"><div class="fill"></div></div>
+        <div class="val">627 km</div>
+      </div>
+      <div class="cmp-row reveal" data-mi="441">
+        <div class="who"><b>Porsche Taycan</b>بورشه تايكان</div>
+        <div class="track"><div class="fill"></div></div>
+        <div class="val">441 km</div>
+      </div>
+    </div>
+    <div class="cmp-note reveal">أرقام EPA المعلنة بالأميال وحوّلناها للكيلومتر (1 ميل = 1.609 كم): لوسيد 512 (lucidmotors.com)، تسلا 402 (caranddriver.com)، مرسيدس 390 (fueleconomy.gov)، بورشه 274 (edmunds.com). فئة 2025-2026.</div>
+  </div>
+</section>
+
+<!-- ================= BANNER ================= -->
+<section class="banner">
+  <div class="bimg"></div>
+  <div class="bcap">LUCID AIR GRAND TOURING</div>
+</section>
+
+<!-- ================= COLORS ================= -->
+<section class="colors" id="colors">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="no">06 — COLOR STUDIO</div>
+      <h2>اختر <b>لونك</b></h2>
+      <p>ست درجات رسمية من لوسِد… وسابعة عنابي من عندنا للّفّة القادمة. جرّبها كلها على الهيكل مباشرة.</p>
+    </div>
+    <div class="color-stage reveal">
+      <svg viewBox="0 0 1200 380" fill="none" aria-label="Lucid Air color preview">
+        <defs>
+          <linearGradient id="bodyG2" x1="0" y1="0" x2="0" y2="1">
+            <stop id="cTop" offset="0" stop-color="#232329"/>
+            <stop id="cMid" offset=".55" stop-color="#0c0c10"/>
+            <stop offset="1" stop-color="#060609"/>
+          </linearGradient>
+          <linearGradient id="roofG2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#3d3a45" stop-opacity=".9"/>
+            <stop offset=".5" stop-color="#565260"/>
+            <stop offset="1" stop-color="#3d3a45" stop-opacity=".9"/>
+          </linearGradient>
+          <linearGradient id="goldL2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#e9cf9a" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#e9cf9a"/>
+            <stop offset="1" stop-color="#e9cf9a" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="glowG2" cx=".5" cy=".5" r=".5">
+            <stop id="cGlow" offset="0" stop-color="#d4af6e" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#d4af6e" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="600" cy="352" rx="560" ry="26" fill="url(#glowG2)"/>
+        <path d="M 60 310 C 64 288 78 268 110 252 C 160 234 240 220 330 212 C 400 206 455 190 520 168 C 600 143 690 134 780 140 C 860 146 940 168 1010 192 C 1050 205 1090 218 1112 234 C 1128 246 1132 268 1126 288 C 1124 296 1122 303 1120 310 L 990 310 A 62 62 0 0 0 866 310 L 330 310 A 62 62 0 0 0 206 310 L 66 310 Z" fill="url(#bodyG2)" stroke="#43404d" stroke-width="1.4"/>
+        <path d="M 545 176 C 605 154 695 145 772 151 C 845 157 915 176 962 194 L 938 202 C 872 177 782 163 695 166 C 636 168 585 176 552 184 Z" fill="url(#roofG2)" opacity=".85"/>
+        <path d="M 520 168 C 600 143 690 134 780 140 C 860 146 940 168 1010 192" stroke="url(#goldL2)" stroke-width="1.6" opacity=".8"/>
+        <path d="M 84 266 C 118 252 168 240 232 230" stroke="#fff3dd" stroke-width="1" stroke-linecap="round"/>
+        <path d="M 962 208 C 1022 222 1078 240 1112 254" stroke="#fff3dd" stroke-width="1" stroke-linecap="round"/>
+        <path d="M 648 196 L 640 300" stroke="#2b2932" stroke-width="1.2"/>
+        <path d="M 906 210 L 910 300" stroke="#2b2932" stroke-width="1.2"/>
+        <g id="wheels2"></g>
+        <path d="M 20 336 L 1180 336" stroke="url(#goldL2)" stroke-width="1" opacity=".5"/>
+      </svg>
+      <div class="color-name" id="cName">أسود لانهايتي<small>INFINITE BLACK</small></div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRIMS ================= -->
+<section class="trims" id="trims">
+  <div class="wm" style="-webkit-text-stroke-color:rgba(120,90,40,.12)">العائلة</div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="no">07 — THE FAMILY</div>
+      <h2>عائلة <b>لوسِد إير</b> 2026</h2>
+      <p>أربع فئات، فلسفة واحدة. اختر مستوى الجنون الذي يناسبك.</p>
+    </div>
+    <div class="trim-grid">
+      <div class="trim reveal tilt" style="--d:0s">
+        <img class="jelly" src="jb-pure.webp" alt="Lucid Air Pure" loading="lazy">
+        <div class="name">Air Pure</div><div class="arname">بيور — البداية الذكية</div>
+        <div class="hp">430 <small>حصان</small></div>
+        <ul class="specs">
+          <li><span>المدى EPA</span><b>676 km</b></li>
+          <li><span dir="ltr">0–100 km/h</span><b>4.5 s</b></li>
+          <li><span>البطارية</span><b>88 kWh</b></li>
+        </ul>
+        <div class="price">تبدأ من<b>$72,400</b></div>
+      </div>
+      <div class="trim reveal tilt" style="--d:.1s">
+        <img class="jelly" src="jb-touring.webp" alt="Lucid Air Touring" loading="lazy">
+        <div class="name">Air Touring</div><div class="arname">تورينج — التوازن المثالي</div>
+        <div class="hp">620 <small>حصان</small></div>
+        <ul class="specs">
+          <li><span>المدى EPA</span><b>694 km</b></li>
+          <li><span dir="ltr">0–100 km/h</span><b>3.4 s</b></li>
+          <li><span>البطارية</span><b>92 kWh</b></li>
+        </ul>
+        <div class="price">تبدأ من<b>$81,400</b></div>
+      </div>
+      <div class="trim star reveal tilt" style="--d:.2s">
+        <div class="badge">اختيارنا ♥</div>
+        <img class="jelly" src="jb-gt.webp" alt="Lucid Air Grand Touring" loading="lazy">
+        <div class="name">Air Grand Touring</div><div class="arname">جراند تورينج — الأسطورة</div>
+        <div class="hp">819 <small>حصان</small></div>
+        <ul class="specs">
+          <li><span>المدى EPA</span><b>824 km</b></li>
+          <li><span dir="ltr">0–100 km/h</span><b>3.0 s</b></li>
+          <li><span>البطارية</span><b>118 kWh</b></li>
+        </ul>
+        <div class="price">تبدأ من<b>$114,900</b></div>
+      </div>
+      <div class="trim reveal tilt" style="--d:.3s">
+        <img class="jelly" src="jb-sapphire.webp" alt="Lucid Air Sapphire" loading="lazy">
+        <div class="name">Air Sapphire</div><div class="arname">سفاير — الوحش المطلق</div>
+        <div class="hp">1234 <small>حصان</small></div>
+        <ul class="specs">
+          <li><span>المدى EPA</span><b>687 km</b></li>
+          <li><span dir="ltr">0–100 km/h</span><b>1.9 s</b></li>
+          <li><span>البطارية</span><b>118 kWh</b></li>
+        </ul>
+        <div class="price">تبدأ من<b>$250,500</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INTERIOR ================= -->
+<section id="interior">
+  <div class="wm">المقصورة</div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="no">08 — INTERIOR</div>
+      <h2>مقصورة تشبه <b>الجناح الخاص</b></h2>
+      <p>مساحة طائرة رجال أعمال، بمواد مختارة يدويًا وصمت كهربائي مطلق.</p>
+    </div>
+    <div class="interior-photo reveal">
+      <img src="gt-03.webp" alt="Lucid Air interior — center console and Pilot Panel" loading="lazy">
+    </div>
+    <div class="interior-grid">
+      <div class="glass-card reveal" style="--d:0s">
+        <div class="big" style="direction:ltr;text-align:right">34<small>″ 5K</small></div>
+        <h4>Glass Cockpit</h4>
+        <p>شاشة منحنية عائمة بدقة 5K تلتف حول السائق كقمرة قيادة</p>
+      </div>
+      <div class="glass-card reveal" style="--d:.12s">
+        <div class="big">21</div>
+        <h4>Surreal Sound Pro</h4>
+        <p>نظام صوتي محيطي بـ 21 سماعة مصمم خصيصًا لهندسة المقصورة</p>
+      </div>
+      <div class="glass-card reveal dd-card" style="--d:.24s">
+        <div class="big">DreamDrive</div>
+        <h4>مساعد القيادة الذكي</h4>
+        <p>32 مستشعرًا تتضمن LiDAR — لرؤية أبعد من عين الإنسان</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GOOD TO KNOW ================= -->
+<section class="section gtk" id="gtk">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker" style="direction:ltr">09 — GOOD TO KNOW</div>
+      <h2>تفاصيل <em>تفرح العائلة</em></h2>
+      <p>أشياء بسيطة، بس بتسألون عنها أكيد.</p>
+    </div>
+    <div class="gtk-grid">
+      <div class="glass-card reveal" style="--d:0s">
+        <div class="big">5</div>
+        <h4>مقاعد مريحة</h4>
+        <p>خمسة مقاعد فخمة، ومساحة أرجل خلفية تنافس الطائرات. الكبار مرتاحين، والأطفال أكثر</p>
+      </div>
+      <div class="glass-card reveal" style="--d:.08s">
+        <div class="big" style="direction:ltr;text-align:right">283<small> لتر</small></div>
+        <h4>شنطة أمامية، الأكبر بفئتها</h4>
+        <p>ما فيه محرك قدام، فصارت مساحة تخزين. مع الشنطة الخلفية، غراض السفرة كلها تدخل</p>
+      </div>
+      <div class="glass-card reveal" style="--d:.16s">
+        <div class="big" style="direction:ltr;text-align:right">4.98<small> م</small></div>
+        <h4>طولها مثل السيدان العائلية</h4>
+        <p>الطول 4.98 م والعرض 1.94 م — تدخل مواقف البيت والمول بسهولة مثل أي سيارة عائلية كبيرة</p>
+      </div>
+      <div class="glass-card reveal" style="--d:.24s">
+        <div class="big">هدوء تام</div>
+        <h4>بدون صوت محرك</h4>
+        <p>كهربائية بالكامل، يعني سكون داخل المقصورة حتى على الطريق السريع. أحاديث وأغاني ونوم أطفال</p>
+      </div>
+      <div class="glass-card reveal" style="--d:.32s">
+        <div class="big" style="direction:ltr;text-align:right">21<small> سماعة</small></div>
+        <h4>نظام صوتي محيطي</h4>
+        <p>نظام Surreal Sound Pro بـ 21 سماعة — سينما صوتية لكل الركاب</p>
+      </div>
+      <div class="glass-card reveal" style="--d:.4s">
+        <div class="big" style="direction:ltr;text-align:right">19.2<small> kW</small></div>
+        <h4>شحن منزلي سريع</h4>
+        <p>توصّلها بالبيت مثل الجوال وتصحى على بطارية كاملة. ما تحتاج محطة بنزين مرة ثانية</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INNOVATIONS ================= -->
+<section class="section gtk" id="innov">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker" style="direction:ltr">10 — MADE BY LUCID</div>
+      <h2>اختراعات <em>من عندهم</em></h2>
+      <p>لوسيد ما تشتري تقنيتها جاهزة، تخترعها بنفسها. وهذا سر تفوقها.</p>
+    </div>
+    <div class="gtk-grid">
+      <div class="glass-card reveal" style="--d:0s">
+        <div class="big">محركاتهم</div>
+        <h4>من تصميم لوسيد نفسها</h4>
+        <p>صغيرة وخفيفة وأقوى من محركات المنافسين، عشان كذا فيها شنطة أمامية ومدى أطول</p>
+      </div>
+      <div class="glass-card reveal" style="--d:.08s">
+        <div class="big" style="direction:ltr;text-align:right">900+<small> فولت</small></div>
+        <h4>كهرباء أعلى من الجميع</h4>
+        <p>أول سيارة بمعمارية 900+ فولت — ولهذا تشحن أسرع من أي سيارة كهربائية أخرى</p>
+      </div>
+      <div class="glass-card reveal" style="--d:.16s">
+        <div class="big">Wunderbox</div>
+        <h4>الشاحن العبقري</h4>
+        <p>اختراع لوسيد: يشحن السيارة بسرعة، وبإمكان سيارتك بعدين ترجع الكهرباء لبيتك وقت الانقطاع</p>
+      </div>
+      <div class="glass-card reveal" style="--d:.24s">
+        <div class="big" style="direction:ltr;text-align:right">#1</div>
+        <h4>صاحبة أطول مدى بالعالم</h4>
+        <p>824 كم بشحنة واحدة، رقم لم تصله أي سيارة كهربائية إنتاجية أخرى حتى اليوم</p>
+      </div>
+      <div class="glass-card reveal" style="--d:.32s">
+        <div class="big">OTA</div>
+        <h4>تتحدث وهي عندك</h4>
+        <p>مزايا جديدة توصلها بالإنترنت مثل الجوال — تشتريها اليوم وبعد سنة تزيد قدراتها</p>
+      </div>
+      <div class="glass-card reveal" style="--d:.4s">
+        <div class="big">DreamDrive</div>
+        <h4>عيون إضافية لك</h4>
+        <p>32 مستشعرًا تراقب الطريق معك — تنبهك، تساعدك بالمسار، وتوقف السيارة بنفسها عند الخطر</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KSA ================= -->
+<section class="ksa" id="ksa">
+  <div class="wm">كايك</div>
+  <div class="wrap">
+    <div class="flag-line reveal">MADE FOR THE FUTURE</div>
+    <h3 class="reveal" style="--d:.1s">من قلب <b>السعودية</b> إلى العالم</h3>
+    <p class="reveal" style="--d:.2s">لوسيد شركة يملك أغلبها صندوق الاستثمارات العامة (PIF)، ومصنعها الأول خارج أمريكا يعمل اليوم في مدينة الملك عبدالله الاقتصادية، بطاقة مستهدفة 155,000 سيارة في السنة. اللوسيد اللي تشوفها بالمعرض، صناعة أرضنا.</p>
+  </div>
+  <div class="film" id="film">
+    <div class="film-stage">
+      <canvas id="filmCv"></canvas>
+      <div class="film-cap" id="filmCap"></div>
+      <div class="film-ch"><span id="filmChT"></span><i id="filmBar"></i></div>
+      <div class="film-hint" id="filmHint">مرّر لتشغيل الفيلم ↓</div>
+      <div class="film-credit">عمل معجبين غير رسمي · مشاهد فنية تمثيلية وليست لقطات موثّقة</div>
+      <div class="film-end" id="filmEnd">
+        <div class="fe-t">القصة الحقيقية</div>
+        <p>مصنع لوسيد في مدينة الملك عبدالله الاقتصادية يعمل اليوم بإعادة تجميع سيارات لوسيد إير المُصنَّعة مسبقًا في مصنع AMP-1 بكاسا غراندي، أريزونا — على أن يتبعه الإنتاج الكامل في مرحلة لاحقة.</p>
+        <div class="fe-s">المصادر: lucidmotors.com · ir.lucidmotors.com</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINALE ================= -->
+<section class="finale">
+  <div class="glow"></div>
+  <div class="kicker reveal">The Future Is Electric</div>
+  <h2 class="reveal" style="--d:.1s">LUCID AIR</h2>
+  <div class="ar reveal" style="--d:.2s">حين تصمت السيارة، يبدأ الإحساس</div>
+  <div class="price-line reveal" style="--d:.3s">جراند تورينج تبدأ من <b>$114,900</b></div>
+  <div class="hero-cta reveal" style="--d:.4s">
+    <a class="btn gold" href="https://lucidmotors.com/air-grand-touring" target="_blank" rel="noopener">الموقع الرسمي</a>
+    <a class="btn ghost" href="#top">العودة للأعلى</a>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="f-logo">LUCID AIR</div>
+    <div style="margin-top:10px">صفحة عرض من تصميم بتال — موقع معجبين غير رسمي</div>
+  </div>
+  <div class="credit-foot">إعداد وتطوير: بتال الزهراني — شعبة الهندسة</div>
+  <div class="src">الصور والفيديو: <b>lucidmotors.com</b> الرسمي · البيانات: <b>lucidmotors.com/air-grand-touring</b> (المدى والشحن والسعر) · <b>kbb.com/lucid/air/2026/specs</b> (الفئات والأداء) · <b>pif.gov.sa</b> (مصنع كايك) · قصة المصنع: <a href="https://lucidmotors.com/en-sa/stories/amp2-hiring-announcement" target="_blank" rel="noopener">lucidmotors.com</a> و <a href="https://ir.lucidmotors.com/news-releases/news-release-details/lucid-group-makes-history-saudi-arabia-it-opens-countrys-first/" target="_blank" rel="noopener">ir.lucidmotors.com</a> — كايك يعيد تجميع طرز مُصنَّعة مسبقًا من AMP-1 كاسا غراندي، والإنتاج الكامل مرحلة لاحقة</div>
+</footer>
+
+<script>
+/* ---------- wheels ---------- */
+(function(){
+  const mk=(cx)=>{
+    let s='';
+    s+=`<circle cx="${cx}" cy="310" r="58" fill="#0b0b0e" stroke="#3a3742" stroke-width="2"/>`;
+    s+=`<circle cx="${cx}" cy="310" r="34" fill="#101015" stroke="#4a4653" stroke-width="1.5"/>`;
+    for(let i=0;i<5;i++){
+      const a=(i*72-90)*Math.PI/180;
+      const x1=cx+Math.cos(a)*8, y1=310+Math.sin(a)*8;
+      const x2=cx+Math.cos(a)*31, y2=310+Math.sin(a)*31;
+      s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#5d5966" stroke-width="4" stroke-linecap="round"/>`;
+    }
+    s+=`<circle cx="${cx}" cy="310" r="7" fill="#d4af6e"/>`;
+    return s;
+  };
+  const w1=document.getElementById('wheels');
+  if(w1)w1.innerHTML=mk(268)+mk(928);
+  const w2=document.getElementById('wheels2');
+  if(w2)w2.innerHTML=mk(268)+mk(928);
+})();
+
+/* ---------- cinema intro ---------- */
+(function(){
+  const L=document.getElementById('loader');if(!L)return;
+  const steps=[['#cl1',500,1600],['#cl2',2300,1700],['#cl3',4200,1700],['#cl4',6100,0],['#cl5',7300,0]];
+  const timers=[];let finished=false;
+  steps.forEach(([sel,on,hold])=>{
+    const e=document.querySelector(sel);if(!e)return;
+    timers.push(setTimeout(()=>e.classList.add('on'),on));
+    if(hold)timers.push(setTimeout(()=>e.classList.remove('on'),on+hold));
+  });
+  timers.push(setTimeout(done,8700));
+  function done(){if(finished)return;finished=true;timers.forEach(clearTimeout);L.classList.add('done');}
+  document.getElementById('cineSkip').addEventListener('click',done);
+})();
+
+/* ---------- header + progress ---------- */
+const hdr=document.getElementById('hdr'),prog=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  hdr.classList.toggle('scrolled',scrollY>40);
+  const h=document.documentElement;
+  prog.style.width=(scrollY/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+
+/* ---------- marquee duplicate ---------- */
+(function(){const t=document.getElementById('mq');t.innerHTML+=t.innerHTML;})();
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- counters ---------- */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  cio.unobserve(e.target);
+  const el=e.target,end=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),t0=performance.now(),dur=1900;
+  (function tick(t){
+    const p=Math.min((t-t0)/dur,1),ease=1-Math.pow(1-p,4);
+    el.textContent=(end*ease).toFixed(dec);
+    if(p<1)requestAnimationFrame(tick);
+  })(t0);
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* ---------- battery fill ---------- */
+const bio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){document.getElementById('battFill').style.width='100%';bio.disconnect();}
+}),{threshold:.4});
+bio.observe(document.querySelector('.batt'));
+
+/* ---------- compare bars ---------- */
+const mio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    const mi=+e.target.dataset.mi;
+    e.target.querySelector('.fill').style.width=(mi/824*100)+'%';
+    mio.unobserve(e.target);
+  }
+}),{threshold:.5});
+document.querySelectorAll('.cmp-row').forEach(el=>mio.observe(el));
+
+/* ---------- launch experience: dusk drive with Saudi landmarks ---------- */
+(()=>{
+  const cv=document.getElementById('launchCv');if(!cv)return;
+  const ctx=cv.getContext('2d');
+  const spd=document.getElementById('spd'),mark=document.getElementById('spdMark'),btn=document.getElementById('launchBtn');
+  let W,H,raf=null,running=false,v=0;
+  const hz=()=>H*0.42;
+  const SIL='#17121a';
+  function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
+  size();addEventListener('resize',()=>{size();if(!running)draw(0)});
+
+  // road dashes
+  const DN=12;let dashes=Array.from({length:DN},(_,i)=>i/DN);
+  // landmarks: d 1.0 far -> 0.05 near
+  const TYPES=['tower','rock','palm'];
+  let lms=[],lmIdx=0;
+  function resetLms(){lms=[{type:0,side:-1,d:1.05},{type:1,side:1,d:1.75},{type:2,side:-1,d:2.45}];lmIdx=3}
+  resetLms();
+
+  function sky(){
+    const g=ctx.createLinearGradient(0,0,0,hz());
+    g.addColorStop(0,'#120b26');g.addColorStop(.55,'#5c2a33');g.addColorStop(1,'#d9903f');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,hz()+1);
+    // sun
+    const sx=W*0.5,sy=hz();
+    const rg=ctx.createRadialGradient(sx,sy,0,sx,sy,H*0.30);
+    rg.addColorStop(0,'rgba(255,214,140,.9)');rg.addColorStop(.25,'rgba(255,190,110,.45)');rg.addColorStop(1,'rgba(255,180,100,0)');
+    ctx.fillStyle=rg;ctx.fillRect(0,0,W,hz()+1);
+    ctx.fillStyle='#ffe6b8';
+    ctx.beginPath();ctx.arc(sx,sy-H*0.015,H*0.045,0,7);ctx.fill();
+  }
+  function ground(){
+    const g=ctx.createLinearGradient(0,hz(),0,H);
+    g.addColorStop(0,'#3a2030');g.addColorStop(1,'#0a0910');
+    ctx.fillStyle=g;ctx.fillRect(0,hz(),W,H-hz());
+    const cx=W/2;
+    // road
+    ctx.fillStyle='#0c0b10';
+    ctx.beginPath();
+    ctx.moveTo(cx-W*0.055,hz());ctx.lineTo(cx+W*0.055,hz());
+    ctx.lineTo(cx+W*0.5,H);ctx.lineTo(cx-W*0.5,H);ctx.closePath();ctx.fill();
+    // edges
+    ctx.strokeStyle='rgba(212,175,110,.5)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(cx-W*0.055,hz());ctx.lineTo(cx-W*0.5,H);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cx+W*0.055,hz());ctx.lineTo(cx+W*0.5,H);ctx.stroke();
+  }
+  function roadDashes(){
+    const cx=W/2;
+    ctx.fillStyle='rgba(230,190,120,.8)';
+    dashes.forEach(p=>{
+      const q=p*p;
+      const y=hz()+(H-hz())*q;
+      const len=H*0.09*q,w=4+10*q;
+      if(q>0.002){ctx.globalAlpha=Math.min(1,q*3);ctx.fillRect(cx-w/2,y,w,len)}
+    });
+    ctx.globalAlpha=1;
+  }
+  function tower(x,y,s){
+    ctx.beginPath();
+    ctx.moveTo(x-s*0.09,y);ctx.lineTo(x-s*0.028,y-s);
+    ctx.lineTo(x+s*0.028,y-s);ctx.lineTo(x+s*0.09,y);ctx.closePath();ctx.fill();
+    ctx.save();ctx.globalCompositeOperation='destination-out';
+    ctx.beginPath();
+    ctx.moveTo(x-s*0.075,y-s*0.26);
+    ctx.quadraticCurveTo(x-s*0.03,y-s*1.02,x,y-s*1.02);
+    ctx.quadraticCurveTo(x+s*0.03,y-s*1.02,x+s*0.075,y-s*0.26);
+    ctx.closePath();ctx.fill();ctx.restore();
+  }
+  function rock(x,y,s){
+    ctx.beginPath();
+    ctx.moveTo(x-s*0.55,y);
+    ctx.quadraticCurveTo(x-s*0.6,y-s*0.5,x-s*0.3,y-s*0.62);
+    ctx.quadraticCurveTo(x-s*0.1,y-s*0.98,x+s*0.18,y-s*0.9);
+    ctx.quadraticCurveTo(x+s*0.6,y-s*0.75,x+s*0.55,y-s*0.3);
+    ctx.quadraticCurveTo(x+s*0.52,y-s*0.05,x+s*0.55,y);
+    ctx.closePath();ctx.fill();
+    // arch hole (elephant rock vibe)
+    ctx.save();ctx.globalCompositeOperation='destination-out';
+    ctx.beginPath();
+    ctx.moveTo(x-s*0.14,y);
+    ctx.quadraticCurveTo(x-s*0.16,y-s*0.34,x,y-s*0.36);
+    ctx.quadraticCurveTo(x+s*0.16,y-s*0.34,x+s*0.14,y);
+    ctx.closePath();ctx.fill();
+    // trunk pillar
+    ctx.beginPath();ctx.fillRect(x-s*0.02,y-s*0.34,s*0.04,s*0.34);ctx.restore();
+  }
+  function palm(x,y,s){
+    ctx.save();ctx.strokeStyle=SIL;ctx.fillStyle=SIL;
+    ctx.lineWidth=Math.max(2,s*0.045);
+    ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+s*0.08,y-s*0.5,x+s*0.04,y-s);ctx.stroke();
+    const tx=x+s*0.04,ty=y-s;
+    for(let a=-2.6;a<=0.4;a+=0.5){
+      ctx.beginPath();ctx.moveTo(tx,ty);
+      ctx.quadraticCurveTo(tx+Math.cos(a)*s*0.4,ty+Math.sin(a)*s*0.4-s*0.08,tx+Math.cos(a)*s*0.55,ty+Math.sin(a)*s*0.55+s*0.14);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function drawLandmarks(dt){
+    const cx=W/2;
+    // far first
+    lms.slice().sort((a,b)=>b.d-a.d).forEach(m=>{
+      const s=Math.max(0,1-m.d);
+      const q=s*s;
+      const x=cx+m.side*(W*0.13+W*0.36*q);
+      const y=hz()+(H-hz())*q*1.02;
+      const size=H*(0.10+0.85*q)*(m.type===2?0.7:1);
+      ctx.fillStyle=SIL;
+      if(m.type===0)tower(x,y,size);else if(m.type===1)rock(x,y,size);else palm(x,y,size);
+    });
+  }
+  let streaks=[];
+  function draw(dt){
+    ctx.clearRect(0,0,W,H);
+    sky();ground();
+    // move dashes
+    const dsp=dt*(0.00004+v*0.0000042);
+    dashes=dashes.map(p=>p+dsp>1?p+dsp-1:p+dsp);
+    roadDashes();
+    // move landmarks
+    lms.forEach(m=>{
+      m.d-=dt*(0.00003+v*0.0000030);
+      if(m.d<=0.06){m.d=1.15+Math.random()*0.5;m.side=-m.side;m.type=(lmIdx++)%3}
+    });
+    drawLandmarks(dt);
+    // speed streaks at high speed
+    if(v>55){
+      ctx.strokeStyle='rgba(255,220,160,.35)';ctx.lineWidth=1.2;
+      for(let i=0;i<4;i++){
+        const y=Math.random()*H,x=Math.random()*W,l=40+Math.random()*120*(v/100);
+        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+l,y);ctx.stroke();
+      }
+    }
+  }
+  let last=0,phase='idle',t0=0;
+  function loop(now){
+    const dt=Math.min(50,now-last||16);last=now;
+    if(phase==='run'){
+      const p=Math.min(1,(now-t0)/3000);
+      v=Math.round((1-Math.pow(1-p,2.2))*100);
+      spd.textContent=v;
+      if(p>=1)phase='cruise';
+    }else if(phase==='cruise'){
+      if(now-t0>9000){phase='done';finish()}
+    }
+    draw(dt);
+    if(phase!=='done'&&phase!=='idle')raf=requestAnimationFrame(loop);
+  }
+  function finish(){
+    mark.textContent='100 كم/س في 3.0 ثواني — وما حسيت بشي، صح؟';
+    btn.disabled=false;btn.textContent='مرة ثانية';
+    running=false;
+    setTimeout(()=>{if(!running)draw(0)},120);
+  }
+  function run(){
+    if(running)return;running=true;
+    cancelAnimationFrame(raf);
+    btn.disabled=true;btn.textContent='انطلاق!';mark.textContent='';
+    dashes=Array.from({length:DN},(_,i)=>i/DN);resetLms();v=0;spd.textContent='0';
+    phase='run';t0=performance.now();last=t0;
+    raf=requestAnimationFrame(loop);
+  }
+  btn.addEventListener('click',run);
+  const lio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){run();lio.disconnect();}
+  }),{threshold:.35});
+  lio.observe(document.querySelector('.launch'));
+  draw(0); // static dusk scene before play
+})();
+
+/* ---------- factory fly-through ---------- */
+(()=>{
+  const cv=document.getElementById('factCv');if(!cv)return;
+  const ctx=cv.getContext('2d');
+  const cap=document.getElementById('factCap'),btn=document.getElementById('factBtn');
+  let W,H,raf=null,running=false;
+  const CAPS=['من بوابة المصنع…','خط التجميع — أيدٍ سعودية','فحص الجودة والليزر','هنا تولد لوسيد إير'];
+  function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
+  size();addEventListener('resize',()=>{size();if(!running)idle()});
+  let frames=[],sparks=[],lastSpawn=0,last=0,t0=0,capIdx=-1;
+  const carImg=new Image();carImg.src='jb-gt.webp';
+  function spawnFrame(){frames.push({s:0.05})}
+  function spawnSpark(){
+    const side=Math.random()<0.5?0.12:0.88;
+    sparks.push({x:W*side+(Math.random()-0.5)*W*0.08,y:H*(0.25+Math.random()*0.5),vy:20+Math.random()*40,vx:(Math.random()-0.5)*30,life:1,r:1+Math.random()*2});
+  }
+  function idle(){
+    ctx.clearRect(0,0,W,H);
+    const cx=W/2,cy=H*0.5;
+    ctx.strokeStyle='rgba(212,175,110,.25)';ctx.lineWidth=2;
+    ctx.strokeRect(cx-W*0.28,cy-H*0.3,W*0.56,H*0.6);
+    ctx.strokeRect(cx-W*0.18,cy-H*0.2,W*0.36,H*0.4);
+    cap.style.opacity=1;cap.textContent='جاهز تدخل؟';
+  }
+  function loop(now){
+    const dt=Math.min(50,now-last||16);last=now;
+    const el=now-t0;
+    ctx.fillStyle='#08080b';ctx.fillRect(0,0,W,H);
+    const cx=W/2,cy=H*0.5;
+    // conveyor floor lines
+    ctx.strokeStyle='rgba(120,110,90,.18)';ctx.lineWidth=1;
+    for(let i=0;i<6;i++){
+      const off=((el*0.0004+i/6)%1);
+      const y=cy+(H-cy)*off*off;
+      ctx.beginPath();ctx.moveTo(cx-W*0.5*off,y);ctx.lineTo(cx+W*0.5*off,y);ctx.stroke();
+    }
+    // tunnel frames
+    if(now-lastSpawn>750){spawnFrame();lastSpawn=now}
+    frames.forEach(f=>{f.s+=f.s*dt*0.0032});
+    frames=frames.filter(f=>f.s<1.6);
+    frames.forEach(f=>{
+      const a=Math.min(1,f.s*3.5)*Math.max(0,1.5-f.s)*0.8;
+      ctx.strokeStyle=`rgba(212,175,110,${a})`;
+      ctx.lineWidth=1.5+f.s*3;
+      ctx.strokeRect(cx-W*f.s*0.62,cy-H*f.s*0.62,W*f.s*1.24,H*f.s*1.24);
+      // ceiling lights on frame
+      ctx.fillStyle=`rgba(255,230,170,${a})`;
+      for(let i=-2;i<=2;i++)ctx.fillRect(cx+i*W*f.s*0.2-3,cy-H*f.s*0.62,6,3);
+    });
+    // welding sparks
+    for(let i=0;i<3;i++)if(Math.random()<0.5)spawnSpark();
+    sparks=sparks.filter(s=>s.life>0);
+    sparks.forEach(s=>{
+      s.x+=s.vx*dt/1000;s.y+=s.vy*dt/1000;s.life-=dt/1400;
+      ctx.globalAlpha=Math.max(0,s.life);
+      ctx.fillStyle='#ffd98a';
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    // captions
+    const ci=Math.min(3,Math.floor(el/2200));
+    if(ci!==capIdx){capIdx=ci;cap.style.opacity=0;setTimeout(()=>{cap.textContent=CAPS[ci];cap.style.opacity=1},250)}
+    if(el>9600){finish();return}
+    raf=requestAnimationFrame(loop);
+  }
+  function finish(){
+    running=false;cap.style.opacity=1;cap.textContent='هنا تولد لوسيد إير — بأيدٍ سعودية';
+    btn.disabled=false;btn.textContent='مرة ثانية';
+    // roll the finished car onto the line
+    const t1=performance.now();
+    (function roll(now){
+      const p=Math.min(1,(now-t1)/1800);
+      ctx.fillStyle='#08080b';ctx.fillRect(0,0,W,H);
+      const cw=Math.min(W*0.5,440)*(0.6+0.4*p),ch=cw/2;
+      const cx=W/2,cy=H*0.52;
+      ctx.save();
+      ctx.shadowColor='rgba(212,175,110,.4)';ctx.shadowBlur=40;
+      if(carImg.complete&&carImg.naturalWidth)ctx.drawImage(carImg,cx-cw/2,cy-ch/2,cw,ch);
+      ctx.restore();
+      if(p<1)requestAnimationFrame(roll);
+    })(t1);
+  }
+  function run(){
+    if(running)return;running=true;
+    cancelAnimationFrame(raf);
+    frames=[];sparks=[];capIdx=-1;btn.disabled=true;btn.textContent='…';
+    t0=performance.now();last=t0;lastSpawn=t0-800;
+    raf=requestAnimationFrame(loop);
+  }
+  btn.addEventListener('click',run);
+  const fio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){run();fio.disconnect();}
+  }),{threshold:.35});
+  fio.observe(document.querySelector('.factory'));
+  idle();
+})();
+
+/* ---------- scroll road ---------- */
+(()=>{
+  const road=document.getElementById('road');if(!road)return;
+  const fill=document.getElementById('roadFill'),car=document.getElementById('roadCar');
+  const stops=[
+    {id:'perf'},{id:'launch'},{id:'range'},{id:'design'},{id:'compare'},
+    {id:'colors'},{id:'trims'},{id:'interior'},{id:'gtk'},{id:'innov'},{id:'ksa'}
+  ];
+  const line=road.querySelector('.road-line');
+  function dots(){
+    road.querySelectorAll('.road-stop').forEach(d=>d.remove());
+    const dh=document.documentElement.scrollHeight-innerHeight;
+    stops.forEach(s=>{
+      const el=document.getElementById(s.id);if(!el)return;
+      const p=Math.min(1,Math.max(0,(el.getBoundingClientRect().top+scrollY)/dh));
+      const d=document.createElement('span');d.className='road-stop';
+      d.style.top=`calc(5vh + (90vh - 5vh) * ${p})`;
+      road.appendChild(d);
+    });
+  }
+  dots();addEventListener('resize',dots);
+  let lastY=scrollY,tilt=0;
+  function upd(){
+    const dh=document.documentElement.scrollHeight-innerHeight;
+    const p=Math.min(1,Math.max(0,scrollY/dh));
+    fill.style.height=(p*100)+'%';
+    const dy=scrollY-lastY;lastY=scrollY;
+    tilt+=((Math.max(-6,Math.min(6,dy*0.15)))-tilt)*0.2;
+    car.style.top=`calc(5vh + (90vh - 5vh) * ${p} - 30px)`;
+    car.style.transform=`translateX(-50%) rotate(${-90+tilt}deg)`;
+  }
+  addEventListener('scroll',upd,{passive:true});upd();
+})();
+
+/* ---------- hero dust particles ---------- */
+(function(){
+  const c=document.getElementById('dust'),x=c.getContext('2d');
+  let W,H,P=[],mx=0;
+  const resize=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;};
+  resize();addEventListener('resize',resize);
+  for(let i=0;i<90;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,s:Math.random()*.12+.03,o:Math.random()*.5+.15,ph:Math.random()*6.28});
+  addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5);});
+  (function loop(t){
+    x.clearRect(0,0,W,H);
+    for(const p of P){
+      p.y-=p.s/H*60/60;if(p.y<-.02){p.y=1.02;p.x=Math.random();}
+      const tw=p.o*(0.6+0.4*Math.sin(t/900+p.ph));
+      const px=(p.x+mx*.03*(p.r))*W, py=p.y*H;
+      x.beginPath();x.arc(px,py,p.r,0,6.28);
+      x.fillStyle=`rgba(233,207,154,${tw})`;x.fill();
+    }
+    requestAnimationFrame(loop);
+  })(0);
+})();
+
+/* ---------- wind lines in aero section ---------- */
+(function(){
+  const c=document.getElementById('wind'),x=c.getContext('2d');
+  let W,H,L=[];
+  const resize=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;};
+  resize();addEventListener('resize',resize);
+  for(let i=0;i<26;i++)L.push({y:Math.random(),x:Math.random(),v:Math.random()*.9+.4,len:Math.random()*120+60});
+  (function loop(){
+    x.clearRect(0,0,W,H);
+    for(const l of L){
+      l.x+=l.v/100;if(l.x>1.2){l.x=-.2;l.y=Math.random();}
+      const px=l.x*W,py=l.y*H;
+      const grd=x.createLinearGradient(px,py,px+l.len,py);
+      grd.addColorStop(0,'rgba(212,175,110,0)');
+      grd.addColorStop(1,'rgba(212,175,110,.28)');
+      x.strokeStyle=grd;x.lineWidth=1;
+      x.beginPath();x.moveTo(px,py);x.lineTo(px+l.len,py);x.stroke();
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ---------- tilt cards ---------- */
+document.querySelectorAll('.tilt').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const rx=((e.clientY-r.top)/r.height-.5)*-7;
+    const ry=((e.clientX-r.left)/r.width-.5)*9;
+    card.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform='';});
+});
+
+/* ---------- color studio ---------- */
+(function(){
+  const COLORS=[
+    {ar:'أبيض ستيلار',en:'STELLAR WHITE',top:'#f0f0f4',mid:'#8d8d98',glow:'#e6e6ee',dot:'#e9e9ee'},
+    {ar:'أسود لانهايتي',en:'INFINITE BLACK',top:'#232329',mid:'#0c0c10',glow:'#d4af6e',dot:'#15151a'},
+    {ar:'فضي كوزموس',en:'COSMOS SILVER',top:'#c9ccd4',mid:'#787b84',glow:'#c9ccd4',dot:'#b7bac2'},
+    {ar:'رمادي كوانتوم',en:'QUANTUM GREY',top:'#6e6f78',mid:'#3e3f45',glow:'#9a9ba4',dot:'#5b5c64'},
+    {ar:'أحمر زينث',en:'ZENITH RED',top:'#a62f38',mid:'#531316',glow:'#c04650',dot:'#8c252c'},
+    {ar:'عنابي',en:'ANABI — WRAP EDITION',top:'#7d2433',mid:'#380e15',glow:'#b04a5a',dot:'#5d1a24'},
+    {ar:'ذهبي يوريكا',en:'EUREKA GOLD',top:'#dbb36b',mid:'#8a6a3a',glow:'#e9cf9a',dot:'#c9a25c'}
+  ];
+  const dots=document.getElementById('dots');
+  if(!dots)return;
+  const name=document.getElementById('cName');
+  COLORS.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className='dot'+(i===1?' on':'');
+    b.style.background=c.dot;
+    b.setAttribute('aria-label',c.ar);
+    b.addEventListener('click',()=>{
+      document.getElementById('cTop').setAttribute('stop-color',c.top);
+      document.getElementById('cMid').setAttribute('stop-color',c.mid);
+      document.getElementById('cGlow').setAttribute('stop-color',c.glow);
+      name.innerHTML=c.ar+'<small>'+c.en+'</small>';
+      dots.querySelectorAll('.dot').forEach(d=>d.classList.remove('on'));
+      b.classList.add('on');
+    });
+    dots.appendChild(b);
+  });
+})();
+
+/* ---------- hero parallax ---------- */
+(function(){
+  const hc=document.querySelector('.hero-content'),car=document.querySelector('.hero-video');
+  if(!hc)return;
+  let tick=false;
+  addEventListener('scroll',()=>{
+    if(tick)return;tick=true;
+    requestAnimationFrame(()=>{
+      const y=scrollY;
+      if(y<innerHeight*1.2){
+        hc.style.transform=`translateY(${y*.28}px)`;
+        hc.style.opacity=Math.max(0,1-y/(innerHeight*.7));
+        if(car)car.style.transform=`translateY(${y*.13}px) scale(${1+y*.0004})`;
+      }
+      tick=false;
+    });
+  },{passive:true});
+})();
+
+/* ---------- hero cursor parallax ---------- */
+(function(){
+  if(!matchMedia('(pointer:fine)').matches)return;
+  const hero=document.querySelector('.hero'),v=document.querySelector('.hero-video'),c=document.querySelector('.hero-content');
+  if(!hero)return;
+  hero.addEventListener('mousemove',e=>{
+    const r=hero.getBoundingClientRect();
+    const dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
+    if(v)v.style.translate=`${dx*-14}px ${dy*-10}px`;
+    if(c)c.style.translate=`${dx*10}px ${dy*8}px`;
+  });
+  hero.addEventListener('mouseleave',()=>{if(v)v.style.translate='';if(c)c.style.translate='';});
+})();
+
+/* ---------- streaks ---------- */
+(function(){
+  const w=document.getElementById('streaks');
+  for(let i=0;i<7;i++){
+    const s=document.createElement('div');s.className='streak';
+    s.style.top=(12+Math.random()*70)+'%';
+    s.style.width=(120+Math.random()*260)+'px';
+    s.style.animationDuration=(3.4+Math.random()*4)+'s';
+    s.style.animationDelay=(Math.random()*6)+'s';
+    w.appendChild(s);
+  }
+})();
+</script>
+<script src="film.js"></script>
+</body>
+</html>

@@ -1,0 +1,2224 @@
+<!DOCTYPE h<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="author" content="بتال الزهراني" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>شمس X | تجربة الشمس السينمائية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<style>
+
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:#02030a}
+body{margin:0;color:var(--text);font-family:"Tajawal","Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif;font-size:15px;min-height:100vh;overflow-x:hidden;background:#02030a}
+body.lock{overflow:hidden}
+a{color:var(--sun2)}
+.muted{color:var(--muted);font-size:.85rem}
+#cosmos{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;cursor:pointer;overflow:hidden}
+.i-half{position:absolute;top:0;bottom:0;width:50.5%;background:radial-gradient(900px 600px at 50% 50%,#0b1030,#01020a);transition:transform 1.25s cubic-bezier(.77,0,.18,1) .1s;z-index:0}
+.i-half.l{left:0}.i-half.r{right:0}
+#intro.open .i-half.l{transform:translateX(-101%)}
+#intro.open .i-half.r{transform:translateX(101%)}
+#intro.open .i-core{opacity:0;transform:scale(2.4);filter:blur(14px);transition:all 1s ease-in}
+.i-core{position:relative;z-index:2;display:grid;place-items:center;text-align:center;transition:all .9s}
+.i-sun{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 40px 20px rgba(255,200,80,.9),0 0 120px 60px rgba(255,120,20,.55);animation:iSun 2.6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes iSun{0%{transform:translateY(160px) scale(.1);opacity:0}25%{opacity:1}60%{transform:translateY(0) scale(9)}80%{transform:translateY(0) scale(7);opacity:.9}100%{transform:translateY(0) scale(26);opacity:0}}
+.i-ring{position:absolute;border-radius:50%;border:1.5px solid rgba(255,190,80,.7);width:60px;height:60px;opacity:0;animation:iRing 2.4s ease-out forwards}
+.i-ring.r2{animation-delay:.35s}.i-ring.r3{animation-delay:.7s}
+@keyframes iRing{0%{transform:scale(.2);opacity:.9}100%{transform:scale(14);opacity:0}}
+.i-title{margin:0;padding:.28em .1em .08em;font-size:clamp(5rem,20vw,13rem);font-weight:800;line-height:1;background:linear-gradient(100deg,#fff3c4 20%,#ffb020 45%,#ff5d1a 70%,#fff3c4 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;clip-path:inset(0 100% 0 0);filter:blur(18px);opacity:0;animation:iTitle 1.5s var(--ease) .85s forwards,shim 3s linear .85s infinite}
+@keyframes iTitle{0%{clip-path:inset(0 0 0 100%);filter:blur(22px);opacity:0;transform:scale(1.25)}100%{clip-path:inset(0 0 0 0);filter:blur(0);opacity:1;transform:scale(1)}}
+@keyframes shim{to{background-position:-250% 0}}
+.i-sub{margin:10px 0 0;color:#ffd9a0;letter-spacing:.5em;font:700 .9rem/1 system-ui;opacity:0;animation:fadeUp 1s ease 1.7s forwards}
+.i-sub2{margin:14px 0 0;color:var(--muted);font-size:1rem;opacity:0;animation:fadeUp 1s ease 2s forwards}
+.i-skip{position:absolute;bottom:-120px;color:#8fa0c8;font-size:.8rem;opacity:.6}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- topbar ---------- */
+.topbar{position:fixed;top:0;inset-inline:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 22px;background:linear-gradient(180deg,rgba(2,4,12,.72),rgba(2,4,12,0));backdrop-filter:blur(6px);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent);translate:0 -80px;opacity:0;transition:translate 1s var(--ease) .6s,opacity 1s .6s}
+body.ready .topbar{translate:0 0;opacity:1}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#3b2600;background:radial-gradient(circle at 35% 35%,#fff3c4,var(--sun) 60%,var(--orange));box-shadow:0 0 28px rgba(255,176,32,.7);animation:spinSlow 18s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.brand b{font-size:1.15rem}
+.nav{display:flex;gap:4px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:4px;backdrop-filter:blur(12px)}
+.nav a{color:var(--muted);text-decoration:none;font-size:.82rem;padding:6px 13px;border-radius:999px;transition:all .35s}
+.nav a:hover{color:#fff}
+.nav a.on{background:linear-gradient(135deg,var(--sun),var(--orange));color:#2b1500;font-weight:700;box-shadow:0 0 18px rgba(255,150,30,.5)}
+.top-info{display:flex;align-items:center;gap:12px}
+.clock{text-align:end;line-height:1.1}.clock strong{font:700 1.15rem/1 ui-monospace,Menlo,monospace;color:var(--sun2);text-shadow:0 0 12px rgba(255,200,80,.6)}
+.status{display:flex;align-items:center;gap:7px;font-size:.78rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--sun);animation:pulse 1.2s infinite}
+.status.ok .dot{background:var(--green)}.status.err .dot{background:var(--red)}
+.beam{position:fixed;top:0;inset-inline-start:0;height:3px;width:100%;z-index:1100;transform-origin:right;transform:scaleX(var(--sp,0));background:linear-gradient(90deg,var(--orange),var(--sun2),#fff);box-shadow:0 0 14px var(--sun)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,176,32,.7)}100%{box-shadow:0 0 0 10px rgba(255,176,32,0)}}
+
+main{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 20px 60px}
+section.scene{margin-top:34px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;padding-top:70px}
+.hero-text{perspective:800px}
+.eyebrow{display:inline-block;padding:5px 14px;border-radius:999px;font-size:.78rem;font-weight:700;color:var(--sun2);border:1px solid rgba(255,176,32,.4);background:rgba(255,176,32,.1);backdrop-filter:blur(8px)}
+.mega{margin:10px 0 0;padding:.28em 0 .08em;font-size:clamp(6rem,17vw,12.5rem);line-height:1.1;font-weight:800;background:linear-gradient(100deg,#fff6d0 10%,#ffc13b 38%,#ff6a1a 60%,#fff6d0 90%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 6s linear infinite;filter:drop-shadow(0 6px 22px rgba(0,16,50,.55)) drop-shadow(0 0 36px rgba(255,120,20,.4));translate:calc(var(--px)*-14px) calc(var(--py)*-8px)}
+.tagline{margin:0;font-size:clamp(1.05rem,2.2vw,1.45rem);font-weight:500;color:#f8e8c8;text-shadow:0 2px 6px rgba(0,10,40,.7),0 2px 24px rgba(0,10,40,.6)}
+.credit-tag{display:inline-block;margin-top:14px;padding:3px 12px;border-radius:999px;font-size:.74rem;font-weight:700;color:var(--sun2);background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.35)}
+.place-line{margin:18px 0 0;color:var(--muted);font-size:.95rem}
+.place-line b{color:#fff}
+.cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.hero .rvh{opacity:0;translate:0 50px;transition:opacity 1.1s var(--ease),translate 1.1s var(--ease);transition-delay:calc(var(--i,0)*.14s + .5s)}
+body.ready .hero .rvh{opacity:1;translate:0 0}
+body.ready .hero .mega{transition:none}
+.gauge-wrap{position:relative;width:min(100%,470px);aspect-ratio:1;justify-self:center;translate:calc(var(--px)*18px) calc(var(--py)*12px)}
+#gauge{position:absolute;inset:0;width:100%;height:100%}
+.gauge-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.gauge-center strong{font-size:clamp(2.6rem,7vw,4.2rem);font-weight:800;line-height:1;color:#fff;text-shadow:0 0 30px rgba(255,190,60,.8)}
+.gauge-center small{color:var(--muted);max-width:220px}
+.kpi-label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.85rem}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 1.4s infinite;box-shadow:0 0 0 0 rgba(46,211,151,.7)}
+.bar{width:160px;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--sun),var(--orange));box-shadow:0 0 12px var(--sun);transition:width 1.4s var(--ease)}
+.scrollhint{position:absolute;bottom:22px;left:50%;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-size:.75rem;opacity:.8}
+.scrollhint i{width:22px;height:36px;border:1.5px solid var(--muted);border-radius:12px;position:relative}
+.scrollhint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:var(--sun2);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}100%{transform:translateY(14px);opacity:0}}
+
+/* ---------- cards / reveal ---------- */
+.card,.kpi{position:relative;background:var(--glass);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1);transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out,opacity 1s var(--ease) var(--d,0s),translate 1s var(--ease) var(--d,0s),scale 1s var(--ease) var(--d,0s)}
+.card::before,.kpi::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 72%,rgba(255,176,32,.95) 86%,#fff 92%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;animation:ang 7s linear infinite;pointer-events:none;opacity:.7}
+@keyframes ang{to{--ang:360deg}}
+.card::after,.kpi::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,190,80,.16),transparent 60%);opacity:0;transition:opacity .4s}
+.card:hover::after,.kpi:hover::after{opacity:1}
+.rv{opacity:0;translate:0 80px;scale:.93}
+.rv.in{opacity:1;translate:0 0;scale:1}
+.rv.fromL{translate:-90px 40px}.rv.fromR{translate:90px 40px}
+.rv.in.fromL,.rv.in.fromR{translate:0 0}
+h2{margin:0;font-size:1.25rem;font-weight:800;background:linear-gradient(90deg,#fff,var(--sun2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.chapter{display:flex;align-items:center;gap:14px;margin:90px 0 22px}
+.chapter span{font:800 .9rem/1 ui-monospace,monospace;color:var(--sun);border:1px solid rgba(255,176,32,.5);border-radius:99px;padding:6px 12px;background:rgba(255,176,32,.1)}
+.chapter h3{margin:0;font-size:clamp(1.8rem,4.5vw,3rem);font-weight:800;line-height:1.1;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.chapter i{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,176,32,.7),transparent);transform-origin:right;scale:0 1;transition:scale 1.4s var(--ease) .3s}
+.chapter.in i{scale:1 1}
+.chapter{opacity:0;translate:0 40px;transition:opacity 1s var(--ease),translate 1s var(--ease)}
+.chapter.in{opacity:1;translate:0 0}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-30px}
+.kpi{padding:20px}
+.kpi strong{display:block;font-size:1.9rem;font-weight:800;margin:8px 0 4px;color:var(--sun2);text-shadow:0 0 22px rgba(255,176,32,.45)}
+.kpi small{color:var(--muted);line-height:1.5;display:block}
+.kpi .ico{position:absolute;inset-inline-end:16px;top:14px;font-size:1.6rem;opacity:.9;animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(8deg)}}
+
+.deck{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.span2{grid-column:span 2}
+label{display:flex;flex-direction:column;gap:5px;font-size:.82rem;color:var(--muted)}
+input[type=text],input[type=number]{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:.95rem;outline:none;transition:all .3s}
+input:focus{border-color:var(--sun);box-shadow:0 0 0 3px rgba(255,176,32,.25),0 0 24px rgba(255,176,32,.25);background:rgba(255,255,255,.1)}
+.btn{position:relative;overflow:hidden;cursor:pointer;border:0;border-radius:14px;padding:11px 18px;font-weight:700;font-size:.92rem;font-family:inherit;color:#2b1500;background:linear-gradient(135deg,var(--sun2),var(--sun) 45%,var(--orange));box-shadow:0 8px 26px rgba(255,140,20,.35);transition:transform .25s var(--ease),box-shadow .3s,filter .3s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 36px rgba(255,140,20,.55);filter:brightness(1.08)}
+.btn:active{transform:scale(.96)}
+.btn.ghost{color:var(--text);background:rgba(255,255,255,.08);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.16);box-shadow:0 0 24px rgba(255,176,32,.25)}
+.btn.small{padding:7px 13px;font-size:.82rem;border-radius:11px}.btn.full{width:100%;margin-top:10px}
+.btn .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.search{display:flex;gap:8px}
+.results{list-style:none;margin:8px 0 0;padding:0;max-height:170px;overflow:auto}
+.results li{padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;animation:statIn .5s var(--ease) both;animation-delay:calc(var(--i,0)*28ms);transition:background .2s,translate .2s}
+.results li:hover{background:rgba(255,176,32,.18);translate:-4px 0}.results small{color:var(--muted)}
+.hint{color:var(--muted);font-size:.78rem;margin:8px 0}
+.row-btns{display:flex;gap:8px;margin-top:10px}.row-btns .btn{flex:1}
+.place{margin:12px 0 0;font-weight:800;color:var(--sun2);font-size:1.05rem}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.presets button{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--text);font:inherit;font-size:.8rem;padding:6px 12px;border-radius:99px;transition:all .3s var(--ease)}
+.presets button:hover{translate:0 -3px;background:rgba(255,255,255,.15)}
+.presets button.active{background:linear-gradient(135deg,var(--sun),var(--orange));color:#2b1500;font-weight:700;box-shadow:0 0 18px rgba(255,150,30,.6)}
+details.adv{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:rgba(255,255,255,.04)}
+details.adv summary{cursor:pointer;color:var(--sun2);font-weight:700}
+details.adv[open]{animation:statIn .5s var(--ease)}
+.sysbox{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.sysbox div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.sysbox span{display:block;color:var(--muted);font-size:.72rem}.sysbox strong{color:var(--sun2);font-size:1.02rem}
+
+.live-grid,.sim-grid,.sun-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.stat{position:relative;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:11px 13px;display:flex;flex-direction:column;gap:3px;overflow:hidden;animation:statIn .7s var(--ease) both;animation-delay:calc(var(--i,0)*45ms);transition:transform .3s var(--ease),background .3s,border-color .3s}
+.stat:hover{transform:translateY(-4px) scale(1.03);background:rgba(255,255,255,.12);border-color:rgba(255,176,32,.5)}
+.stat span{font-size:.74rem;color:var(--muted)}.stat b{font-size:1.04rem;font-weight:700}
+.stat.hl{border-color:rgba(255,176,32,.35);background:linear-gradient(135deg,rgba(255,176,32,.14),rgba(255,122,26,.05))}
+.stat.hl b{color:var(--sun2)}
+.stat b.flash{animation:flash .9s ease-out}
+@keyframes flash{0%{color:#fff;text-shadow:0 0 18px #ffd166;transform:scale(1.12)}100%{text-shadow:none;transform:none}}
+@keyframes statIn{from{opacity:0;transform:translateY(24px) scale(.9) rotateX(40deg)}to{opacity:1;transform:none}}
+
+/* rig */
+.rig{perspective:1000px;height:250px;display:grid;place-items:center;margin-top:6px;border-radius:18px;background:radial-gradient(circle at 50% 70%,rgba(255,176,32,.1),transparent 65%);position:relative;overflow:hidden}
+.rig-scene{position:relative;width:240px;height:240px;transform-style:preserve-3d;transform:rotateX(62deg);animation:rigSway 9s ease-in-out infinite alternate}
+@keyframes rigSway{from{transform:rotateX(62deg) rotateZ(-14deg)}to{transform:rotateX(62deg) rotateZ(14deg)}}
+.rig-ground{position:absolute;inset:0;transform-style:preserve-3d}
+.rig-disc{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,176,32,.6);background:radial-gradient(circle,rgba(255,176,32,.18),rgba(20,40,80,.4) 70%),repeating-conic-gradient(rgba(255,255,255,.07) 0 5deg,transparent 5deg 15deg);box-shadow:0 0 60px rgba(255,150,30,.35),inset 0 0 40px rgba(0,0,0,.5)}
+.rig-disc::after{content:"";position:absolute;inset:14%;border-radius:50%;border:1px dashed rgba(255,255,255,.25)}
+.rig-compass i{position:absolute;font:700 12px system-ui;font-style:normal;color:var(--sun2);left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-134px) rotate(calc(-1*var(--a))) rotateX(-62deg)}
+.rig-array{position:absolute;left:50%;top:50%;display:grid;gap:7px;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateZ(calc(var(--az,180deg) - 180deg));transition:transform 1.2s var(--ease)}
+.pv{width:34px;height:50px;transform-origin:50% 100%;transform:rotateX(calc(-1*var(--tilt,25deg)));transition:transform 1.2s var(--ease),filter .4s;border-radius:3px;border:1.5px solid #cfe3ff;background:linear-gradient(135deg,rgba(255,255,255,calc(var(--lit,0)*.55)),transparent 55%),repeating-linear-gradient(0deg,transparent 0 8px,rgba(255,255,255,.18) 8px 9px),repeating-linear-gradient(90deg,transparent 0 8px,rgba(255,255,255,.18) 8px 9px),linear-gradient(160deg,#1b4a9a,#0b1f52);filter:brightness(calc(.75 + var(--lit,0)*.9));box-shadow:0 0 calc(var(--lit,0)*26px) rgba(255,200,80,.8);animation:pvIn .9s var(--ease) both;animation-delay:calc(var(--k,0)*55ms)}
+@keyframes pvIn{from{opacity:0;transform:rotateX(0deg) translateZ(70px) scale(.4)}}
+.rig-sun{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(circle,#fff,#ffd166 45%,rgba(255,130,20,0) 72%);box-shadow:0 0 40px 14px rgba(255,170,40,.8);transition:transform .8s var(--ease),opacity .5s}
+.rig-readout{position:absolute;inset-inline:12px;bottom:8px;display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted)}
+.rig-readout b{color:var(--sun2)}
+
+/* sky dome */
+.sun-layout{display:grid;grid-template-columns:minmax(300px,480px) 1fr;gap:22px;align-items:start}
+.sky-wrap{position:relative;max-width:480px;width:100%}
+#sky{width:100%;aspect-ratio:1;display:block;cursor:crosshair;touch-action:none;border-radius:50%}
+.legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px;font-size:.75rem;color:var(--muted)}
+.lg{display:inline-block;width:18px;height:4px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+.lg.sel{background:#ffb020;box-shadow:0 0 8px #ffb020}.lg.sum{background:#ff7a1a}.lg.win{background:#4aa8ff}.lg.pan{background:#2ed397}
+.shock{position:absolute;left:50%;top:50%;width:40%;aspect-ratio:1;margin:-20% 0 0 -20%;border-radius:50%;border:2px solid rgba(255,210,100,.9);box-shadow:0 0 30px rgba(255,170,40,.8);pointer-events:none;animation:shock 1.1s ease-out forwards}
+@keyframes shock{from{transform:scale(.1);opacity:1}to{transform:scale(2.6);opacity:0}}
+.sim-controls{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sel-time{font:800 2.3rem/1 ui-monospace,Menlo,monospace;color:var(--sun2);margin-inline-start:auto;text-shadow:0 0 24px rgba(255,190,60,.7)}
+.day-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.day-tabs button{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--text);font:inherit;font-size:.8rem;padding:6px 13px;border-radius:99px;transition:all .35s var(--ease)}
+.day-tabs button:hover{translate:0 -3px}
+.day-tabs button.active{background:linear-gradient(135deg,var(--sun2),var(--orange));color:#2b1500;font-weight:800;box-shadow:0 0 22px rgba(255,150,30,.6);scale:1.07}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;margin:10px 0 14px;background:linear-gradient(90deg,#0a1030,#4b2a63 14%,#ff9a4a 24%,#6aa3dd 36%,#2c93e6 50%,#6aa3dd 64%,#ff9a4a 76%,#4b2a63 86%,#0a1030);outline:none;border:1px solid var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--sun) 60%,var(--orange));box-shadow:0 0 0 4px rgba(255,176,32,.3),0 0 26px rgba(255,170,40,.95);cursor:grab;border:0}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--sun) 60%,var(--orange));border:0;box-shadow:0 0 26px rgba(255,170,40,.95)}
+.sun-times{margin-top:12px}
+.chart-box{position:relative;height:340px}.chart-box.tall{height:400px}
+.chart-box canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.head-actions{display:flex;gap:8px}
+.table-wrap{overflow:auto;margin-top:16px;border-radius:14px}
+table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:.84rem;min-width:860px}
+th{color:var(--muted);font-weight:500;padding:6px 10px;text-align:start;white-space:nowrap}
+td{padding:11px 10px;background:rgba(255,255,255,.06);white-space:nowrap}
+td:first-child{border-radius:0 12px 12px 0}td:last-child{border-radius:12px 0 0 12px}
+tbody tr{cursor:pointer;animation:statIn .7s var(--ease) both;animation-delay:calc(var(--i,0)*70ms);transition:transform .3s var(--ease)}
+tbody tr:hover{transform:translateX(-6px)}tbody tr:hover td{background:rgba(255,176,32,.16)}
+tbody tr.active td{background:linear-gradient(90deg,rgba(255,176,32,.28),rgba(255,122,26,.12));font-weight:700}
+.en{direction:ltr;text-align:right}
+.foot{margin-top:60px;text-align:center;color:var(--muted);font-size:.8rem;line-height:1.9;padding:26px;border-top:1px solid var(--line)}
+.credit-foot{margin-top:10px;color:var(--sun2);font-weight:800;font-size:.95rem}
+.toast{position:fixed;bottom:26px;left:50%;translate:-50% 140px;z-index:3000;padding:12px 22px;border-radius:99px;background:rgba(10,16,34,.9);border:1px solid rgba(255,176,32,.6);backdrop-filter:blur(12px);box-shadow:0 0 30px rgba(255,150,30,.4);transition:translate .6s var(--ease);font-weight:700}
+.toast.show{translate:-50% 0}.toast.err{border-color:var(--red);box-shadow:0 0 30px rgba(255,93,108,.5)}
+.watermark{position:fixed;inset:0;z-index:900;pointer-events:none;background-repeat:repeat}
+
+/* warp flash */
+#flash{position:fixed;inset:0;z-index:2500;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#fff 0,rgba(255,200,90,.85) 18%,rgba(255,120,20,.35) 45%,transparent 70%)}
+#flash.go{animation:flashGo 1.1s ease-out}
+@keyframes flashGo{0%{opacity:0;transform:scale(.2)}18%{opacity:.95}100%{opacity:0;transform:scale(2.6)}}
+
+/* cinema */
+.cine-ui{position:fixed;inset:0;z-index:2200;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:40px;opacity:0;transition:opacity 1s}
+body.cine .cine-ui{opacity:1}
+body.cine .topbar,body.cine main{opacity:0!important;pointer-events:none;transition:opacity 1s;translate:0 0}
+body.cine main{filter:blur(8px)}
+.cine-time{font:800 clamp(3rem,10vw,7rem)/1 ui-monospace,Menlo,monospace;color:#fff;text-shadow:0 0 50px rgba(255,190,60,.9)}
+.cine-row{display:flex;gap:26px;color:#ffe9c0;font-size:1.1rem;margin-top:8px;text-shadow:0 2px 14px #000}
+.cine-row b{color:#fff}
+.cine-close{pointer-events:auto;margin-top:18px}
+.cine-cap{position:absolute;top:36%;font-size:clamp(2.2rem,8vw,5.5rem);font-weight:800;color:#fff;opacity:0;text-shadow:0 0 60px rgba(255,170,40,.9);letter-spacing:.02em}
+.cine-cap.go{animation:cap 3s ease-out}
+@keyframes cap{0%{opacity:0;transform:scale(.7);filter:blur(20px)}20%{opacity:1;transform:scale(1);filter:blur(0)}75%{opacity:1}100%{opacity:0;transform:scale(1.25);filter:blur(10px)}}
+
+@media (max-width:1050px){.hero{grid-template-columns:1fr;text-align:center;min-height:auto;padding-bottom:40px}.hero-text{order:1}.cta{justify-content:center}.deck,.sun-layout{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr;margin-top:10px}.nav{display:none}.sky-wrap{margin:0 auto}}
+@media (max-width:640px){.topbar{padding:8px 12px}.clock{display:none}.kpis{grid-template-columns:1fr 1fr}.kpi strong{font-size:1.35rem}.chart-box,.chart-box.tall{height:270px}main{padding:0 12px 40px}.card{padding:16px}.chapter{margin-top:60px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{#cosmos,.vignette,.grain,.topbar,.beam,#intro,.cine-ui,.rig,.no-print,#flash,.chapter i,.scrollhint{display:none!important}html,body{background:#fff!important;color:#111!important}.card,.kpi{background:#fff!important;color:#111;border:1px solid #ccc;box-shadow:none;backdrop-filter:none;break-inside:avoid}.card::before,.card::after{display:none}.rv,.chapter,.rvh{opacity:1!important;translate:none!important;scale:none!important}h2,.mega,.kpi strong,.gauge-center strong,.chapter h3{color:#b36b00!important;-webkit-text-fill-color:#b36b00;background:none;text-shadow:none;filter:none}.stat,td{background:#fafafa;color:#111}.muted,.hint,.stat span,th,.foot,.tagline,.place-line,.kpi small{color:#555!important}.hero{min-height:auto}}
+/* ===== ثلاث ميزات جديدة ===== */
+.x3-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:stretch}
+.x3-big{font-weight:800;line-height:1;color:var(--sun2);text-shadow:0 0 30px rgba(255,176,32,.45)}
+.x3-field{display:flex;align-items:center;gap:10px}
+.x3-field input{font-size:1.9rem!important;font-weight:800;text-align:center;padding:12px!important}
+.x3-field b{white-space:nowrap;color:var(--sun2)}
+.x3-chips{display:flex;gap:8px;margin:14px 0 6px;flex-wrap:wrap}
+.x3-chip{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--text);font:inherit;font-size:.88rem;font-weight:700;padding:8px 14px;border-radius:99px;transition:all .3s}
+.x3-chip.on{background:linear-gradient(135deg,var(--sun2),var(--sun) 45%,var(--orange));color:#2b1500;border-color:transparent;box-shadow:0 0 18px rgba(255,150,30,.45)}
+.x3-res{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.x3-r{background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.x3-r span{font-size:.8rem;color:var(--muted)}
+.x3-r strong{font-size:1.9rem;font-weight:800;line-height:1.1;color:#fff}
+.x3-r small{font-size:.74rem;color:var(--muted)}
+.x3-r.hl{grid-column:span 2;background:linear-gradient(135deg,rgba(255,176,32,.22),rgba(255,122,26,.12));border-color:rgba(255,176,32,.5)}
+.x3-r.hl strong{font-size:2.6rem;color:var(--sun2);text-shadow:0 0 28px rgba(255,176,32,.5)}
+.x3-assume{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:5px;font-size:.8rem;color:var(--muted)}
+.x3-assume li::before{content:"• ";color:var(--sun)}
+.x3-note{font-size:.76rem;color:var(--muted);margin-top:10px}
+#x3Cv{width:100%;height:300px;display:block;border-radius:18px;border:1px solid var(--line)}
+.x3-live{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.x3-live .x3-r strong{font-size:1.45rem}
+.x3-ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.x3-ctrl input[type=range]{flex:1;min-width:160px;margin:10px 0}
+.x3-bars{direction:ltr;display:flex;align-items:flex-end;gap:4px;height:150px;margin-top:14px;padding:0 2px}
+.x3-bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;min-width:0}
+.x3-bar i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:rgba(255,255,255,.14);transition:background .3s,box-shadow .3s}
+.x3-bar.past i{background:linear-gradient(180deg,var(--sun2),var(--orange))}
+.x3-bar.now i{background:linear-gradient(180deg,#fff,var(--sun));box-shadow:0 0 18px rgba(255,200,80,.9)}
+.x3-bar em{font-style:normal;font-size:.62rem;color:var(--muted);line-height:1}
+.x3-bar b{font-size:.6rem;color:var(--text);font-weight:700;line-height:1;height:10px}
+.x3-step{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)}
+.x3-step button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:1.1rem;cursor:pointer}
+.x3-step b{color:var(--sun2);min-width:2ch;text-align:center;font-size:1.05rem}
+/* وضع العرض */
+#pres{position:fixed;inset:0;z-index:850;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5vh 6vw;background:radial-gradient(ellipse at 50% 110%,#7a2f08 0%,#1a1235 45%,#050816 100%);color:#fff}
+body.pres #pres{display:flex}
+body.pres{overflow:hidden}
+body.pres .topbar,body.pres main,body.pres .scrollhint{opacity:0!important;pointer-events:none}
+.pr-bar{position:absolute;top:0;inset-inline:0;height:6px;background:rgba(255,255,255,.12)}
+.pr-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--sun2),#fff);box-shadow:0 0 16px var(--sun);transform-origin:right}
+.pr-slide{display:none;flex-direction:column;align-items:center;gap:2.2vh;max-width:1100px;animation:prIn .8s var(--ease)}
+.pr-slide.on{display:flex}
+@keyframes prIn{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+.pr-ico{font-size:clamp(3.5rem,11vh,7rem);filter:drop-shadow(0 0 40px rgba(255,176,32,.7))}
+.pr-slide h2{margin:0;font-size:clamp(2rem,6.5vh,4.2rem);font-weight:800;line-height:1.15;color:var(--sun2);text-shadow:0 0 40px rgba(255,150,30,.5)}
+.pr-slide p{margin:0;font-size:clamp(1.15rem,3.4vh,2rem);line-height:1.7;color:#f2eee6;max-width:900px}
+.pr-chips{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:1vh}
+.pr-chips span{padding:12px 22px;border-radius:18px;background:rgba(255,255,255,.09);border:1px solid rgba(255,176,32,.4);font-size:clamp(1rem,2.8vh,1.5rem);font-weight:700}
+.pr-chips b{display:block;font-size:clamp(1.6rem,5vh,3rem);color:var(--sun2);line-height:1.1}
+.pr-foot{position:absolute;bottom:14px;inset-inline:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pr-credit{font-size:.8rem;font-weight:700;color:var(--sun2);opacity:.9}
+.pr-ctl{display:flex;gap:10px}
+.pr-ctl button{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-weight:700;padding:9px 16px;border-radius:99px;font-size:.9rem}
+.pr-ctl button:hover{background:rgba(255,255,255,.2)}
+.pr-dots{display:flex;gap:6px}.pr-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)}.pr-dots i.on{background:var(--sun);box-shadow:0 0 10px var(--sun)}
+@media (max-width:1050px){.x3-grid{grid-template-columns:1fr}.x3-live{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.x3-r.hl strong{font-size:2.1rem}.x3-r strong{font-size:1.5rem}#x3Cv{height:240px}.x3-bars{height:130px;gap:2px}.x3-bar b{font-size:.5rem}.x3-bar em{font-size:.55rem}.pr-slide{padding-bottom:70px}}
+@media print{#pres{display:none!important}}
+@media (max-width:640px){#pres{padding:4vh 5vw 150px;justify-content:center}.pr-slide{padding-bottom:0!important;gap:1.4vh}.pr-ico{font-size:3rem}.pr-slide h2{font-size:1.9rem}.pr-slide p{font-size:1.05rem;line-height:1.6}.pr-chips{gap:8px}.pr-chips span{padding:8px 14px;font-size:.92rem;border-radius:14px}.pr-chips b{font-size:1.5rem}.pr-ctl{flex-wrap:wrap;justify-content:center;gap:6px}.pr-ctl button{padding:7px 12px;font-size:.82rem}}
+html{overflow-x:hidden}body{overflow-x:clip;max-width:100vw}</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+  <div class="i-half l"></div><div class="i-half r"></div>
+  <div class="i-core">
+    <div class="i-sun"></div><div class="i-ring"></div><div class="i-ring r2"></div><div class="i-ring r3"></div>
+    <h1 class="i-title">شمس</h1>
+    <p class="i-sub">S H A M S</p>
+    <p class="i-sub2">يستيقظ الضوء…</p>
+    <span class="i-skip">اضغط للتخطي</span>
+  </div>
+</div>
+
+<canvas id="cosmos"></canvas>
+<div class="vignette"></div><div class="grain"></div>
+<div class="beam" id="beam"></div>
+<div id="flash"></div>
+
+<header class="topbar">
+  <div class="brand"><div class="logo">☀</div><b>شمس</b></div>
+  <nav class="nav" id="nav">
+    <a href="#top" class="on">البداية</a><a href="#calc">حاسبتك</a><a href="#day">يوم الشمس</a><a href="#deck">التحكم</a><a href="#live">الآن</a><a href="#path">المسار</a><a href="#hourly">الساعات</a><a href="#week">الأسبوع</a><a href="#year">السنة</a>
+  </nav>
+  <div class="top-info">
+    <div class="clock"><span class="muted">الوقت في الموقع</span><br><strong id="locClock">--:--:--</strong></div>
+    <div class="status" id="status"><span class="dot"></span><span id="statusText">جاري التحميل…</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <span class="eyebrow rvh" style="--i:0">نموذج تجريبي • تجربة سينمائية</span>
+      <h1 class="mega rvh" style="--i:1">شمس</h1>
+      <p class="tagline rvh" style="--i:2">منصة حساب وتتبع إنتاج الألواح الشمسية<br>بحركة الشمس الحقيقية فوق رأسك</p>
+      <span class="credit-tag rvh" style="--i:3">إعداد وتطوير: بتال الزهراني — شعبة الهندسة</span>
+      <p class="place-line rvh" style="--i:4">📍 <b id="heroPlace">—</b> • <span id="heroClock">--:--</span></p>
+      <div class="cta rvh" style="--i:5">
+        <button class="btn" id="cineBtn">🎬 وضع السينما</button>
+        <button class="btn ghost" data-open-pres="1">🎓 ورّيها للمعلم</button>
+        <a class="btn ghost" href="#deck" style="text-decoration:none">ابدأ التحكم ↓</a>
+      </div>
+    </div>
+    <div class="gauge-wrap rvh" style="--i:3">
+      <canvas id="gauge"></canvas>
+      <div class="gauge-center">
+        <span class="kpi-label"><span class="pulse"></span> القدرة الآن</span>
+        <strong id="kNow">—</strong>
+        <small id="kNowSub">—</small>
+        <div class="bar"><i id="kNowBar"></i></div>
+      </div>
+    </div>
+    <div class="scrollhint rvh" style="--i:7"><i></i><span>مرر للأسفل</span></div>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi rv" style="--d:.0s"><span class="ico">⚡</span><span class="kpi-label">إنتاج اليوم المتوقع</span><strong id="kToday">—</strong><small id="kTodaySub">—</small></div>
+    <div class="kpi rv" style="--d:.1s"><span class="ico">🔆</span><span class="kpi-label">ساعات الذروة الشمسية (PSH)</span><strong id="kPsh">—</strong><small id="kPshSub">—</small></div>
+    <div class="kpi rv" style="--d:.2s"><span class="ico">🚀</span><span class="kpi-label">أعلى قدرة اليوم</span><strong id="kPeak">—</strong><small id="kPeakSub">—</small></div>
+    <div class="kpi rv" style="--d:.3s"><span class="ico">📅</span><span class="kpi-label">إنتاج 7 أيام</span><strong id="kWeek">—</strong><small id="kWeekSub">—</small></div>
+  </section>
+
+  <div class="chapter" id="calc"><span>جديد</span><h3>بيتك كم يحتاج؟</h3><i></i></div>
+  <section class="x3-grid">
+    <div class="card rv fromR">
+      <div class="card-head"><h2>🏠 حاسبة بيتك</h2></div>
+      <label for="x3Bill">كم فاتورة الكهرباء عندك في الشهر؟</label>
+      <div class="x3-field"><input id="x3Bill" type="number" inputmode="numeric" min="50" max="20000" step="10" value="500" /><b>ريال / شهر</b></div>
+      <label style="margin-top:14px">كم تبغى الألواح تغطي من فاتورتك؟</label>
+      <div class="x3-chips" id="x3Cover"><button class="x3-chip on" data-v="1">كلها</button><button class="x3-chip" data-v=".75">ثلاثة أرباعها</button><button class="x3-chip" data-v=".5">نصفها</button></div>
+      <ul class="x3-assume">
+        <li>سعر الكهرباء: 18 هللة لكل ك.و.س (البيوت، لين 6000 ك.و.س في الشهر)، مع ضريبة 15٪</li>
+        <li>المصدر: هيئة تنظيم الكهرباء (SERA) — <a href="https://www.sera.gov.sa/consumer/electric-tariff/electric-tariff-categories/consumption-tariff" target="_blank" rel="noopener">تعريفة الاستهلاك</a></li>
+        <li>اللوح الواحد: 550 واط، ويأخذ تقريباً 2.6 م² من السطح</li>
+        <li>شمس جدة: كل 1 ك.و من الألواح يعطي حوالي 1650 ك.و.س في السنة، بعد خسارة الغبار والحرارة. يعني اللوح الواحد حوالي 2.5 ك.و.س في اليوم</li>
+        <li>الحساب تقريبي، وما يشمل رسوم العداد.</li>
+        <li>التوفير أقصى توفير نظري، على فرض إن البيت يستهلك كل الكهرباء اللي تنتجها الألواح. إذا زاد الإنتاج، الفائض اللي يروح للشبكة ينحسب له رصيد بطريقة مختلفة حسب صافي الفوترة في المادة 11 من تنظيم الاستهلاك الذاتي.</li>
+      
+</ul>
+    </div>
+    <div class="card rv" style="--d:.1s">
+      <div class="card-head"><h2>☀ النتيجة</h2></div>
+      <div class="x3-res" id="x3Res" aria-live="polite">
+        <div class="x3-r hl"><span>عدد الألواح اللي تحتاجها</span><strong id="x3Panels">—</strong><small id="x3PanelsSub">—</small></div>
+        <div class="x3-r"><span>أقصى توفير نظري في السنة</span><strong id="x3Save">—</strong><small id="x3SaveSub">—</small></div>
+        <div class="x3-r"><span>فاتورتك بعد الألواح</span><strong id="x3After">—</strong><small>في الشهر تقريباً</small></div>
+        <div class="x3-r"><span>إنتاج الألواح في السنة</span><strong id="x3Prod">—</strong><small id="x3ProdSub">—</small></div>
+        <div class="x3-r"><span>تنقص من الكربون</span><strong id="x3Co2">—</strong><small>طن في السنة</small></div>
+      </div>
+      <button id="x3SeeDay" class="btn full">شوف يوم ألواحك مع الشمس ↓</button>
+    </div>
+  </section>
+
+  <div class="chapter" id="day"><span>جديد</span><h3>يوم كامل مع الشمس</h3><i></i></div>
+  <section class="card rv">
+    <div class="card-head"><h2>🌅 جدة الحين: الشمس وإنتاج الألواح</h2><span class="x3-step">النظام: <button id="x3Minus" aria-label="أنقص لوح">−</button><b id="x3N">10</b><button id="x3Plus" aria-label="زد لوح">+</button> ألواح</span></div>
+    <canvas id="x3Cv"></canvas>
+    <div class="x3-live">
+      <div class="x3-r"><span>الوقت في جدة</span><strong id="x3Time">—</strong><small id="x3Mode">الوقت الحقيقي</small></div>
+      <div class="x3-r"><span>القدرة الآن</span><strong id="x3Pow">—</strong><small id="x3Elev">—</small></div>
+      <div class="x3-r"><span>إنتاج لين الحين</span><strong id="x3Cum">—</strong><small id="x3Tot">—</small></div>
+      <div class="x3-r"><span>الشروق والغروب</span><strong id="x3SunT" style="font-size:1.15rem">—</strong><small id="x3Peak">—</small></div>
+    </div>
+    <div class="x3-ctrl">
+      <button id="x3Play" class="btn small">▶ شغّل اليوم كامل</button>
+      <button id="x3Now" class="btn small ghost">🕒 الوقت الحقيقي</button>
+      <input id="x3Slide" type="range" min="0" max="1439" step="1" value="720" aria-label="اسحب الوقت" />
+    </div>
+    <div class="x3-bars" id="x3Bars"></div>
+    <p class="x3-note">إنتاج كل ساعة بالك.و.س. تقدير لمتوسط أيام السنة في جدة (غبار وسحب عادية)، والشمس تتحرك بالوقت الحقيقي حسب توقيت جدة.</p>
+  </section>
+
+  <div class="chapter" id="deck"><span>٠١</span><h3>غرفة التحكم</h3><i></i></div>
+  <section class="deck">
+    <div style="display:grid;gap:18px;align-content:start">
+      <div class="card rv fromR">
+        <div class="card-head"><h2>📍 الموقع</h2></div>
+        <div class="search">
+          <input id="searchInput" type="text" placeholder="ابحث عن مدينة… (اتركه فارغاً لعرض الكل)" autocomplete="off" />
+          <button id="searchBtn" class="btn small">بحث</button>
+        </div>
+        <ul id="searchResults" class="results"></ul>
+        <p class="hint">اختر مدينة من نتائج البحث، أو أدخل الإحداثيات يدوياً.</p>
+        <div class="grid2">
+          <label>خط العرض<input id="lat" type="number" step="0.0001" min="-90" max="90" /></label>
+          <label>خط الطول<input id="lon" type="number" step="0.0001" min="-180" max="180" /></label>
+        </div>
+        <div class="row-btns">
+          <button id="applyCoords" class="btn ghost">تطبيق الإحداثيات</button>
+          <button id="geoBtn" class="btn ghost">📡 موقعي الحالي</button>
+        </div>
+        <p class="place" id="placeName">—</p>
+      </div>
+      <div class="card rv fromR" style="--d:.1s">
+        <div class="card-head"><h2>⛅ ظروف الطقس (تلقائي)</h2></div>
+        <div class="live-grid" id="wxGrid"></div>
+        <p class="hint" id="wxNote">جاري تحديد الظروف…</p>
+      </div>
+    </div>
+    <div class="card rv fromL">
+      <div class="card-head"><h2>🔆 بيانات النظام</h2></div>
+      <div class="rig" id="rig">
+        <div class="rig-scene"><div class="rig-ground" id="rigGround">
+          <div class="rig-disc"></div>
+          <div class="rig-compass"><i style="--a:0deg">ش</i><i style="--a:90deg">شرق</i><i style="--a:180deg">ج</i><i style="--a:270deg">غرب</i></div>
+          <div class="rig-array" id="rigArray"></div>
+          <div class="rig-sun" id="rigSun"></div>
+        </div></div>
+        <div class="rig-readout"><span>الميل <b id="rigTilt">—</b></span><span>الاتجاه <b id="rigAz">—</b></span><span>الإضاءة <b id="rigLit">—</b></span></div>
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        <label>عدد الألواح<input id="panels" type="number" min="1" max="100000" step="1" /></label>
+        <label>قدرة اللوح (واط)<input id="watt" type="number" min="10" max="1000" step="5" /></label>
+        <label>زاوية الميل (°)<input id="tilt" type="number" min="0" max="90" step="1" /></label>
+        <label>اتجاه الألواح (°)<input id="az" type="number" min="0" max="359" step="1" /></label>
+      </div>
+      <div class="presets" id="azPresets">
+        <button data-az="90">شرق</button><button data-az="135">ج.شرق</button><button data-az="180">جنوب</button><button data-az="225">ج.غرب</button><button data-az="270">غرب</button><button data-az="0">شمال</button>
+      </div>
+      <p class="hint">الاتجاه مقاس من الشمال باتجاه عقارب الساعة (180° = جنوب).</p>
+      <details class="adv">
+        <summary>إعدادات متقدمة</summary>
+        <div class="grid2" style="margin-top:10px">
+          <label>الفاقد الكلي (%)<input id="loss" type="number" min="0" max="60" step="0.5" /></label>
+          <label>معامل الحرارة (%/°م)<input id="gamma" type="number" min="-1" max="0" step="0.01" /></label>
+          <label>NOCT (°م)<input id="noct" type="number" min="35" max="60" step="1" /></label>
+          <label>انعكاسية الأرض<input id="albedo" type="number" min="0" max="0.9" step="0.05" /></label>
+          <label class="span2">سعر الكيلوواط ساعة (ريال)<input id="price" type="number" min="0" max="10" step="0.01" /></label>
+        </div>
+      </details>
+      <div class="sysbox">
+        <div><span>قدرة النظام</span><strong id="kwp">—</strong></div>
+        <div><span>الميل الأمثل للأسبوع</span><strong id="bestWeek">—</strong></div>
+        <div><span>الميل الأمثل السنوي</span><strong id="bestYear">—</strong></div>
+      </div>
+      <button id="useBest" class="btn ghost full">استخدم الميل الأمثل السنوي</button>
+      <button id="refreshBtn" class="btn full">🔄 إعادة الحساب</button>
+    </div>
+  </section>
+
+  <div class="chapter" id="live"><span>٠٢</span><h3>الشمس الآن</h3><i></i></div>
+  <section class="card rv">
+    <div class="card-head"><h2>🌞 تتبع الشمس الآن</h2><span class="muted" id="liveUpdated">—</span></div>
+    <div class="live-grid" id="liveGrid"></div>
+  </section>
+
+  <div class="chapter" id="path"><span>٠٣</span><h3>مسار الشمس</h3><i></i></div>
+  <section class="card rv">
+    <div class="card-head"><h2>🧭 حركة الشمس ومسارها</h2><div class="day-tabs" id="dayTabs"></div></div>
+    <div class="sun-layout">
+      <div class="sky-wrap" id="skyWrap">
+        <canvas id="sky"></canvas>
+        <div class="legend"><span><i class="lg sel"></i> اليوم المختار</span><span><i class="lg sum"></i> الانقلاب الصيفي</span><span><i class="lg win"></i> الانقلاب الشتوي</span><span><i class="lg pan"></i> اتجاه الألواح</span></div>
+        <p class="hint" style="text-align:center">اسحب على القبة السماوية لتحريك الشمس</p>
+      </div>
+      <div class="sim">
+        <div class="sim-controls">
+          <button id="playBtn" class="btn small">▶ تشغيل</button>
+          <button id="nowBtn" class="btn small ghost">الآن</button>
+          <strong id="selTime" class="sel-time">12:00</strong>
+        </div>
+        <input id="timeSlider" type="range" min="0" max="1435" step="5" value="720" />
+        <div class="sim-grid" id="simGrid"></div>
+        <div class="sun-times" id="sunTimes"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="chapter" id="hourly"><span>٠٤</span><h3>نبض الإنتاج</h3><i></i></div>
+  <section class="card rv">
+    <div class="card-head"><h2>📈 الإنتاج والإشعاع بالساعة</h2><span class="muted" id="hourlyTitle">—</span></div>
+    <div class="chart-box tall"><canvas id="hourlyChart"></canvas></div>
+    <p class="hint">اضغط على أي ساعة في الرسم لعرض موقع الشمس والقدرة في تلك اللحظة.</p>
+  </section>
+
+  <div class="chapter" id="week"><span>٠٥</span><h3>الأسبوع القادم</h3><i></i></div>
+  <section class="card rv">
+    <div class="card-head"><h2>📅 توقعات 7 أيام (حسب ظروف الطقس المدخلة)</h2>
+      <div class="head-actions no-print"><button id="csvBtn" class="btn small ghost">⬇ تصدير CSV</button><button id="printBtn" class="btn small ghost">🖨 طباعة / PDF</button></div></div>
+    <div class="chart-box"><canvas id="weekChart"></canvas></div>
+    <div class="table-wrap">
+      <table id="weekTable"><thead><tr>
+        <th>اليوم</th><th>الشروق</th><th>الغروب</th><th>طول النهار</th><th>سطوع الشمس</th><th>PSH أفقي</th><th>PSH على اللوح</th><th>السحب</th><th>العظمى</th><th>أعلى قدرة</th><th>الإنتاج</th><th>التوفير</th>
+      </tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <div class="chapter" id="year"><span>٠٦</span><h3>السنة كاملة</h3><i></i></div>
+  <section class="card rv">
+    <div class="card-head"><h2>🗓️ التقدير الشهري والسنوي (تقدير مناخي)</h2><span class="muted" id="annualSum">—</span></div>
+    <div class="chart-box"><canvas id="monthChart"></canvas></div>
+  </section>
+
+  <footer class="foot">
+    النموذج: موقع الشمس بخوارزمية NOAA • إشعاع السماء الصافية (Haurwitz) معدّل بالغطاء السحابي • الإشعاع على السطح المائل بنموذج Liu-Jordan • التقديرات تقريبية وليست بديلاً عن دراسة هندسية.
+    <div class="credit-foot">إعداد وتطوير: بتال الزهراني — شعبة الهندسة</div>
+  </footer>
+</main>
+
+<div class="cine-ui" id="cineUI">
+  <div class="cine-cap" id="cineCap"></div>
+  <div class="cine-time" id="cineTime">12:00</div>
+  <div class="cine-row"><span>القدرة <b id="cinePow">—</b></span><span>ارتفاع الشمس <b id="cineElev">—</b></span><span id="cinePlace"></span></div>
+  <button class="btn ghost cine-close" id="cineClose">✕ إنهاء العرض</button>
+</div>
+<div id="pres" role="dialog" aria-label="وضع العرض" aria-hidden="true">
+  <div class="pr-bar"><i id="prFill"></i></div>
+  <div class="pr-slide on" data-s="0"><div class="pr-ico">☀</div><h2>شمس</h2><p>منصة تحسب وتتبع إنتاج الألواح الشمسية<br>بحركة الشمس الحقيقية فوق رأسك</p></div>
+  <div class="pr-slide" data-s="1"><div class="pr-ico">🏙</div><h2>ليش الشمس؟</h2><p>جدة فيها شمس قوية معظم السنة، لكن ناس كثير ما تعرف كم لوح يحتاج بيتها، وكم توفر من الفاتورة.</p><div class="pr-chips"><span><b>~6</b>ك.و.س لكل م² يومياً</span><span><b>~2.5</b>ك.و.س من اللوح الواحد يومياً</span></div></div>
+  <div class="pr-slide" data-s="2"><div class="pr-ico">🧮</div><h2>كيف نحسب؟</h2><p>نحسب مكان الشمس في كل لحظة، ونضيف الطقس الحقيقي وبيانات ناسا للمناخ، ونطلع إنتاج اللوح حسب ميله واتجاهه.</p><div class="pr-chips"><span>موقع الشمس NOAA</span><span>الطقس Open-Meteo</span><span>المناخ NASA</span></div></div>
+  <div class="pr-slide" data-s="3"><div class="pr-ico">🎬</div><h2>وش يسوي الموقع؟</h2><p>يرسم مسار الشمس، ويرسم الألواح بالميل والاتجاه، ويوريك إنتاج كل ساعة، وفيه وضع سينما وحاسبة للبيت.</p><div class="pr-chips"><span>مسار الشمس</span><span>رسمة الألواح</span><span>إنتاج كل ساعة</span><span>وضع السينما</span></div></div>
+  <div class="pr-slide" data-s="4"><div class="pr-ico">🏠</div><h2>مثال: بيت فاتورته <span id="prBill">500</span> ريال</h2><p>الحاسبة تقول إنه يحتاج:</p><div class="pr-chips"><span><b id="prPanels">—</b>لوح</span><span><b id="prSave">—</b>ريال توفير في السنة</span><span><b id="prCo2">—</b>طن كربون أقل في السنة</span></div></div>
+  <div class="pr-slide" data-s="5"><div class="pr-ico">🌍</div><h2>الشمس مجانية</h2><p>الفكرة بسيطة: نستفيد من شمس بلدنا ونوفر ونحافظ على البيئة. شكراً لكم</p></div>
+  <div class="pr-foot"><div class="pr-dots" id="prDots"></div><div class="pr-ctl"><button id="prPrev">‹ السابق</button><button id="prPause">⏸ إيقاف</button><button id="prNext">التالي ›</button><button id="prClose">✕ إنهاء</button></div><div class="pr-credit">إعداد وتطوير: بتال الزهراني — شعبة الهندسة</div></div>
+</div>
+<div id="watermark" class="watermark" aria-hidden="true"></div>
+<div id="toast" class="toast"></div>
+<script>
+/* ==========================================================
+   منصة شمس — حساب وتتبع إنتاج الألواح الشمسية
+   - موقع الشمس: خوارزمية NOAA
+   - الأرصاد: Open-Meteo (توقعات ساعية 7 أيام + القيم الحالية)
+   - المناخ: NASA POWER (متوسطات شهرية طويلة المدى)
+   - الإشعاع على سطح مائل: نموذج متساوي الانتشار (Liu-Jordan)
+   ========================================================== */
+'use strict';
+
+const $ = (s) => document.querySelector(s);
+const D2R = Math.PI / 180;
+const R2D = 180 / Math.PI;
+const STORE_KEY = 'shams-solar-x1';
+const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const NASA_KEYS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+const MONTH_DAYS = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const CREDIT = 'إعداد وتطوير: بتال الزهراني — شعبة الهندسة';
+const CO2_PER_KWH = 0.57; // كغ CO2 لكل ك.و.س (تقريبي لشبكات المنطقة)
+
+const DEFAULTS = {
+  lat: 24.7136, lon: 46.6753, name: 'الرياض، المملكة العربية السعودية',
+  panels: 10, watt: 550, tilt: 25, az: 180,
+  cloudPct: 10, tavg: 30, tamp: 8, tannual: 26, wind: 12, windDir: null, wxSrc: '', wxNote: '', loss: 14, gamma: -0.35, noct: 45, albedo: 0.2, price: 0.18,
+};
+
+let S = loadSettings();
+let W = null;        // بيانات الأرصاد
+let M = null;        // النموذج المحسوب
+let NASA = null;     // بيانات المناخ الشهرية
+let nasaSun = null;  // مواقع الشمس المحسوبة مسبقاً لكل شهر
+let selDay = 0;
+let selMin = 720;
+let playTimer = null;
+let map, marker;
+const charts = {};
+const sunTimesCache = new Map();
+
+/* ---------------- أدوات عامة ---------------- */
+const mod = (a, n) => ((a % n) + n) % n;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const sum = (arr) => arr.reduce((a, b) => a + b, 0);
+const avg = (arr) => (arr.length ? sum(arr) / arr.length : 0);
+const num = (v, d = 1) => (v == null || !isFinite(v) ? '—' : Number(v).toFixed(d));
+const pad = (n) => String(n).padStart(2, '0');
+
+function fmtEnergy(kwh) {
+  if (!isFinite(kwh)) return '—';
+  if (kwh >= 10000) return (kwh / 1000).toFixed(1) + ' م.و.س';
+  return kwh.toFixed(kwh >= 100 ? 0 : 1) + ' ك.و.س';
+}
+function fmtPower(kw) {
+  if (!isFinite(kw)) return '—';
+  if (kw >= 1000) return (kw / 1000).toFixed(2) + ' م.واط';
+  if (kw < 1) return (kw * 1000).toFixed(0) + ' واط';
+  return kw.toFixed(2) + ' ك.واط';
+}
+function fmtMoney(v) { return isFinite(v) ? v.toFixed(v >= 100 ? 0 : 2) + ' ريال' : '—'; }
+
+/** وقت محلي للموقع (وليس لجهاز المستخدم) */
+function fmtHM(unix) {
+  if (unix == null || !W) return '—';
+  const d = new Date((unix + W.offset) * 1000);
+  return pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
+}
+function fmtDur(hours) {
+  if (!isFinite(hours)) return '—';
+  const h = Math.floor(hours);
+  const m = Math.round((hours - h) * 60);
+  return `${h}س ${pad(m === 60 ? 59 : m)}د`;
+}
+function fmtDay(unix, opts = { weekday: 'long', day: 'numeric', month: 'short' }) {
+  try {
+    return new Date((unix + 43200) * 1000).toLocaleDateString('ar-u-ca-gregory-nu-latn', { ...opts, timeZone: W.tz });
+  } catch {
+    return new Date((unix + 43200) * 1000).toLocaleDateString('ar-u-ca-gregory-nu-latn', opts);
+  }
+}
+function dirName(az) {
+  const names = ['شمال', 'شمال شرق', 'شرق', 'جنوب شرق', 'جنوب', 'جنوب غرب', 'غرب', 'شمال غرب'];
+  return names[Math.round(mod(az, 360) / 45) % 8];
+}
+
+function toast(msg, isErr = false) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isErr ? ' err' : '');
+  clearTimeout(t._h);
+  t._h = setTimeout(() => (t.className = 'toast'), 3500);
+}
+function setStatus(text, type = 'load') {
+  $('#status').className = 'status ' + type;
+  $('#statusText').textContent = text;
+}
+
+/* ---------------- الإعدادات ---------------- */
+function loadSettings() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    return { ...DEFAULTS, ...(s || {}) };
+  } catch { return { ...DEFAULTS }; }
+}
+function saveSettings() { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch { /* تجاهل */ } }
+
+const FIELDS = {
+  panels: [1, 100000], watt: [10, 1000], tilt: [0, 90], az: [0, 359.9],
+  loss: [0, 60], gamma: [-1, 0], noct: [35, 60], albedo: [0, 0.9], price: [0, 10],
+};
+function fillInputs() {
+  Object.keys(FIELDS).forEach((k) => ($('#' + k).value = S[k]));
+  $('#lat').value = S.lat.toFixed(4);
+  $('#lon').value = S.lon.toFixed(4);
+  $('#placeName').textContent = S.name || `${S.lat.toFixed(3)}, ${S.lon.toFixed(3)}`;
+  markAzPreset();
+}
+function readInputs() {
+  Object.entries(FIELDS).forEach(([k, [lo, hi]]) => {
+    const v = parseFloat($('#' + k).value);
+    if (isFinite(v)) S[k] = clamp(v, lo, hi);
+  });
+  S.panels = Math.round(S.panels);
+  saveSettings();
+}
+function markAzPreset() {
+  document.querySelectorAll('#azPresets button').forEach((b) =>
+    b.classList.toggle('active', Number(b.dataset.az) === Number(S.az)));
+}
+
+/* ==========================================================
+   1) موقع الشمس — خوارزمية NOAA
+   ========================================================== */
+function refraction(elev) {
+  if (elev > 85) return 0;
+  const te = Math.tan(elev * D2R);
+  let r;
+  if (elev > 5) r = 58.1 / te - 0.07 / te ** 3 + 0.000086 / te ** 5;
+  else if (elev > -0.575) r = 1735 + elev * (-518.2 + elev * (103.4 + elev * (-12.79 + elev * 0.711)));
+  else r = -20.772 / te;
+  return r / 3600;
+}
+
+function solarPosition(ms, lat, lon) {
+  const jd = ms / 86400000 + 2440587.5;
+  const T = (jd - 2451545) / 36525;
+  const L0 = mod(280.46646 + T * (36000.76983 + T * 0.0003032), 360);
+  const Mdeg = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+  const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+  const Mr = Mdeg * D2R;
+  const C = Math.sin(Mr) * (1.914602 - T * (0.004817 + 0.000014 * T))
+    + Math.sin(2 * Mr) * (0.019993 - 0.000101 * T)
+    + Math.sin(3 * Mr) * 0.000289;
+  const omega = (125.04 - 1934.136 * T) * D2R;
+  const lambda = (L0 + C - 0.00569 - 0.00478 * Math.sin(omega)) * D2R;
+  const eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60;
+  const eps = (eps0 + 0.00256 * Math.cos(omega)) * D2R;
+  const decl = Math.asin(Math.sin(eps) * Math.sin(lambda));
+  const y = Math.tan(eps / 2) ** 2;
+  const L0r = L0 * D2R;
+  const eot = 4 * R2D * (y * Math.sin(2 * L0r) - 2 * e * Math.sin(Mr)
+    + 4 * e * y * Math.sin(Mr) * Math.cos(2 * L0r)
+    - 0.5 * y * y * Math.sin(4 * L0r) - 1.25 * e * e * Math.sin(2 * Mr));
+
+  const d = new Date(ms);
+  const utcMin = d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60 + d.getUTCMilliseconds() / 60000;
+  const tst = mod(utcMin + eot + 4 * lon, 1440);
+  const ha = (tst / 4 - 180) * D2R;
+  const latr = lat * D2R;
+  const cosZ = clamp(Math.sin(latr) * Math.sin(decl) + Math.cos(latr) * Math.cos(decl) * Math.cos(ha), -1, 1);
+  const zenGeo = Math.acos(cosZ) * R2D;
+  const az = mod(Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(latr) - Math.tan(decl) * Math.cos(latr)) * R2D + 180, 360);
+  const elevGeo = 90 - zenGeo;
+  const elev = elevGeo + refraction(elevGeo);
+  return { elev, elevGeo, zen: 90 - elev, az, decl: decl * R2D, eot };
+}
+
+/** أوقات الشروق والزوال والغروب لليوم المحلي الذي يبدأ عند dayStart (unix) */
+function sunTimes(dayStart, lat = S.lat, lon = S.lon) {
+  const key = `${dayStart}|${lat}|${lon}`;
+  if (sunTimesCache.has(key)) return sunTimesCache.get(key);
+  const H = -0.833;
+  let rise = null, set = null, noon = null, maxE = -90, prev = null, prevT = null;
+  for (let m = 0; m <= 1440; m += 2) {
+    const t = dayStart + m * 60;
+    const e = solarPosition(t * 1000, lat, lon).elevGeo;
+    if (prev != null) {
+      if (prev < H && e >= H && rise == null) rise = prevT + ((H - prev) / (e - prev)) * 120;
+      if (prev >= H && e < H) set = prevT + ((prev - H) / (prev - e)) * 120;
+    }
+    if (e > maxE) { maxE = e; noon = t; }
+    prev = e; prevT = t;
+  }
+  const first = solarPosition(dayStart * 1000, lat, lon).elevGeo;
+  let dayLen;
+  if (rise != null && set != null) dayLen = (set - rise) / 3600;
+  else dayLen = first > H ? 24 : 0; // نهار قطبي / ليل قطبي
+  const res = { rise, set, noon, maxElev: maxE + refraction(maxE), dayLen };
+  sunTimesCache.set(key, res);
+  return res;
+}
+
+/* ==========================================================
+   2) الإشعاع على سطح اللوح + قدرة النظام
+   ========================================================== */
+function transpose(pos, ghi, dni, dhi, tilt = S.tilt, azP = S.az, albedo = S.albedo) {
+  if (pos.elev <= 0 || ghi <= 0) return { poa: 0, beam: 0, diff: 0, ground: 0, aoi: null };
+  const z = pos.zen * D2R;
+  const b = tilt * D2R;
+  const cosZ = Math.cos(z);
+  if (dni == null || !isFinite(dni)) dni = cosZ > 0.087 ? Math.max(0, (ghi - dhi) / cosZ) : 0;
+  if (dhi == null || !isFinite(dhi)) dhi = ghi;
+  const cosAOI = cosZ * Math.cos(b) + Math.sin(z) * Math.sin(b) * Math.cos((pos.az - azP) * D2R);
+  const beam = dni * Math.max(0, cosAOI);
+  const diff = dhi * (1 + Math.cos(b)) / 2;
+  const ground = ghi * albedo * (1 - Math.cos(b)) / 2;
+  return { poa: Math.max(0, beam + diff + ground), beam, diff, ground, aoi: Math.acos(clamp(cosAOI, -1, 1)) * R2D };
+}
+
+function pvPower(poa, tair) {
+  const t = tair == null || !isFinite(tair) ? 25 : tair;
+  const tcell = t + (poa * (S.noct - 20)) / 800;
+  if (poa <= 0) return { kw: 0, tcell: t };
+  const tempF = 1 + (S.gamma / 100) * (tcell - 25);
+  const kWp = (S.panels * S.watt) / 1000;
+  const kw = kWp * (poa / 1000) * tempF * (1 - S.loss / 100);
+  return { kw: Math.max(0, kw), tcell };
+}
+
+/* ==========================================================
+   3) بيانات الأرصاد
+   ========================================================== */
+/* نموذج السماء الصافية (Haurwitz) + تعديل الغطاء السحابي — يعمل محلياً بدون اتصال */
+function skyModel(pos, cloudFrac) {
+  const cz = Math.cos(pos.zen * D2R);
+  if (pos.elev <= 0 || cz < 0.02) return { ghi: 0, dni: 0, dhi: 0 };
+  const clear = 1098 * cz * Math.exp(-0.057 / cz);
+  const ghi = clear * (1 - 0.75 * Math.pow(cloudFrac, 3.4));
+  const kt = clamp(ghi / (1361 * cz), 0, 1);
+  const kd = kt < 0.22 ? 1 - 0.09 * kt : kt <= 0.8 ? 0.9511 - 0.1604 * kt + 4.388 * kt ** 2 - 16.638 * kt ** 3 + 12.336 * kt ** 4 : 0.165;
+  const dhi = ghi * clamp(kd, 0, 1);
+  return { ghi, dhi, dni: clamp((ghi - dhi) / cz, 0, 1000) };
+}
+
+/* ---------- ظروف الطقس التلقائية (يحددها Claude ولا يعدلها المستخدم) ---------- */
+function renderWx() {
+  $('#wxGrid').innerHTML = [
+    stat('متوسط الحرارة', num(S.tavg, 0) + ' °م', true),
+    stat('المدى اليومي', `${num(S.tavg - S.tamp, 0)} – ${num(S.tavg + S.tamp, 0)} °م`),
+    stat('الغطاء السحابي', num(S.cloudPct, 0) + '%'),
+    stat('سرعة الرياح', num(S.wind, 0) + ' كم/س'),
+    stat('اتجاه الرياح (من)', S.windDir == null ? '—' : `${num(S.windDir, 0)}° ${dirName(S.windDir)}`, true),
+  ].join('');
+  $('#wxNote').textContent = `${S.wxNote ? S.wxNote + ' • ' : ''}${S.wxSrc} — القيم تحدد تلقائياً للموقع والشهر الحالي ولا يمكن تعديلها.`;
+}
+let wxReq = 0;
+async function autoWeather() {
+  const id = ++wxReq;
+  const n = (v, lo, hi) => (isFinite(+v) && v !== null && v !== '' ? clamp(+v, lo, hi) : null);
+  let w = null, src = 'تقدير محلي';
+  try {
+    const sample = window.claude && (await window.claude.use('sample'));
+    if (sample) {
+      const r = await sample.json(
+        `You are a climatology expert helping size solar panels. Location: ${S.name} (lat ${S.lat}, lon ${S.lon}). Current month: ${MONTHS[new Date().getMonth()]}. `
+        + 'Give typical conditions for this place and month. Reply with ONLY a JSON object, no markdown: '
+        + '{"tavg": mean daytime-to-night air temperature in C this month, "tamp": half of the typical daily temperature swing in C, '
+        + '"tannual": annual mean air temperature in C, "cloud": mean cloud cover percent this month, "wind": mean wind speed km/h, '
+        + '"windDir": prevailing direction the wind comes FROM in degrees 0-359, "note": one short Arabic sentence (max 14 words) describing the typical weather}',
+        { modelTier: 'quick' });
+      if (r && n(r.tavg, -40, 60) != null) { w = r; src = 'المصدر: Claude (تقدير مناخي)'; }
+    }
+  } catch (e) { /* نستخدم التقدير المحلي */ }
+  if (id !== wxReq) return;
+  const mi = new Date().getMonth();
+  const annual = 31.5 - 0.0095 * S.lat * S.lat;
+  const sg = S.lat >= 0 ? 1 : -1;
+  S.tannual = n(w && w.tannual, -40, 45) ?? annual;
+  S.tavg = n(w && w.tavg, -40, 60) ?? S.tannual + 8 * Math.cos(((mi - 6.5) / 12) * 2 * Math.PI) * sg;
+  S.tamp = n(w && w.tamp, 1, 20) ?? 7;
+  S.cloudPct = n(w && w.cloud, 0, 100) ?? 15;
+  S.wind = n(w && w.wind, 0, 150) ?? 12;
+  S.windDir = n(w && w.windDir, 0, 359.9);
+  S.wxNote = w && typeof w.note === 'string' ? w.note.slice(0, 120) : '';
+  S.wxSrc = src;
+  renderWx();
+}
+
+async function fetchWeather() {
+  const offH = Math.round(S.lon / 15);
+  const off = offH * 3600;
+  const cf = clamp(S.cloudPct / 100, 0, 1);
+  const nowL = Date.now() / 1000 + off;
+  const d0 = Math.floor(nowL / 86400) * 86400 - off;
+  const hours = [];
+  for (let i = 0; i < 168; i++) {
+    const t = d0 + (i + 1) * 3600, mid = t - 1800;
+    const m = skyModel(solarPosition(mid * 1000, S.lat, S.lon), cf);
+    const lh = (((mid + off) % 86400) / 3600);
+    hours.push({ t, ghi: m.ghi, dni: m.dni, dhi: m.dhi, temp: S.tavg + S.tamp * Math.cos(((lh - 15) / 24) * 2 * Math.PI), cloud: S.cloudPct, wind: S.wind });
+  }
+  const daily = [];
+  for (let i = 0; i < 7; i++) {
+    const t = d0 + i * 86400;
+    const st = sunTimes(t);
+    const hs = hours.slice(i * 24, i * 24 + 24);
+    daily.push({
+      t, sunrise: st.rise, sunset: st.set, daylight: st.dayLen, sunshine: st.dayLen * (1 - 0.8 * cf),
+      ghiSum: sum(hs.map((h) => h.ghi)) * 0.0036, tmax: S.tavg + S.tamp, tmin: S.tavg - S.tamp,
+    });
+  }
+  const tz = offH === 0 ? 'UTC' : `Etc/GMT${offH > 0 ? '-' : '+'}${Math.abs(offH)}`;
+  W = { offset: off, tz, tzAbbr: '', elevation: null, fetched: Date.now(), hours, daily, current: null };
+}
+
+async function fetchNasa() {
+  const cf = clamp(S.cloudPct / 100, 0, 1);
+  const y = new Date().getUTCFullYear();
+  const H = [], Hd = [], T = [];
+  nasaSun = NASA_KEYS.map((_, m) => {
+    const start = Date.UTC(y, m, 15) - (S.lon / 15) * 3600000;
+    const pts = [];
+    let g = 0, d = 0;
+    for (let k = 0; k < 144; k++) {
+      const p2 = solarPosition(start + k * 600000 + 300000, S.lat, S.lon);
+      if (p2.elev > 0) { pts.push(p2); const s = skyModel(p2, cf); g += s.ghi; d += s.dhi; }
+    }
+    H.push(g / 6000); Hd.push(d / 6000);
+    T.push(S.tannual + 8 * Math.cos(((m - 6.5) / 12) * 2 * Math.PI) * (S.lat >= 0 ? 1 : -1));
+    return pts;
+  });
+  NASA = { H, Hd, T };
+}
+
+/** تقدير الإشعاع على السطح المائل شهرياً (Liu-Jordan) */
+function monthlyTilted(m, tilt = S.tilt, azP = S.az) {
+  const H = NASA.H[m];
+  if (H == null) return null;
+  const pts = nasaSun[m];
+  let sZ = 0, sT = 0;
+  const b = tilt * D2R;
+  for (const p of pts) {
+    const z = p.zen * D2R;
+    const cz = Math.cos(z);
+    sZ += cz;
+    sT += Math.max(0, cz * Math.cos(b) + Math.sin(z) * Math.sin(b) * Math.cos((p.az - azP) * D2R));
+  }
+  const Rb = sZ > 0 ? sT / sZ : 0;
+  const fd = NASA.Hd[m] != null && H > 0 ? clamp(NASA.Hd[m] / H, 0, 1) : 0.3;
+  const Rt = (1 - fd) * Rb + fd * (1 + Math.cos(b)) / 2 + S.albedo * (1 - Math.cos(b)) / 2;
+  return H * Rt; // kWh/m²/day
+}
+function monthlyEnergy(m, tilt, azP) {
+  const Ht = monthlyTilted(m, tilt, azP);
+  if (Ht == null) return null;
+  const kWp = (S.panels * S.watt) / 1000;
+  const T = NASA.T[m] ?? 25;
+  const tempF = 1 + (S.gamma / 100) * (T + 22 - 25); // حرارة الخلية النهارية التقريبية
+  return kWp * Ht * MONTH_DAYS[m] * (1 - S.loss / 100) * tempF;
+}
+
+/* ==========================================================
+   4) النموذج
+   ========================================================== */
+function weatherAt(ts) {
+  const H = W.hours;
+  const c0 = H[0].t - 1800;
+  if (ts <= c0) return { ...H[0] };
+  for (let i = 0; i < H.length - 1; i++) {
+    const a = H[i].t - 1800, b = H[i + 1].t - 1800;
+    if (ts >= a && ts < b) {
+      const f = (ts - a) / (b - a);
+      const L = (k) => {
+        const x = H[i][k], y = H[i + 1][k];
+        if (x == null || y == null) return x ?? y;
+        return x + (y - x) * f;
+      };
+      return { t: ts, ghi: L('ghi'), dni: L('dni'), dhi: L('dhi'), temp: L('temp'), cloud: L('cloud'), wind: L('wind') };
+    }
+  }
+  return { ...H[H.length - 1] };
+}
+
+function stateAt(ts, useCurrent = false) {
+  const pos = solarPosition(ts * 1000, S.lat, S.lon);
+  let w = weatherAt(ts);
+  const c = W.current;
+  if (useCurrent && c && c.shortwave_radiation != null && Math.abs(c.time - ts) < 3600) {
+    w = {
+      ghi: c.shortwave_radiation, dni: c.direct_normal_irradiance, dhi: c.diffuse_radiation,
+      temp: c.temperature_2m ?? w.temp, cloud: c.cloud_cover ?? w.cloud, wind: c.wind_speed_10m ?? w.wind,
+    };
+  }
+  const tr = transpose(pos, w.ghi, w.dni, w.dhi);
+  const pw = pvPower(tr.poa, w.temp);
+  return { pos, w, tr, pw };
+}
+
+function compute() {
+  const kWp = (S.panels * S.watt) / 1000;
+  const d0 = W.daily[0].t;
+  const hours = W.hours.map((h) => {
+    const mid = h.t - 1800; // قيم الإشعاع متوسط الساعة السابقة
+    const pos = solarPosition(mid * 1000, S.lat, S.lon);
+    const tr = transpose(pos, h.ghi, h.dni, h.dhi);
+    const pw = pvPower(tr.poa, h.temp);
+    return { ...h, mid, pos, ...tr, kw: pw.kw, tcell: pw.tcell, day: Math.floor((mid - d0) / 86400) };
+  });
+  const days = W.daily.map((d, i) => {
+    const hs = hours.filter((h) => h.day === i);
+    const energy = sum(hs.map((h) => h.kw));
+    const pshPOA = sum(hs.map((h) => h.poa)) / 1000;
+    const pshH = d.ghiSum != null ? d.ghiSum / 3.6 : sum(hs.map((h) => h.ghi)) / 1000;
+    const peak = hs.reduce((a, h) => (h.kw > a.kw ? h : a), { kw: 0, mid: null });
+    const lit = hs.filter((h) => h.pos.elev > 0);
+    return {
+      ...d, hours: hs, energy, pshPOA, pshH,
+      peakKw: peak.kw, peakT: peak.mid,
+      cloud: avg((lit.length ? lit : hs).map((h) => h.cloud)),
+      st: sunTimes(d.t),
+    };
+  });
+  M = { kWp, hours, days };
+}
+
+function bestTiltWeek() {
+  let best = { tilt: 0, e: -1 };
+  for (let t = 0; t <= 75; t++) {
+    let e = 0;
+    for (const h of M.hours) {
+      if (h.pos.elev <= 0) continue;
+      e += pvPower(transpose(h.pos, h.ghi, h.dni, h.dhi, t).poa, h.temp).kw;
+    }
+    if (e > best.e) best = { tilt: t, e };
+  }
+  return best;
+}
+function bestTiltYear() {
+  if (!NASA) return null;
+  let best = { tilt: 0, e: -1 };
+  for (let t = 0; t <= 75; t++) {
+    let e = 0;
+    for (let m = 0; m < 12; m++) e += monthlyEnergy(m, t, S.az) || 0;
+    if (e > best.e) best = { tilt: t, e };
+  }
+  return best;
+}
+
+const CITIES = [
+  ['الرياض','السعودية',24.7136,46.6753],['جدة','السعودية',21.4858,39.1925],['مكة المكرمة','السعودية',21.3891,39.8579],
+  ['المدينة المنورة','السعودية',24.4686,39.6142],['الدمام','السعودية',26.4207,50.0888],['الخبر','السعودية',26.2172,50.1971],
+  ['الجبيل','السعودية',27.0046,49.646],['الطائف','السعودية',21.2703,40.4158],['أبها','السعودية',18.2164,42.5053],
+  ['تبوك','السعودية',28.3838,36.555],['نيوم','السعودية',28.0,35.2],['بريدة','السعودية',26.326,43.975],['حائل','السعودية',27.5114,41.7208],
+  ['جازان','السعودية',16.8892,42.5611],['نجران','السعودية',17.4933,44.1277],['الباحة','السعودية',20.0129,41.4677],
+  ['القاهرة','مصر',30.0444,31.2357],['دبي','الإمارات',25.2048,55.2708],['أبوظبي','الإمارات',24.4539,54.3773],
+  ['الدوحة','قطر',25.2854,51.531],['الكويت','الكويت',29.3759,47.9774],['مسقط','عُمان',23.5859,58.4059],
+  ['عمّان','الأردن',31.9454,35.9284],['لندن','بريطانيا',51.5072,-0.1276],['نيويورك','أمريكا',40.7128,-74.006],['طوكيو','اليابان',35.6762,139.6503],
+];
+function searchPlace() {
+  const norm = (s) => s.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').trim();
+  const q = norm($('#searchInput').value);
+  const ul = $('#searchResults');
+  const res = CITIES.filter((c) => !q || norm(c[0]).includes(q) || norm(c[1]).includes(q));
+  if (!res.length) { ul.innerHTML = '<li>لا توجد نتائج — أدخل الإحداثيات يدوياً</li>'; return; }
+  ul.innerHTML = res.map((c, i) => `<li data-i="${i}">${c[0]} <small>${c[1]} • ${c[2].toFixed(2)}, ${c[3].toFixed(2)}</small></li>`).join('');
+  ul.querySelectorAll('li').forEach((li) => li.addEventListener('click', () => {
+    const c = res[+li.dataset.i];
+    ul.innerHTML = '';
+    setLocation(c[2], c[3], `${c[0]}، ${c[1]}`);
+  }));
+}
+
+/* ==========================================================
+   ✦ الطبقة السينمائية — النسخة التجريبية
+   ========================================================== */
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOut = (t) => 1 - Math.pow(1 - t, 4);
+const easeBack = (t) => { const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const easeIO = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const angDiff = (a, b) => mod(a - b + 180, 360) - 180;
+const rgb = (h) => { if (Array.isArray(h)) return h; h = h.replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; };
+const mixc = (a, b, t) => { a = rgb(a); b = rgb(b); return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; };
+const rgba = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+
+const SKY = [
+  [-90, '#01020a', '#030614', '#080c22'], [-14, '#02040f', '#060b24', '#0e1436'], [-8, '#0a0f33', '#1d1747', '#3b2152'],
+  [-2, '#151c55', '#59306b', '#e0596a'], [3, '#27457f', '#b0618a', '#ff9d4d'], [10, '#3174c4', '#78a8dc', '#ffcb8e'],
+  [30, '#1f7bd8', '#55a9ee', '#acdaf7'], [90, '#0d5ec2', '#2b92e6', '#82c8f6'],
+];
+function skyCols(e) {
+  let i = 0;
+  while (i < SKY.length - 2 && e > SKY[i + 1][0]) i++;
+  const a = SKY[i], b = SKY[i + 1];
+  const t = clamp((e - a[0]) / (b[0] - a[0]), 0, 1);
+  return [1, 2, 3].map((k) => mixc(a[k], b[k], t));
+}
+
+/* ---------- حالة عامة للحركة ---------- */
+const FX = { px: 0, py: 0, tpx: 0, tpy: 0, scroll: 0, vis: {} };
+const cs = { elev: 25, dx: 0, tElev: 25, tDx: 0, warp: 0 };
+const GA = { v: 0, t: 0 };
+const stars = Array.from({ length: 280 }, () => ({ x: Math.random(), y: Math.random() * .85, r: Math.random() * 1.3 + .25, p: Math.random() * 6.28, s: .6 + Math.random() * 2, z: .3 + Math.random() }));
+const motes = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 2 + .6, v: .02 + Math.random() * .05, p: Math.random() * 6.28 }));
+const clouds = Array.from({ length: 14 }, (_, i) => ({
+  x: Math.random(), y: .08 + Math.random() * .42, s: .7 + Math.random() * 1.1, sp: .5 + Math.random() * .8, a: 0, k: (i + 1) / 14,
+  puffs: Array.from({ length: 5 }, () => ({ dx: (Math.random() - .5) * 1.7, dy: (Math.random() - .5) * .3, r: .38 + Math.random() * .42 })),
+}));
+let shoot = null;
+
+function fitCanvas(cv, maxDpr = 1.5) {
+  const dpr = Math.min(maxDpr, window.devicePixelRatio || 1);
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (!w || !h) return null;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h, dpr };
+}
+
+/* ---------- الكون: سماء حية تتبع الشمس المختارة ---------- */
+function drawCosmos(now, dt) {
+  const f = fitCanvas($('#cosmos'), 1.25);
+  if (!f) return;
+  const { ctx, w: W, h: H } = f;
+  const k = 1 - Math.exp(-dt / 280);
+  cs.elev = lerp(cs.elev, cs.tElev, k);
+  cs.dx = lerp(cs.dx, cs.tDx, k);
+  cs.warp *= Math.exp(-dt / 520);
+  const e = cs.elev;
+  const [top, mid, bot] = skyCols(e);
+  const hy = H * .76 - FX.scroll * .04;
+  const g = ctx.createLinearGradient(0, 0, 0, hy);
+  g.addColorStop(0, rgba(top)); g.addColorStop(.55, rgba(mid)); g.addColorStop(1, rgba(bot));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  const sunCol = mixc('#ff5a14', '#fff2cc', clamp((e + 2) / 36, 0, 1));
+  const sx = W * (.5 + cs.dx / 150 * .46) - FX.px * 18;
+  const sy = hy - (e / 90) * H * .70 - FX.py * 8;
+  const night = clamp((-e - 3) / 11, 0, 1);
+  const dayF = clamp((e + 6) / 22, .12, 1);
+
+  // نجوم
+  if (night > .01 || cs.warp > .03) {
+    const a0 = Math.max(night, cs.warp * .8);
+    const cx = W / 2, cy = hy * .6;
+    for (const s of stars) {
+      const x = s.x * W - FX.px * 10 * s.z, y = s.y * hy * 1.05 - FX.py * 6 * s.z;
+      const tw = .55 + .45 * Math.sin(now / 700 * s.s + s.p);
+      ctx.fillStyle = `rgba(255,248,235,${a0 * tw * s.z})`;
+      if (cs.warp > .04) {
+        const dx = x - cx, dy = y - cy;
+        ctx.strokeStyle = `rgba(255,235,200,${a0 * .7 * s.z})`; ctx.lineWidth = s.r;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + dx * cs.warp * .55, y + dy * cs.warp * .55); ctx.stroke();
+      } else { ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.283); ctx.fill(); }
+    }
+    if (night > .5 && !shoot && Math.random() < dt / 7000) shoot = { x: Math.random() * W * .8 + W * .1, y: Math.random() * hy * .35, t: 0 };
+    if (shoot) {
+      shoot.t += dt / 700;
+      const px = shoot.x + shoot.t * 240, py = shoot.y + shoot.t * 110;
+      const gr = ctx.createLinearGradient(px, py, px - 110, py - 50);
+      gr.addColorStop(0, `rgba(255,255,255,${1 - shoot.t})`); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.strokeStyle = gr; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - 110, py - 50); ctx.stroke();
+      if (shoot.t >= 1) shoot = null;
+    }
+  }
+
+  // قمر
+  const me = -e;
+  if (me > 2 && night > .02) {
+    const mx = W - sx, my = hy - (me / 90) * H * .62;
+    const mg = ctx.createRadialGradient(mx, my, 0, mx, my, 130);
+    mg.addColorStop(0, `rgba(190,210,255,${.35 * night})`); mg.addColorStop(1, 'rgba(190,210,255,0)');
+    ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, 130, 0, 6.283); ctx.fill();
+    const md = ctx.createRadialGradient(mx - 6, my - 6, 2, mx, my, 26);
+    md.addColorStop(0, `rgba(255,255,248,${night})`); md.addColorStop(1, `rgba(190,200,225,${night})`);
+    ctx.fillStyle = md; ctx.beginPath(); ctx.arc(mx, my, 24, 0, 6.283); ctx.fill();
+    ctx.fillStyle = `rgba(120,135,170,${.35 * night})`;
+    [[-8, -5, 5], [7, 6, 4], [3, -10, 3]].forEach(([a, b, r]) => { ctx.beginPath(); ctx.arc(mx + a, my + b, r, 0, 6.283); ctx.fill(); });
+  }
+
+  // وهج الأفق
+  const ga = clamp(1 - Math.abs(e - 2) / 26, 0, 1);
+  if (ga > .01) {
+    const gr = ctx.createRadialGradient(sx, hy, 0, sx, hy, W * .75);
+    gr.addColorStop(0, rgba(sunCol, ga * .8)); gr.addColorStop(.35, rgba(mixc(sunCol, mid, .5), ga * .35)); gr.addColorStop(1, rgba(sunCol, 0));
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+  }
+
+  // الشمس
+  const vis = clamp((e + 16) / 14, 0, 1);
+  if (vis > .01) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const R = Math.min(W, H) * .62;
+    const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, R);
+    sg.addColorStop(0, rgba(sunCol, .75 * vis)); sg.addColorStop(.18, rgba(sunCol, .32 * vis)); sg.addColorStop(1, rgba(sunCol, 0));
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 6.283); ctx.fill();
+    // أشعة دوّارة
+    ctx.translate(sx, sy); ctx.rotate(now / 9000);
+    for (let i = 0; i < 28; i++) {
+      ctx.rotate(6.283 / 28);
+      const len = R * (.55 + .35 * Math.sin(i * 12.9 + now / 1300));
+      const rg = ctx.createLinearGradient(0, 0, len, 0);
+      rg.addColorStop(0, rgba(sunCol, .2 * vis)); rg.addColorStop(1, rgba(sunCol, 0));
+      ctx.fillStyle = rg;
+      ctx.beginPath(); ctx.moveTo(0, -4 - (i % 3) * 2); ctx.lineTo(len, 0); ctx.lineTo(0, 4 + (i % 3) * 2); ctx.fill();
+    }
+    ctx.restore();
+    const pr = 34 + 3 * Math.sin(now / 480);
+    const cg = ctx.createRadialGradient(sx, sy, 0, sx, sy, pr);
+    cg.addColorStop(0, `rgba(255,255,255,${vis})`); cg.addColorStop(.7, rgba(mixc(sunCol, '#ffffff', .5), vis)); cg.addColorStop(1, rgba(sunCol, 0));
+    ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(sx, sy, pr, 0, 6.283); ctx.fill();
+    // انعكاسات العدسة
+    if (e > 3) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const vx = W / 2 - sx, vy = H / 2 - sy;
+      [[.45, 26, .1], [.8, 48, .07], [1.25, 18, .12], [1.6, 70, .05]].forEach(([t, r, a], i) => {
+        const fx = sx + vx * t, fy = sy + vy * t;
+        ctx.fillStyle = rgba(i % 2 ? [120, 190, 255] : [255, 200, 120], a * vis);
+        ctx.beginPath(); ctx.arc(fx, fy, r, 0, 6.283); ctx.fill();
+      });
+      ctx.restore();
+    }
+  }
+
+  // غيوم
+  const cc = clamp(S.cloudPct / 100, 0, 1);
+  const want = cc < .03 ? 2 : Math.round(2 + cc * 12);
+  const wd = S.windDir == null ? 270 : S.windDir;
+  const vx = Math.sin(wd * D2R) * 0.000012 * (.5 + S.wind / 14);
+  const cloudCol = mixc(mixc([26, 32, 58], [250, 249, 247], dayF), sunCol, ga * .35);
+  clouds.forEach((c, i) => {
+    c.a = lerp(c.a, i < want ? 1 : 0, .02);
+    if (c.a < .01) return;
+    c.x += vx * dt * c.sp; if (c.x > 1.25) c.x = -.25; if (c.x < -.25) c.x = 1.25;
+    const cx = c.x * W - FX.px * 24 * c.k, cy = c.y * hy;
+    const base = 120 * c.s;
+    ctx.globalAlpha = c.a * (.2 + .34 * cc + .08 * dayF);
+    for (const p of c.puffs) {
+      const r = base * p.r;
+      const gg = ctx.createRadialGradient(cx + p.dx * base, cy + p.dy * base, 0, cx + p.dx * base, cy + p.dy * base, r);
+      gg.addColorStop(0, rgba(cloudCol, .9)); gg.addColorStop(1, rgba(cloudCol, 0));
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(cx + p.dx * base, cy + p.dy * base, r, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  });
+
+  // كثبان
+  const dark = [4, 6, 14];
+  const rim = clamp(1 - Math.abs(e - 4) / 30, 0, 1);
+  for (let L = 0; L < 3; L++) {
+    const base = hy + H * (.012 + L * .05) + FX.scroll * (.02 + L * .035);
+    const amp = H * (.05 - L * .008), fq = (2.1 + L * 1.15) / W * 3, ph = L * 2.3 - FX.px * (1 + L) * .4;
+    ctx.beginPath(); ctx.moveTo(0, H + 5);
+    const pts = [];
+    for (let x = 0; x <= W + 14; x += 14) {
+      const y = base + amp * Math.sin(x * fq + ph) + amp * .45 * Math.sin(x * fq * 2.7 + L * 3 + ph * .5);
+      ctx.lineTo(x, y); pts.push([x, y]);
+    }
+    ctx.lineTo(W + 14, H + 5); ctx.closePath();
+    const c1 = mixc(mixc(bot, mid, .2), dark, .52 + L * .17);
+    const dg = ctx.createLinearGradient(0, base - amp, 0, H);
+    dg.addColorStop(0, rgba(mixc(c1, sunCol, rim * .16 * (1 - L * .3)))); dg.addColorStop(1, rgba(mixc(c1, dark, .75)));
+    ctx.fillStyle = dg; ctx.fill();
+    if (L === 0 && vis > .2) {
+      ctx.strokeStyle = rgba(sunCol, rim * .55); ctx.lineWidth = 1.6; ctx.beginPath();
+      pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
+    }
+  }
+
+  // ذرّات ضوء
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const ma = (.12 + .5 * dayF * clamp(e / 20, 0, 1)) + night * .15;
+  for (const m of motes) {
+    m.y -= m.v * dt / 1000; m.x += Math.sin(now / 2400 + m.p) * dt * 0.00002 + vx * dt * 3;
+    if (m.y < -.05) { m.y = 1.05; m.x = Math.random(); }
+    if (m.x > 1.05) m.x = -.05; if (m.x < -.05) m.x = 1.05;
+    const a = ma * (.5 + .5 * Math.sin(now / 900 + m.p));
+    ctx.fillStyle = night > .4 ? `rgba(150,190,255,${a * .8})` : `rgba(255,214,140,${a})`;
+    ctx.beginPath(); ctx.arc(m.x * W, m.y * H, m.r, 0, 6.283); ctx.fill();
+  }
+  ctx.restore();
+}
+
+/* ---------- عداد الدائرة الرئيسي ---------- */
+function drawGauge(now) {
+  const f = fitCanvas($('#gauge'), 2);
+  if (!f) return;
+  const { ctx, w: size } = f;
+  ctx.clearRect(0, 0, size, size);
+  GA.v = lerp(GA.v, GA.t, .045);
+  const c = size / 2, R = size * .46, N = 90, frac = GA.v / 100;
+  const bg = ctx.createRadialGradient(c, c, R * .2, c, c, R * .96);
+  bg.addColorStop(0, 'rgba(6,12,30,.55)'); bg.addColorStop(.8, 'rgba(6,12,30,.35)'); bg.addColorStop(1, 'rgba(255,176,32,.14)');
+  ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(c, c, R * .96, 0, 6.283); ctx.fill();
+  // حلقات متحركة
+  ctx.lineWidth = 1.4;
+  ctx.strokeStyle = 'rgba(255,200,100,.35)'; ctx.setLineDash([3, 11]); ctx.lineDashOffset = -now / 40;
+  ctx.beginPath(); ctx.arc(c, c, R * .72, 0, 6.283); ctx.stroke();
+  ctx.strokeStyle = 'rgba(120,190,255,.28)'; ctx.setLineDash([34, 18]); ctx.lineDashOffset = now / 35;
+  ctx.beginPath(); ctx.arc(c, c, R * 1.015, 0, 6.283); ctx.stroke();
+  ctx.setLineDash([]);
+  // مسح دائري
+  if (ctx.createConicGradient) {
+    const cg = ctx.createConicGradient(now / 1500, c, c);
+    cg.addColorStop(0, 'rgba(255,190,70,0)'); cg.addColorStop(.12, 'rgba(255,190,70,.26)'); cg.addColorStop(.125, 'rgba(255,190,70,0)'); cg.addColorStop(1, 'rgba(255,190,70,0)');
+    ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(c, c, R * .8, 0, 6.283); ctx.fill();
+  }
+  // علامات
+  ctx.lineCap = 'round';
+  for (let i = 0; i < N; i++) {
+    const a = -Math.PI / 2 + (i / N) * 6.283, lit = i / N < frac;
+    const r1 = R * .8;
+    let r2 = R * (lit ? .96 : .88);
+    if (lit) r2 += Math.sin(now / 260 - i * .35) * 3.5;
+    const col = i / N < .5 ? mixc('#2ed397', '#ffd166', i / N * 2) : mixc('#ffd166', '#ff5a1a', (i / N - .5) * 2);
+    ctx.strokeStyle = lit ? rgba(col, .95) : 'rgba(255,255,255,.13)';
+    ctx.lineWidth = lit ? 3.4 : 2;
+    if (lit) { ctx.shadowColor = rgba(col, .9); ctx.shadowBlur = 10; }
+    ctx.beginPath(); ctx.moveTo(c + Math.cos(a) * r1, c + Math.sin(a) * r1); ctx.lineTo(c + Math.cos(a) * r2, c + Math.sin(a) * r2); ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+  // رأس القيمة
+  if (frac > .005) {
+    const a = -Math.PI / 2 + frac * 6.283;
+    const hx = c + Math.cos(a) * R * .98, hy2 = c + Math.sin(a) * R * .98;
+    const hg = ctx.createRadialGradient(hx, hy2, 0, hx, hy2, 22);
+    hg.addColorStop(0, 'rgba(255,255,255,.95)'); hg.addColorStop(1, 'rgba(255,170,40,0)');
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(hx, hy2, 22, 0, 6.283); ctx.fill();
+  }
+  // جسيمات مدارية
+  const orb = 3 + Math.round(frac * 6);
+  for (let i = 0; i < orb; i++) {
+    const a = now / (1800 - frac * 900) + i * (6.283 / orb), rr = R * (.64 + .05 * Math.sin(now / 600 + i));
+    ctx.fillStyle = `rgba(255,${190 + i * 6},100,${.5 + .4 * Math.sin(now / 300 + i)})`;
+    ctx.beginPath(); ctx.arc(c + Math.cos(a) * rr, c + Math.sin(a) * rr, 2.4, 0, 6.283); ctx.fill();
+  }
+}
+
+/* ---------- قبة السماء (مسار الشمس) ---------- */
+const dome = { key: '', pts: [], sum: [], win: [], t0: 0, sx: null, sy: null, trail: [], dragging: false, last: -1 };
+function buildDome() {
+  if (!W || !M) return;
+  const day = M.days[selDay];
+  const key = `${selDay}|${S.lat}|${S.lon}|${day.t}`;
+  if (dome.key === key) return;
+  dome.key = key; dome.t0 = performance.now(); dome.trail = [];
+  dome.pts = [];
+  for (let m = 0; m <= 1440; m += 5) {
+    const p = solarPosition((day.t + m * 60) * 1000, S.lat, S.lon);
+    dome.pts.push({ m, e: p.elev, a: p.az });
+  }
+  const y = new Date().getUTCFullYear();
+  const mk = (ds) => { const o = []; for (let m = 0; m <= 1440; m += 5) { const p = solarPosition((ds + m * 60) * 1000, S.lat, S.lon); o.push({ e: p.elev, a: p.az }); } return o; };
+  dome.sum = mk(Date.UTC(y, 5, 21) / 1000 - W.offset);
+  dome.win = mk(Date.UTC(y, 11, 21) / 1000 - W.offset);
+}
+function domeGeom(size) {
+  const cx = size / 2, cy = size / 2, R = size / 2 - 30;
+  return { cx, cy, R, P: (elev, az) => { const r = (R * (90 - elev)) / 90; return [cx + r * Math.sin(az * D2R), cy - r * Math.cos(az * D2R)]; } };
+}
+function drawDome(now) {
+  if (!M || !dome.pts.length) return;
+  const f = fitCanvas($('#sky'), 2);
+  if (!f) return;
+  const { ctx, w: size } = f;
+  ctx.clearRect(0, 0, size, size);
+  const { cx, cy, R, P } = domeGeom(size);
+  const [top, , bot] = skyCols(cs.elev);
+  const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+  g.addColorStop(0, rgba(mixc(top, '#000000', .1))); g.addColorStop(1, rgba(mixc(bot, top, .2)));
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.clip();
+  if (ctx.createConicGradient) {
+    const cg = ctx.createConicGradient(now / 2200, cx, cy);
+    cg.addColorStop(0, 'rgba(255,200,100,0)'); cg.addColorStop(.1, 'rgba(255,200,100,.17)'); cg.addColorStop(.105, 'rgba(255,200,100,0)'); cg.addColorStop(1, 'rgba(255,200,100,0)');
+    ctx.fillStyle = cg; ctx.fillRect(0, 0, size, size);
+  }
+  ctx.restore();
+  // رِم متوهج
+  ctx.lineWidth = 3;
+  const rimg = ctx.createLinearGradient(0, 0, size, size);
+  rimg.addColorStop(0, 'rgba(255,190,80,.9)'); rimg.addColorStop(.5, 'rgba(120,190,255,.5)'); rimg.addColorStop(1, 'rgba(255,120,40,.9)');
+  ctx.strokeStyle = rimg; ctx.shadowColor = 'rgba(255,170,50,.7)'; ctx.shadowBlur = 16;
+  ctx.beginPath(); ctx.arc(cx, cy, R + 1, 0, 6.283); ctx.stroke(); ctx.shadowBlur = 0;
+  // دوائر الارتفاع والاتجاهات
+  ctx.strokeStyle = 'rgba(190,210,255,.22)'; ctx.lineWidth = 1;
+  ctx.fillStyle = 'rgba(210,225,255,.75)'; ctx.font = '10px Tajawal'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  [0, 15, 30, 45, 60, 75].forEach((e) => {
+    ctx.beginPath(); ctx.arc(cx, cy, (R * (90 - e)) / 90, 0, 6.283); ctx.stroke();
+    if (e > 0) ctx.fillText(e + '°', cx + 10, cy - (R * (90 - e)) / 90 + 7);
+  });
+  for (let a = 0; a < 360; a += 30) { const [x, y] = P(0, a); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke(); }
+  ctx.font = 'bold 13px Tajawal'; ctx.fillStyle = '#fff';
+  [['ش', 0], ['شرق', 90], ['ج', 180], ['غرب', 270]].forEach(([t, a]) => {
+    const r = R + 16; ctx.fillText(t, cx + r * Math.sin(a * D2R), cy - r * Math.cos(a * D2R));
+  });
+  // اتجاه الألواح
+  {
+    const [x, y] = P(S.tilt >= 90 ? 0 : 90 - S.tilt, S.az);
+    const [ex, ey] = P(0, S.az);
+    ctx.strokeStyle = '#2ed397'; ctx.lineWidth = 2.2; ctx.setLineDash([6, 5]); ctx.lineDashOffset = -now / 50;
+    ctx.shadowColor = '#2ed397'; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ex, ey); ctx.stroke();
+    ctx.setLineDash([]); ctx.shadowBlur = 0;
+    const pr = 5 + 2 * Math.sin(now / 300);
+    ctx.fillStyle = '#2ed397'; ctx.beginPath(); ctx.arc(x, y, pr, 0, 6.283); ctx.fill();
+  }
+  const trace = (pts, n) => {
+    ctx.beginPath(); let st = false;
+    for (let i = 0; i < n; i++) {
+      const p = pts[i];
+      if (p.e < 0) { st = false; continue; }
+      const [x, y] = P(p.e, p.a);
+      if (!st) { ctx.moveTo(x, y); st = true; } else ctx.lineTo(x, y);
+    }
+  };
+  ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(255,122,26,.6)'; trace(dome.sum, dome.sum.length); ctx.stroke();
+  ctx.strokeStyle = 'rgba(74,168,255,.6)'; trace(dome.win, dome.win.length); ctx.stroke();
+  // المسار المختار (يُرسم تدريجياً)
+  const prog = reduceMotion ? 1 : easeIO(clamp((now - dome.t0) / 1500, 0, 1));
+  const n = Math.max(2, Math.floor(prog * dome.pts.length));
+  ctx.lineWidth = 4; ctx.strokeStyle = '#ffb020'; ctx.shadowColor = '#ffb020'; ctx.shadowBlur = 16; ctx.lineCap = 'round';
+  trace(dome.pts, n); ctx.stroke(); ctx.shadowBlur = 0;
+  ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.setLineDash([2, 16]); ctx.lineDashOffset = -now / 25;
+  trace(dome.pts, n); ctx.stroke(); ctx.setLineDash([]);
+  ctx.font = '10px Tajawal'; ctx.textAlign = 'center';
+  for (let hr = 0; hr < 24; hr++) {
+    const idx = hr * 12; if (idx >= n) break;
+    const p = dome.pts[idx]; if (p.e < 2) continue;
+    const [x, y] = P(p.e, p.a);
+    ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.283); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText(String(hr), x, y - 9);
+  }
+  // الشمس في الوقت المختار + الذيل
+  const day = M.days[selDay];
+  const sp = solarPosition((day.t + Math.floor(selMin) * 60) * 1000, S.lat, S.lon);
+  const [tx, ty] = P(Math.max(sp.elev, 0), sp.az);
+  if (dome.sx == null) { dome.sx = tx; dome.sy = ty; }
+  dome.sx = lerp(dome.sx, tx, .22); dome.sy = lerp(dome.sy, ty, .22);
+  const last = dome.trail[dome.trail.length - 1];
+  if (!last || Math.hypot(last[0] - dome.sx, last[1] - dome.sy) > 3) { dome.trail.push([dome.sx, dome.sy]); if (dome.trail.length > 34) dome.trail.shift(); }
+  else if (dome.trail.length > 1 && Math.random() < .2) dome.trail.shift();
+  dome.trail.forEach(([x, y], i) => {
+    const a = i / dome.trail.length;
+    ctx.fillStyle = `rgba(255,190,80,${a * .45})`; ctx.beginPath(); ctx.arc(x, y, 2 + a * 6, 0, 6.283); ctx.fill();
+  });
+  const up = sp.elev > -2 ? 1 : .35;
+  const pulse = 1 + .12 * Math.sin(now / 260);
+  const sg = ctx.createRadialGradient(dome.sx, dome.sy, 0, dome.sx, dome.sy, 38 * pulse);
+  sg.addColorStop(0, `rgba(255,230,150,${.95 * up})`); sg.addColorStop(1, 'rgba(255,170,30,0)');
+  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(dome.sx, dome.sy, 38 * pulse, 0, 6.283); ctx.fill();
+  ctx.save(); ctx.translate(dome.sx, dome.sy); ctx.rotate(now / 1400); ctx.strokeStyle = `rgba(255,220,130,${.8 * up})`; ctx.lineWidth = 1.5;
+  for (let i = 0; i < 10; i++) { ctx.rotate(.6283); ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(19 + 3 * Math.sin(now / 200 + i), 0); ctx.stroke(); }
+  ctx.restore();
+  ctx.globalAlpha = up; ctx.fillStyle = '#ff7a1a'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(dome.sx, dome.sy, 8, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1;
+  // الشمس الآن
+  const nowS = Date.now() / 1000;
+  if (nowS >= day.t && nowS < day.t + 86400) {
+    const np = solarPosition(nowS * 1000, S.lat, S.lon);
+    if (np.elev > 0) {
+      const [x, y] = P(np.elev, np.az);
+      const rr = 12 + 5 * ((now / 900) % 1);
+      ctx.strokeStyle = `rgba(46,211,151,${1 - ((now / 900) % 1) * .8})`; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x, y, rr, 0, 6.283); ctx.stroke();
+      ctx.fillStyle = '#2ed397'; ctx.font = 'bold 10px Tajawal'; ctx.fillText('الآن', x, y + 24);
+    }
+  }
+}
+function bindDome() {
+  const cv = $('#sky');
+  const pick = (e) => {
+    if (!M || !dome.pts.length) return;
+    const r = cv.getBoundingClientRect();
+    const px = ((e.clientX - r.left) / r.width) * r.width, py = e.clientY - r.top;
+    const { P } = domeGeom(r.width);
+    let best = null, bd = 1e9;
+    for (const p of dome.pts) { if (p.e < -1) continue; const [x, y] = P(Math.max(p.e, 0), p.a); const d = Math.hypot(x - px, y - py); if (d < bd) { bd = d; best = p; } }
+    if (best && bd < r.width * .35) { stopPlay(); selMin = clamp(best.m, 0, 1435); renderSelection(); }
+  };
+  cv.addEventListener('pointerdown', (e) => { dome.dragging = true; cv.setPointerCapture(e.pointerId); pick(e); });
+  cv.addEventListener('pointermove', (e) => { if (dome.dragging) pick(e); });
+  cv.addEventListener('pointerup', () => (dome.dragging = false));
+  cv.addEventListener('pointercancel', () => (dome.dragging = false));
+}
+
+/* ---------- محرك الرسوم البيانية ---------- */
+class XChart {
+  constructor(cv, o = {}) {
+    this.cv = cv; this.o = o; this.labels = []; this.ser = []; this.cur = []; this.hover = -1; this.vis = false;
+    this.t0 = performance.now(); this.m0 = performance.now(); this.morph = 1; this.axMax = { a: 1, b: 1 }; this.legend = []; this.hidden = {};
+    this.vv = {};
+    const rect = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    cv.addEventListener('pointermove', (e) => { [this.px, this.py] = rect(e); this.hover = this.idxAt(this.px); });
+    cv.addEventListener('pointerleave', () => (this.hover = -1));
+    cv.addEventListener('click', (e) => {
+      const [x, y] = rect(e);
+      const lg = this.legend.find((l) => x >= l.x && x <= l.x + l.w && y >= l.y - 10 && y <= l.y + 10);
+      if (lg) { this.hidden[lg.i] = !this.hidden[lg.i]; return; }
+      const i = this.idxAt(x); if (i >= 0 && o.onPick) o.onPick(i);
+    });
+    new IntersectionObserver((es) => { const v = es[0].isIntersecting; if (v && !this.vis) this.play(); this.vis = v; }, { threshold: .12 }).observe(cv);
+  }
+  play() { this.t0 = performance.now(); }
+  plotRect() { return { L: 48, R: this.w - 52, T: 38, B: this.h - 30 }; }
+  idxAt(x) {
+    const { L, R } = this.plotRect(); const n = this.labels.length; if (!n) return -1;
+    const i = Math.floor(((x - L) / (R - L)) * n); return i < 0 || i >= n ? -1 : i;
+  }
+  setData(labels, ser) {
+    this.ser = ser.map((s, i) => ({ ...s, from: this.cur[i] && this.cur[i].length === s.data.length ? this.cur[i].slice() : s.data.map(() => 0) }));
+    this.labels = labels; this.m0 = performance.now(); this.morph = 0;
+  }
+  draw(now) {
+    const f = fitCanvas(this.cv, 2); if (!f) return;
+    const { ctx, w, h } = f; this.w = w; this.h = h;
+    ctx.clearRect(0, 0, w, h);
+    const n = this.labels.length; if (!n) return;
+    this.morph = clamp((now - this.m0) / 900, 0, 1);
+    const mo = easeOut(this.morph);
+    const ent = reduceMotion ? 1 : clamp((now - this.t0) / 1500, 0, 1);
+    const { L, R, T, B } = this.plotRect(); const pw = R - L, ph = B - T, slot = pw / n;
+    const vals = this.ser.map((s) => s.data.map((v, k) => lerp(s.from[k] ?? 0, v ?? 0, mo)));
+    this.cur = vals;
+    // مقاييس المحاور
+    const target = { a: 0, b: 0 };
+    this.ser.forEach((s, i) => { if (s.axis === 'c' || this.hidden[i]) return; target[s.axis] = Math.max(target[s.axis], ...s.data.map((v) => v || 0)); });
+    ['a', 'b'].forEach((k) => { const tgt = Math.max(target[k] * 1.12, 1e-6); this.axMax[k] = lerp(this.axMax[k], tgt, .12); });
+    const sc = (axis, v) => B - (axis === 'c' ? v / 100 : v / this.axMax[axis]) * ph;
+    // شبكة
+    ctx.font = '11px Tajawal'; ctx.textBaseline = 'middle';
+    for (let g = 0; g <= 4; g++) {
+      const y = B - (g / 4) * ph;
+      ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke();
+      const va = this.axMax.a * g / 4, vb = this.axMax.b * g / 4;
+      ctx.fillStyle = 'rgba(255,209,102,.85)'; ctx.textAlign = 'left'; ctx.fillText(va >= 100 ? va.toFixed(0) : va.toFixed(va >= 10 ? 0 : 1), R + 8, y);
+      if (this.ser.some((s) => s.axis === 'b')) { ctx.fillStyle = 'rgba(120,190,255,.85)'; ctx.textAlign = 'right'; ctx.fillText(vb >= 10 ? vb.toFixed(0) : vb.toFixed(1), L - 8, y); }
+    }
+    const step = Math.max(1, Math.ceil(n / Math.max(2, pw / 46)));
+    ctx.fillStyle = 'rgba(190,205,235,.85)'; ctx.textAlign = 'center';
+    this.labels.forEach((lb, i) => { if (i % step === 0) ctx.fillText(lb, L + (i + .5) * slot, B + 16); });
+    // وسيلة الإيضاح (قابلة للنقر)
+    this.legend = []; let lx = R;
+    ctx.textAlign = 'right'; ctx.font = '12px Tajawal';
+    this.ser.forEach((s, i) => {
+      const tw2 = ctx.measureText(s.label).width; const hid = this.hidden[i];
+      ctx.globalAlpha = hid ? .35 : 1;
+      ctx.fillStyle = s.color; ctx.beginPath(); ctx.arc(lx - 5, 14, 5, 0, 6.283); ctx.fill();
+      ctx.fillStyle = '#e8eefb'; ctx.fillText(s.label, lx - 16, 15);
+      this.legend.push({ i, x: lx - 16 - tw2, w: tw2 + 20, y: 14 }); lx -= tw2 + 34; ctx.globalAlpha = 1;
+    });
+    ctx.font = '11px Tajawal';
+    // السلاسل
+    this.ser.forEach((s, i) => {
+      this.vv[i] = lerp(this.vv[i] ?? 1, this.hidden[i] ? 0 : 1, .15);
+      const va = this.vv[i]; if (va < .02) return;
+      const data = vals[i];
+      if (s.type === 'bar') {
+        const bw = slot * .64;
+        data.forEach((v, k) => {
+          const pb = easeBack(clamp(ent * 1.8 - (k / n) * .8, 0, 1));
+          const y = sc(s.axis, v * pb * 1), x = L + (k + .5) * slot - bw / 2, hh = Math.max(0, B - y);
+          const hi = (this.o.barHi && this.o.barHi(k)) || k === this.hover;
+          const col = hi && s.hi ? s.hi : s.color;
+          const gr = ctx.createLinearGradient(0, y, 0, B); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(255,100,20,.15)');
+          ctx.globalAlpha = va * (hi ? 1 : .86); ctx.fillStyle = gr;
+          if (hi) { ctx.shadowColor = col; ctx.shadowBlur = 18; }
+          ctx.beginPath(); const r = Math.min(7, bw / 2, hh / 2 || 0);
+          ctx.moveTo(x, B); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.lineTo(x + bw - r, y); ctx.quadraticCurveTo(x + bw, y, x + bw, y + r); ctx.lineTo(x + bw, B); ctx.closePath(); ctx.fill();
+          ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+        });
+      } else {
+        const pts = data.map((v, k) => [L + (k + .5) * slot, sc(s.axis, v)]);
+        const p = easeIO(clamp(ent * 1.15, 0, 1));
+        ctx.save(); ctx.beginPath(); ctx.rect(L - 4, 0, pw * p + 8, h); ctx.clip();
+        ctx.globalAlpha = va;
+        const path = () => {
+          ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let k = 0; k < pts.length - 1; k++) {
+            const p0 = pts[k - 1] || pts[k], p1 = pts[k], p2 = pts[k + 1], p3 = pts[k + 2] || p2;
+            ctx.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]);
+          }
+        };
+        if (s.fill) { path(); ctx.lineTo(pts[pts.length - 1][0], B); ctx.lineTo(pts[0][0], B); ctx.closePath(); const gr = ctx.createLinearGradient(0, T, 0, B); gr.addColorStop(0, s.color.replace(/[\d.]+\)$/, '.35)').replace('#ff7a1a', 'rgba(255,122,26,.38)')); gr.addColorStop(1, 'rgba(255,122,26,0)'); ctx.fillStyle = gr; ctx.fill(); }
+        ctx.strokeStyle = s.color; ctx.lineWidth = s.thin ? 1.6 : 2.6; ctx.lineJoin = 'round'; ctx.setLineDash(s.dash || []);
+        ctx.shadowColor = s.color; ctx.shadowBlur = s.thin ? 4 : 12; path(); ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0;
+        if (n <= 14) pts.forEach(([x, y]) => { ctx.fillStyle = '#0b1220'; ctx.strokeStyle = s.color; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 4, 0, 6.283); ctx.fill(); ctx.stroke(); });
+        ctx.restore(); ctx.globalAlpha = 1;
+      }
+    });
+    // خط اللحظة المختارة
+    if (this.o.selX) {
+      const fx = this.o.selX();
+      if (fx != null) {
+        const x = L + (fx + .5) * slot;
+        if (x >= L && x <= R) {
+          ctx.strokeStyle = 'rgba(255,122,26,.95)'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]); ctx.lineDashOffset = -now / 40;
+          ctx.shadowColor = '#ff7a1a'; ctx.shadowBlur = 10;
+          ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, B); ctx.stroke(); ctx.setLineDash([]);
+          const pr = 7 + 2 * Math.sin(now / 220);
+          const sg = ctx.createRadialGradient(x, T, 0, x, T, 22); sg.addColorStop(0, 'rgba(255,230,150,1)'); sg.addColorStop(1, 'rgba(255,150,30,0)');
+          ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(x, T, 22, 0, 6.283); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, T, pr * .6, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
+        }
+      }
+    }
+    // تلميح
+    if (this.hover >= 0) {
+      const k = this.hover, x = L + (k + .5) * slot;
+      ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, B); ctx.stroke();
+      const rows = this.ser.map((s, i) => ({ s, v: s.data[k], i })).filter((r) => !this.hidden[r.i] && r.v != null);
+      ctx.font = '12px Tajawal';
+      const lines = rows.map((r) => `${r.s.label}: ${(r.s.fmt || ((v) => num(v, 2)))(r.v)}${r.s.unit ? ' ' + r.s.unit : ''}`);
+      const title = this.labels[k];
+      const bw = Math.max(...lines.map((l) => ctx.measureText(l).width), ctx.measureText(title).width) + 34, bh = 28 + lines.length * 19;
+      let bx = x + 14; if (bx + bw > w - 4) bx = x - bw - 14; const by = clamp(this.py - bh / 2, 4, h - bh - 4);
+      ctx.fillStyle = 'rgba(8,14,32,.94)'; ctx.strokeStyle = 'rgba(255,176,32,.7)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 12) : ctx.rect(bx, by, bw, bh); ctx.fill(); ctx.stroke();
+      ctx.textAlign = 'right'; ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12px Tajawal'; ctx.fillText(title, bx + bw - 12, by + 16);
+      ctx.font = '12px Tajawal';
+      rows.forEach((r, j) => { ctx.fillStyle = r.s.color; ctx.beginPath(); ctx.arc(bx + bw - 12 - 4, by + 37 + j * 19, 4, 0, 6.283); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(lines[j], bx + bw - 24, by + 38 + j * 19); });
+    }
+  }
+}
+
+/* ==========================================================
+   العرض + الحركة + التحكم
+   ========================================================== */
+function stat(label, value, hl = false) {
+  return `<div class="stat${hl ? ' hl' : ''}"><span>${label}</span><b>${value}</b></div>`;
+}
+const SI = (label, value, hl = false) => ({ label, value, hl });
+function renderStats(box, items, flash = true) {
+  const kids = box.children;
+  const same = kids.length === items.length && items.every((it, i) => kids[i].firstChild.textContent === it.label);
+  if (!same) {
+    box.innerHTML = items.map((it, i) => `<div class="stat${it.hl ? ' hl' : ''}" style="--i:${i}"><span>${it.label}</span><b>${it.value}</b></div>`).join('');
+    return;
+  }
+  items.forEach((it, i) => {
+    const b = kids[i].lastChild;
+    if (b.textContent !== it.value) {
+      b.textContent = it.value;
+      if (flash) { b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); }
+    }
+  });
+}
+function tw(el, val, fmt, dur = 1200) {
+  if (!el) return;
+  if (!isFinite(val)) { el.textContent = '—'; return; }
+  if (el._tt === val) return;
+  const from = el._tv ?? 0; el._tt = val;
+  cancelAnimationFrame(el._ta);
+  if (reduceMotion) { el._tv = val; el.textContent = fmt(val); return; }
+  const t0 = performance.now();
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / dur);
+    const v = from + (val - from) * easeOut(p);
+    el._tv = v; el.textContent = fmt(v);
+    if (p < 1) el._ta = requestAnimationFrame(step);
+  };
+  el._ta = requestAnimationFrame(step);
+}
+
+function renderSystemBox() {
+  const kWp = (S.panels * S.watt) / 1000;
+  $('#kwp').textContent = kWp.toFixed(2) + ' ك.واط ذروة';
+  if (M) $('#bestWeek').textContent = `${bestTiltWeek().tilt}°`;
+  const by = bestTiltYear();
+  $('#bestYear').textContent = by ? `${by.tilt}°` : '—';
+  $('#useBest').dataset.tilt = by ? by.tilt : '';
+}
+
+function renderKPIs() {
+  const now = Date.now() / 1000, today = M.days[0], kWp = M.kWp;
+  let soFar = 0;
+  for (const h of today.hours) {
+    if (h.t <= now) soFar += h.kw;
+    else if (h.t - 3600 < now) soFar += h.kw * ((now - (h.t - 3600)) / 3600);
+  }
+  tw($('#kToday'), today.energy, fmtEnergy);
+  $('#kTodaySub').textContent = `المنتج حتى الآن: ${fmtEnergy(soFar)} • توفير ${fmtMoney(today.energy * S.price)}`;
+  tw($('#kPsh'), today.pshPOA, (v) => num(v, 2) + ' ساعة');
+  $('#kPshSub').textContent = `على سطح اللوح • الأفقي: ${num(today.pshH, 2)} ساعة`;
+  tw($('#kPeak'), today.peakKw, fmtPower);
+  $('#kPeakSub').textContent = today.peakT ? `عند ${fmtHM(today.peakT)} • ${num((today.peakKw / kWp) * 100, 0)}% من القدرة الاسمية` : 'لا يوجد إنتاج';
+  const week = sum(M.days.map((d) => d.energy));
+  tw($('#kWeek'), week, fmtEnergy);
+  $('#kWeekSub').textContent = `توفير ${fmtMoney(week * S.price)} • ${num(week * CO2_PER_KWH, 0)} كغ CO₂`;
+}
+
+function renderLive() {
+  if (!W || !M) return;
+  const now = Math.floor(Date.now() / 1000);
+  const s = stateAt(now, true), kWp = M.kWp;
+  const pct = kWp ? (s.pw.kw / kWp) * 100 : 0;
+  tw($('#kNow'), s.pw.kw, fmtPower);
+  $('#kNowBar').style.width = clamp(pct, 0, 100) + '%';
+  GA.t = clamp(pct, 0, 100);
+  $('#kNowSub').textContent = s.pos.elev > 0 ? `${num(pct, 0)}% من ${kWp.toFixed(2)} ك.واط ذروة` : 'الشمس تحت الأفق — لا إنتاج';
+  const st = M.days[0].st;
+  renderStats($('#liveGrid'), [
+    SI('ارتفاع الشمس', num(s.pos.elev, 1) + '°', true), SI('سمت الشمس', `${num(s.pos.az, 1)}° (${dirName(s.pos.az)})`, true),
+    SI('زاوية السقوط على اللوح', s.tr.aoi != null ? num(s.tr.aoi, 1) + '°' : '—'),
+    SI('الإشعاع الكلي الأفقي', num(s.w.ghi, 0) + ' واط/م²'), SI('الإشعاع المباشر DNI', num(s.w.dni, 0) + ' واط/م²'),
+    SI('الإشعاع المنتشر', num(s.w.dhi, 0) + ' واط/م²'), SI('الإشعاع على اللوح', num(s.tr.poa, 0) + ' واط/م²', true),
+    SI('حرارة الجو', num(s.w.temp, 1) + ' °م'), SI('حرارة الخلايا', num(s.pw.tcell, 1) + ' °م'),
+    SI('الغطاء السحابي', num(s.w.cloud, 0) + '%'), SI('الرياح', num(s.w.wind, 0) + ' كم/س'),
+    SI('الشروق / الغروب', `${fmtHM(st.rise)} / ${fmtHM(st.set)}`), SI('الزوال الشمسي', `${fmtHM(st.noon)} (${num(st.maxElev, 1)}°)`),
+    SI('طول النهار', fmtDur(st.dayLen)),
+  ]);
+  $('#liveUpdated').textContent = `آخر حساب: ${fmtHM(W.fetched / 1000)} • المنطقة الزمنية ${W.tz}`;
+  renderKPIs();
+}
+
+function tickClock() {
+  if (!W) return;
+  const d = new Date((Date.now() / 1000 + W.offset) * 1000);
+  const t = `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`;
+  $('#locClock').textContent = t; $('#heroClock').textContent = t;
+}
+function syncPlace() { const p = $('#placeName').textContent; $('#heroPlace').textContent = p; $('#cinePlace').textContent = p; }
+
+function renderDayTabs() {
+  $('#dayTabs').innerHTML = M.days.map((d, i) => `<button data-i="${i}" class="${i === selDay ? 'active' : ''}">${i === 0 ? 'اليوم' : fmtDay(d.t, { weekday: 'short', day: 'numeric' })}</button>`).join('');
+}
+
+function renderSelection() {
+  const day = M.days[selDay], m = Math.floor(selMin);
+  const ts = day.t + m * 60;
+  const s = stateAt(ts, false);
+  $('#timeSlider').value = m;
+  const tl = `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+  $('#selTime').textContent = tl; $('#cineTime').textContent = tl;
+  cs.tElev = s.pos.elev; cs.tDx = angDiff(s.pos.az, 180);
+  renderStats($('#simGrid'), [
+    SI('ارتفاع الشمس', num(s.pos.elev, 1) + '°', true), SI('سمت الشمس', `${num(s.pos.az, 1)}° ${dirName(s.pos.az)}`, true),
+    SI('زاوية السقوط', s.tr.aoi != null ? num(s.tr.aoi, 1) + '°' : '—'), SI('الإشعاع الأفقي', num(s.w.ghi, 0) + ' واط/م²'),
+    SI('الإشعاع على اللوح', num(s.tr.poa, 0) + ' واط/م²'), SI('الغطاء السحابي', num(s.w.cloud, 0) + '%'),
+    SI('حرارة الخلايا', num(s.pw.tcell, 1) + ' °م'), SI('قدرة النظام', fmtPower(s.pw.kw), true),
+  ], !playTimer && !cine);
+  const st = day.st;
+  renderStats($('#sunTimes'), [
+    SI('🌅 الشروق', fmtHM(st.rise)), SI('☀️ الزوال', fmtHM(st.noon)), SI('🌇 الغروب', fmtHM(st.set)),
+    SI('أقصى ارتفاع', num(st.maxElev, 1) + '°'), SI('طول النهار', fmtDur(st.dayLen)), SI('ميل الشمس', num(s.pos.decl, 2) + '°'),
+  ], false);
+  $('#cinePow').textContent = fmtPower(s.pw.kw); $('#cineElev').textContent = num(s.pos.elev, 1) + '°';
+  buildDome();
+  updateRig(s);
+  cineEvents(s.pos.elev, st, ts);
+}
+
+/* ---------- المنصّة ثلاثية الأبعاد ---------- */
+let rigN = -1;
+function updateRig(s) {
+  const arr = $('#rigArray'); if (!arr) return;
+  const n = Math.min(S.panels, 24);
+  if (n !== rigN) {
+    rigN = n; const cols = Math.ceil(Math.sqrt(n * 1.4));
+    arr.style.gridTemplateColumns = `repeat(${cols},34px)`;
+    arr.innerHTML = Array.from({ length: n }, (_, k) => `<div class="pv" style="--k:${k}"></div>`).join('');
+  }
+  arr.style.setProperty('--tilt', S.tilt + 'deg');
+  arr.style.setProperty('--az', S.az + 'deg');
+  $('#rigTilt').textContent = S.tilt + '°'; $('#rigAz').textContent = `${S.az}° ${dirName(S.az)}`;
+  if (s) {
+    const lit = s.tr.aoi != null && s.pos.elev > 0 ? clamp(Math.cos(s.tr.aoi * D2R), 0, 1) : 0;
+    arr.style.setProperty('--lit', lit.toFixed(3));
+    $('#rigLit').textContent = Math.round(lit * 100) + '%';
+    const e = s.pos.elev * D2R, a = s.pos.az * D2R, r = 150;
+    const sun = $('#rigSun');
+    sun.style.transform = `translate3d(${Math.sin(a) * Math.cos(e) * r}px,${-Math.cos(a) * Math.cos(e) * r}px,${Math.max(0, Math.sin(e)) * r + 20}px) rotateX(-62deg)`;
+    sun.style.opacity = s.pos.elev > -3 ? 1 : .12;
+  }
+}
+
+/* ---------- الرسوم البيانية ---------- */
+
+function initCharts() {
+  charts.hourly = new XChart($('#hourlyChart'), { selX: () => (M ? Math.floor(selMin) / 60 - .5 : null), onPick(i) { stopPlay(); selMin = clamp(Math.round((i + .5) * 60), 0, 1435); renderSelection(); } });
+  charts.week = new XChart($('#weekChart'), { barHi: (i) => i === selDay, onPick(i) { stopPlay(); selectDay(i); } });
+  charts.month = new XChart($('#monthChart'), {});
+}
+function renderHourly() {
+  const day = M.days[selDay];
+  charts.hourly.setData(day.hours.map((h) => fmtHM(h.t - 3600)), [
+    { type: 'bar', axis: 'a', color: '#ffb020', label: 'القدرة', unit: 'ك.واط', fmt: (v) => num(v, 2), data: day.hours.map((h) => +h.kw.toFixed(3)) },
+    { type: 'line', axis: 'b', color: '#ff7a1a', fill: true, label: 'الإشعاع على اللوح', unit: 'واط/م²', fmt: (v) => num(v, 0), data: day.hours.map((h) => Math.round(h.poa)) },
+    { type: 'line', axis: 'b', color: '#4aa8ff', dash: [6, 5], label: 'الإشعاع الأفقي', unit: 'واط/م²', fmt: (v) => num(v, 0), data: day.hours.map((h) => Math.round(h.ghi)) },
+    { type: 'line', axis: 'c', thin: true, color: '#c8d2e6', label: 'السحب', unit: '%', fmt: (v) => num(v, 0), data: day.hours.map((h) => h.cloud) },
+    { type: 'line', axis: 'c', thin: true, color: '#2ed397', label: 'ارتفاع الشمس', unit: '°', fmt: (v) => num(v, 1), data: day.hours.map((h) => +Math.max(0, h.pos.elev).toFixed(1)) },
+  ]);
+  $('#hourlyTitle').textContent = `${fmtDay(day.t)} • الإنتاج ${fmtEnergy(day.energy)}`;
+}
+let weekKey = '';
+function renderWeek() {
+  const labels = M.days.map((d, i) => (i === 0 ? 'اليوم' : fmtDay(d.t, { weekday: 'short', day: 'numeric' })));
+  charts.week.setData(labels, [
+    { type: 'bar', axis: 'a', color: 'rgba(255,176,32,.9)', hi: '#ffe08a', label: 'الإنتاج', unit: 'ك.و.س', data: M.days.map((d) => +d.energy.toFixed(2)) },
+    { type: 'line', axis: 'b', color: '#ff7a1a', label: 'ساعات الذروة على اللوح', unit: 'ساعة', data: M.days.map((d) => +d.pshPOA.toFixed(2)) },
+    { type: 'line', axis: 'b', color: '#4aa8ff', dash: [6, 5], label: 'ساعات الذروة الأفقية', unit: 'ساعة', data: M.days.map((d) => +d.pshH.toFixed(2)) },
+  ]);
+  const key = M.days.map((d) => d.energy.toFixed(3)).join('|') + S.price;
+  const tb = $('#weekTable tbody');
+  if (key !== weekKey) {
+    weekKey = key;
+    tb.innerHTML = M.days.map((d, i) => `
+    <tr data-i="${i}" style="--i:${i}" class="${i === selDay ? 'active' : ''}"><td>${i === 0 ? 'اليوم' : fmtDay(d.t)}</td><td>${fmtHM(d.sunrise)}</td><td>${fmtHM(d.sunset)}</td><td>${fmtDur(d.daylight)}</td><td>${fmtDur(d.sunshine)}</td><td>${num(d.pshH, 2)}</td><td>${num(d.pshPOA, 2)}</td><td>${num(d.cloud, 0)}%</td><td>${num(d.tmax, 0)}°</td><td>${fmtPower(d.peakKw)}</td><td class="en">${fmtEnergy(d.energy)}</td><td>${fmtMoney(d.energy * S.price)}</td></tr>`).join('');
+  } else tb.querySelectorAll('tr').forEach((tr, i) => tr.classList.toggle('active', i === selDay));
+}
+function renderMonthly() {
+  if (!NASA) { $('#annualSum').textContent = 'جاري تحميل بيانات المناخ…'; return; }
+  const energies = MONTHS.map((_, m) => monthlyEnergy(m, S.tilt, S.az));
+  const psh = MONTHS.map((_, m) => monthlyTilted(m));
+  const annual = sum(energies.map((e) => e || 0)), kWp = (S.panels * S.watt) / 1000;
+  $('#annualSum').textContent = `السنوي: ${fmtEnergy(annual)} • ${num(annual / (kWp || 1), 0)} ك.و.س/ك.واط • توفير ${fmtMoney(annual * S.price)} • ${num(annual * CO2_PER_KWH / 1000, 1)} طن CO₂`;
+  charts.month.setData(MONTHS, [
+    { type: 'bar', axis: 'a', color: 'rgba(46,211,151,.95)', label: 'الإنتاج الشهري', unit: 'ك.و.س', fmt: (v) => num(v, 0), data: energies.map((e) => (e == null ? 0 : +e.toFixed(1))) },
+    { type: 'line', axis: 'b', color: '#ffb020', label: 'ساعات الذروة على اللوح', unit: 'ساعة/يوم', data: psh.map((v) => (v == null ? 0 : +v.toFixed(2))) },
+    { type: 'line', axis: 'b', color: '#4aa8ff', dash: [6, 5], label: 'ساعات الذروة الأفقية', unit: 'ساعة/يوم', data: NASA.H.map((v) => +v.toFixed(2)) },
+  ]);
+}
+
+function renderAll() {
+  compute();
+  renderDayTabs(); renderLive(); renderHourly(); renderWeek(); renderSelection(); renderSystemBox(); renderMonthly(); syncPlace();
+}
+function shock() {
+  const w = $('#skyWrap'); if (!w || reduceMotion) return;
+  const i = document.createElement('i'); i.className = 'shock'; w.appendChild(i); setTimeout(() => i.remove(), 1200);
+}
+function selectDay(i) {
+  selDay = i; shock(); warp(.35);
+  renderDayTabs(); renderHourly(); renderWeek(); renderSelection();
+}
+function warp(a = 1) {
+  cs.warp = Math.max(cs.warp, a);
+  if (a >= .8) { const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+}
+
+/* ---------- التحميل ---------- */
+let loading = false, reqId = 0;
+async function loadLocation(full = true) {
+  if (loading && !full) return;
+  loading = true; const id = ++reqId;
+  setStatus('Claude يحدد ظروف الطقس…', 'load');
+  if (full) await autoWeather();
+  setStatus('جاري الحساب…', 'load');
+  if (full) sunTimesCache.clear();
+  try {
+    await fetchWeather();
+    if (id !== reqId) return;
+    if (full || selDay >= W.daily.length) { selDay = 0; selMin = clamp(Math.round((Date.now() / 1000 - W.daily[0].t) / 300) * 5, 0, 1435); }
+    renderAll();
+    if (full) Object.values(charts).forEach((c) => c.play());
+    setStatus('جاهز • نموذج تفاعلي محلي', 'ok');
+  } catch (e) {
+    console.error(e);
+    if (id === reqId) { setStatus('خطأ في الاتصال', 'err'); toast(e.message || 'تعذر جلب البيانات', true); }
+  } finally { if (id === reqId) loading = false; }
+  if (!full) return;
+  NASA = null; renderMonthly();
+  try { await fetchNasa(); if (id !== reqId) return; renderMonthly(); renderSystemBox(); }
+  catch (e) { console.warn(e); if (id === reqId) $('#annualSum').textContent = 'تعذر تحميل بيانات المناخ'; }
+}
+function setLocation(lat, lon, name) {
+  S.lat = +(+lat).toFixed(5); S.lon = +(+lon).toFixed(5);
+  S.name = name || `${S.lat.toFixed(4)}, ${S.lon.toFixed(4)}`;
+  saveSettings(); fillInputs(); syncPlace(); warp(1); loadLocation();
+}
+function searchPlace() {
+  const norm = (s) => s.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').trim();
+  const q = norm($('#searchInput').value), ul = $('#searchResults');
+  const res = CITIES.filter((c) => !q || norm(c[0]).includes(q) || norm(c[1]).includes(q));
+  if (!res.length) { ul.innerHTML = '<li>لا توجد نتائج — أدخل الإحداثيات يدوياً</li>'; return; }
+  ul.innerHTML = res.map((c, i) => `<li data-i="${i}" style="--i:${i}">${c[0]} <small>${c[1]} • ${c[2].toFixed(2)}, ${c[3].toFixed(2)}</small></li>`).join('');
+  ul.querySelectorAll('li').forEach((li) => li.addEventListener('click', () => { const c = res[+li.dataset.i]; ul.innerHTML = ''; setLocation(c[2], c[3], `${c[0]}، ${c[1]}`); }));
+}
+
+/* ---------- تشغيل حركة الشمس ---------- */
+function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = null; $('#playBtn').textContent = '▶ تشغيل'; } }
+function togglePlay() {
+  if (playTimer) return stopPlay();
+  const d = M.days[selDay], st = d.st;
+  const startMin = st.rise ? Math.max(0, Math.floor((st.rise - d.t) / 60) - 40) : 0;
+  const endMin = st.set ? Math.min(1435, Math.ceil((st.set - d.t) / 60) + 40) : 1435;
+  if (selMin >= endMin || selMin < startMin) selMin = startMin;
+  $('#playBtn').textContent = '⏸ إيقاف';
+  playTimer = setInterval(() => { selMin += 5; if (selMin > endMin) selMin = startMin; renderSelection(); }, 70);
+}
+
+/* ---------- وضع السينما ---------- */
+let cine = false, cineLast = 0, cinePrevElev = null;
+function cineEvents(elev, st, ts) {
+  if (!cine) return;
+  const prev = cinePrevElev; cinePrevElev = elev;
+  if (prev == null) return;
+  const cap = (t) => { const c = $('#cineCap'); c.textContent = t; c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); };
+  if (prev < 0 && elev >= 0) cap('🌅 شروق الشمس');
+  else if (prev >= 0 && elev < 0) cap('🌇 غروب الشمس');
+  else if (st.noon && Math.abs(ts - st.noon) < 150 && !cineEvents.noon) { cineEvents.noon = true; cap('☀️ الزوال'); }
+  if (Math.abs(ts - (st.noon || 0)) > 3600) cineEvents.noon = false;
+}
+function cineOn() {
+  stopPlay(); cine = true; cinePrevElev = null; selDay = 0;
+  const st = M.days[0].st; selMin = st.rise ? Math.max(0, Math.floor((st.rise - M.days[0].t) / 60) - 90) : 0;
+  document.body.classList.add('cine', 'lock'); warp(1); cineLast = performance.now();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+function cineOff() { cine = false; document.body.classList.remove('cine', 'lock'); warp(.5); }
+function cineTick(now) {
+  if (!cine || !M) return;
+  const dt = now - cineLast; cineLast = now;
+  selMin += dt * .17; if (selMin >= 1435) { selMin = 0; cinePrevElev = null; }
+  renderSelection();
+}
+
+/* ---------- الأحداث ---------- */
+let debounceT;
+function onSystemChange() {
+  clearTimeout(debounceT);
+  debounceT = setTimeout(async () => {
+    readInputs(); markAzPreset(); sunTimesCache.clear();
+    await fetchWeather(); await fetchNasa(); renderAll();
+  }, 250);
+}
+function bindEvents() {
+  Object.keys(FIELDS).forEach((k) => $('#' + k).addEventListener('input', onSystemChange));
+  ['tilt', 'az', 'panels'].forEach((k) => $('#' + k).addEventListener('input', () => { const v = parseFloat($('#' + k).value); if (isFinite(v)) { S[k] = k === 'panels' ? Math.round(clamp(v, 1, 100000)) : clamp(v, ...FIELDS[k]); updateRig(); } }));
+  $('#azPresets').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $('#az').value = b.dataset.az; S.az = +b.dataset.az; updateRig(); onSystemChange(); });
+  $('#applyCoords').addEventListener('click', () => {
+    const lat = parseFloat($('#lat').value), lon = parseFloat($('#lon').value);
+    if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return toast('إحداثيات غير صحيحة', true);
+    setLocation(lat, lon);
+  });
+  $('#geoBtn').addEventListener('click', () => {
+    if (!navigator.geolocation) return toast('المتصفح لا يدعم تحديد الموقع', true);
+    toast('جاري تحديد موقعك…');
+    navigator.geolocation.getCurrentPosition((p) => setLocation(p.coords.latitude, p.coords.longitude), () => toast('تعذر الحصول على الموقع — تأكد من منح الإذن', true), { enableHighAccuracy: true, timeout: 10000 });
+  });
+  $('#searchBtn').addEventListener('click', searchPlace);
+  $('#searchInput').addEventListener('input', searchPlace);
+  $('#searchInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') searchPlace(); });
+  $('#refreshBtn').addEventListener('click', () => { warp(.9); loadLocation(false); });
+  $('#useBest').addEventListener('click', () => {
+    const t = $('#useBest').dataset.tilt;
+    if (t === '' || t == null) return toast('بيانات المناخ غير متاحة بعد');
+    $('#tilt').value = t; S.tilt = +t; updateRig(); onSystemChange(); toast(`تم ضبط الميل على ${t}°`);
+  });
+  $('#dayTabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { stopPlay(); selectDay(+b.dataset.i); } });
+  $('#weekTable tbody').addEventListener('click', (e) => { const tr = e.target.closest('tr'); if (tr) { stopPlay(); selectDay(+tr.dataset.i); } });
+  $('#timeSlider').addEventListener('input', (e) => { stopPlay(); selMin = +e.target.value; renderSelection(); });
+  $('#playBtn').addEventListener('click', () => M && togglePlay());
+  $('#nowBtn').addEventListener('click', () => { if (!M) return; stopPlay(); selDay = 0; selMin = clamp(Math.round((Date.now() / 1000 - M.days[0].t) / 300) * 5, 0, 1435); selectDay(0); });
+  $('#csvBtn').addEventListener('click', downloadCSV);
+  $('#printBtn').addEventListener('click', () => window.print());
+  $('#cineBtn').addEventListener('click', () => M && cineOn());
+  $('#cineClose').addEventListener('click', cineOff);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cine) cineOff(); });
+  // ripple
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.btn'); if (!b) return;
+    const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height), s = document.createElement('span');
+    s.className = 'rip'; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+    b.appendChild(s); setTimeout(() => s.remove(), 750);
+  });
+  // مؤشر: بارالاكس + ميلان البطاقات
+  let activeCard = null;
+  document.addEventListener('pointermove', (e) => {
+    FX.tpx = (e.clientX / innerWidth - .5) * 2; FX.tpy = (e.clientY / innerHeight - .5) * 2;
+    if (e.pointerType === 'touch') return;
+    const c = e.target.closest && e.target.closest('.card,.kpi');
+    if (activeCard && activeCard !== c) { activeCard.style.setProperty('--rx', '0deg'); activeCard.style.setProperty('--ry', '0deg'); }
+    activeCard = c;
+    if (c) {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      const mx = r.width > 700 ? 1.6 : 6;
+      c.style.setProperty('--mx', (x * 100) + '%'); c.style.setProperty('--my', (y * 100) + '%');
+      c.style.setProperty('--rx', ((.5 - y) * mx).toFixed(2) + 'deg'); c.style.setProperty('--ry', ((x - .5) * mx).toFixed(2) + 'deg');
+    }
+  });
+  window.addEventListener('scroll', () => {
+    FX.scroll = scrollY;
+    const mx = document.documentElement.scrollHeight - innerHeight;
+    document.documentElement.style.setProperty('--sp', mx > 0 ? (scrollY / mx).toFixed(4) : 0);
+    spy();
+  }, { passive: true });
+}
+const NAV_IDS = ['top', 'calc', 'day', 'deck', 'live', 'path', 'hourly', 'week', 'year'];
+function spy() {
+  let cur = 'top';
+  for (const id of NAV_IDS) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * .4) cur = id; }
+  document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+}
+
+function initReveal() {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.rv,.chapter').forEach((el) => io.observe(el));
+}
+
+/* ---------- العلامة المائية + تصدير ---------- */
+function initWatermark() {
+  const w = 460, h = 260;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" transform="rotate(-25 ${w / 2} ${h / 2})" font-family="Tajawal, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffb020" fill-opacity="0.035">${CREDIT}</text></svg>`;
+  $('#watermark').style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+async function downloadCSV() {
+  if (!M) return toast('لا توجد بيانات للتصدير بعد', true);
+  const head = ['اليوم', 'الشروق', 'الغروب', 'طول النهار (س)', 'سطوع الشمس (س)', 'PSH أفقي', 'PSH على اللوح', 'السحب %', 'العظمى °م', 'أعلى قدرة (ك.واط)', 'الإنتاج (ك.و.س)', 'التوفير (ريال)'];
+  const rows = M.days.map((d) => [fmtDay(d.t), fmtHM(d.sunrise), fmtHM(d.sunset), num(d.daylight, 2), num(d.sunshine, 2), num(d.pshH, 2), num(d.pshPOA, 2), num(d.cloud, 0), num(d.tmax, 0), num(d.peakKw, 2), num(d.energy, 2), num(d.energy * S.price, 2)]);
+  const esc = (v) => `"${String(v).replace(/"/g, '""')}"`;
+  const lines = [[CREDIT], [`الموقع: ${S.name}`, `القدرة: ${M.kWp.toFixed(2)} ك.واط`, `الميل: ${S.tilt}°`, `الاتجاه: ${S.az}°`], [], head, ...rows].map((r) => r.map(esc).join(','));
+  const data = '\ufeff' + lines.join('\r\n'), filename = `shams-forecast-${new Date().toISOString().slice(0, 10)}.csv`;
+  try {
+    const dl = window.claude && (await window.claude.use('downloads'));
+    if (dl) { await dl.save({ filename, data }); return toast('تم تصدير الملف'); }
+  } catch (e) { if (e && e.code === 'declined') return; }
+  try {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'text/csv;charset=utf-8' })); a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove(); toast('تم تصدير الملف');
+  } catch { toast('التصدير غير متاح في هذا العرض', true); }
+}
+
+/* ---------- حلقة الحركة الرئيسية ---------- */
+let lastT = performance.now();
+function frame(now) {
+  const dt = Math.min(64, now - lastT); lastT = now;
+  FX.px = lerp(FX.px, FX.tpx, .06); FX.py = lerp(FX.py, FX.tpy, .06);
+  const rs = document.documentElement.style; rs.setProperty('--px', FX.px.toFixed(3)); rs.setProperty('--py', FX.py.toFixed(3));
+  cineTick(now);
+  drawCosmos(now, dt);
+  drawGauge(now);
+  drawDome(now);
+  Object.values(charts).forEach((c) => { if (c.vis) c.draw(now); });
+  requestAnimationFrame(frame);
+}
+
+let introDone = false;
+function endIntro() {
+  if (introDone) return; introDone = true;
+  const it = $('#intro'); it.classList.add('open');
+  setTimeout(() => document.body.classList.add('ready'), 350);
+  setTimeout(() => it.remove(), 1700);
+}
+
+function init() {
+  initWatermark(); fillInputs(); bindEvents(); bindDome(); initCharts(); initReveal();
+  renderSystemBox(); updateRig(); syncPlace(); loadLocation();
+  setInterval(tickClock, 1000);
+  setInterval(() => { renderLive(); }, 30000);
+  setInterval(() => { if (!document.hidden) loadLocation(false); }, 15 * 60000);
+  requestAnimationFrame(frame);
+  $('#intro').addEventListener('click', endIntro);
+  if (reduceMotion) endIntro(); else setTimeout(endIntro, 3600);
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+<script>
+/* ثلاث ميزات: حاسبة البيت + يوم مع الشمس + وضع العرض للمعلم */
+(() => {
+'use strict';
+const $ = (s) => document.querySelector(s);
+const LAT = 21.5433, LON = 39.1728, TZ = 3, PANEL_KW = 0.55, YIELD = 1650, PANEL_M2 = 2.6;
+const PER_PANEL_YEAR = PANEL_KW * YIELD;
+const R = Math.PI / 180;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fmt = (v, d = 0) => Number(v).toLocaleString('en', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+/* ---- الشمس في جدة ---- */
+const decl = (n) => 23.44 * Math.sin(2 * Math.PI * (284 + n) / 365) * R;
+const eotMin = (n) => { const B = 2 * Math.PI * (n - 81) / 364; return 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B); };
+function elev(min, n) {
+  const d = decl(n), tst = min + 4 * (LON - 15 * TZ) + eotMin(n), ha = (tst / 4 - 180) * R, la = LAT * R;
+  return Math.asin(Math.sin(la) * Math.sin(d) + Math.cos(la) * Math.cos(d) * Math.cos(ha)) / R;
+}
+const raw = (e) => (e > 0 ? Math.pow(Math.sin(e * R), 1.15) : 0);
+/* معايرة: مجموع السنة لكل 1 ك.و = 1650 ك.و.س */
+let K = 1;
+(() => { let s = 0; for (let n = 1; n <= 365; n++) for (let m = 0; m < 1440; m += 10) s += raw(elev(m + 5, n)) * (10 / 60); K = YIELD / s; })();
+const powerKW = (min, n, panels) => panels * PANEL_KW * K * raw(elev(min, n));
+
+function jeddahNow() {
+  const t = new Date(Date.now() + TZ * 3600000);
+  const n = Math.floor((Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()) - Date.UTC(t.getUTCFullYear(), 0, 0)) / 86400000);
+  return { min: t.getUTCHours() * 60 + t.getUTCMinutes() + t.getUTCSeconds() / 60, n };
+}
+function dayInfo(n) {
+  let rise = null, set = null, maxE = -90, noon = 720;
+  for (let m = 0; m < 1440; m++) {
+    const e = elev(m, n), e2 = elev(m + 1, n);
+    if (e < -0.83 && e2 >= -0.83) rise = m + 1;
+    if (e >= -0.83 && e2 < -0.83) set = m + 1;
+    if (e > maxE) { maxE = e; noon = m; }
+  }
+  const hours = [];
+  for (let h = 0; h < 24; h++) { let s = 0; for (let k = 0; k < 12; k++) s += powerKW(h * 60 + k * 5 + 2.5, n, 1) * (5 / 60); hours.push(s); }
+  return { rise, set, maxE, noon, hours, total: hours.reduce((a, b) => a + b, 0) };
+}
+function hm(min) {
+  min = Math.round(min); const h24 = Math.floor(min / 60) % 24, m = min % 60, h = h24 % 12 || 12;
+  return h + ':' + String(m).padStart(2, '0') + ' ' + (h24 < 12 ? 'ص' : 'م');
+}
+
+/* ---- الحاسبة ---- */
+const billOf = (k) => (k <= 6000 ? k * 0.18 : 1080 + (k - 6000) * 0.30);
+const kwhOf = (c) => (c <= 1080 ? c / 0.18 : 6000 + (c - 1080) / 0.30);
+function calc(bill, cover) {
+  const cons = kwhOf(bill / 1.15);
+  const need = cons * 12 * cover;
+  const panels = Math.max(1, Math.ceil(need / PER_PANEL_YEAR));
+  const prod = panels * PER_PANEL_YEAR;
+  const off = Math.min(prod / 12, cons);
+  const saveYear = 12 * 1.15 * (billOf(cons) - billOf(cons - off));
+  return { cons, panels, prod, saveYear, after: bill - saveYear / 12, kwp: panels * PANEL_KW, area: panels * PANEL_M2, co2: prod * 0.57 / 1000 };
+}
+let cover = 1, N = 10, lastCalc = null;
+function anim(el, to, d = 0, suffix = '') {
+  const from = parseFloat(el.dataset.v || '0') || 0; el.dataset.v = to;
+  const t0 = performance.now();
+  (function step(t) { const p = clamp((t - t0) / 600, 0, 1), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(from + (to - from) * e, d) + suffix; if (p < 1) requestAnimationFrame(step); })(t0);
+}
+function renderCalc() {
+  let bill = parseFloat($('#x3Bill').value);
+  if (!isFinite(bill) || bill < 50) { bill = 50; }
+  bill = Math.min(bill, 20000);
+  const r = lastCalc = calc(bill, cover);
+  anim($('#x3Panels'), r.panels, 0, ' لوح');
+  $('#x3PanelsSub').textContent = `قدرة ${fmt(r.kwp, 1)} ك.و، ومساحة ${fmt(r.area, 0)} م² تقريباً`;
+  anim($('#x3Save'), Math.round(r.saveYear), 0, ' ريال');
+  $('#x3SaveSub').textContent = `حوالي ${fmt(r.saveYear / 12, 0)} ريال في الشهر`;
+  anim($('#x3After'), Math.max(0, Math.round(r.after)), 0, ' ريال');
+  anim($('#x3Prod'), Math.round(r.prod), 0, '');
+  $('#x3ProdSub').textContent = `ك.و.س، واستهلاكك حوالي ${fmt(r.cons * 12, 0)}`;
+  anim($('#x3Co2'), r.co2, 1, '');
+}
+$('#x3Bill').addEventListener('input', renderCalc);
+$('#x3Cover').addEventListener('click', (e) => {
+  const b = e.target.closest('.x3-chip'); if (!b) return;
+  cover = parseFloat(b.dataset.v); document.querySelectorAll('#x3Cover .x3-chip').forEach((c) => c.classList.toggle('on', c === b)); renderCalc();
+});
+$('#x3SeeDay').addEventListener('click', () => { if (lastCalc) { N = clamp(lastCalc.panels, 1, 200); setN(); } $('#day').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+
+/* ---- يوم كامل مع الشمس ---- */
+let info = null, infoN = -1, mode = 'live', simMin = 720, playFrom = 0, playT0 = 0;
+const cv = $('#x3Cv'), ctx = cv.getContext('2d');
+function buildBars() {
+  const box = $('#x3Bars'); box.innerHTML = '';
+  for (let h = 5; h <= 19; h++) { const d = document.createElement('div'); d.className = 'x3-bar'; d.dataset.h = h; d.innerHTML = '<b></b><i></i><em>' + (h % 12 || 12) + (h < 12 ? 'ص' : 'م') + '</em>'; box.appendChild(d); }
+}
+function setN() { $('#x3N').textContent = N; lastBars = ''; }
+$('#x3Minus').onclick = () => { N = Math.max(1, N - 1); setN(); };
+$('#x3Plus').onclick = () => { N = Math.min(200, N + 1); setN(); };
+$('#x3Now').onclick = () => { mode = 'live'; $('#x3Play').textContent = '▶ شغّل اليوم كامل'; };
+$('#x3Play').onclick = () => {
+  if (mode === 'play') { mode = 'sim'; $('#x3Play').textContent = '▶ كمّل'; return; }
+  const resume = $('#x3Play').textContent.includes('كمّل') && simMin > info.rise - 30 && simMin < info.set + 25;
+  playFrom = resume ? simMin : info.rise - 30; playT0 = performance.now(); mode = 'play'; $('#x3Play').textContent = '⏸ إيقاف';
+};
+$('#x3Slide').addEventListener('input', (e) => { simMin = +e.target.value; mode = 'sim'; $('#x3Play').textContent = '▶ شغّل اليوم كامل'; });
+
+function skyCols(e) {
+  const night = [[6, 10, 30], [18, 26, 58]], dusk = [[70, 60, 120], [255, 140, 70]], day = [[48, 120, 214], [150, 205, 245]];
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  if (e < 0) { const t = clamp((e + 10) / 10, 0, 1); return [mix(night[0], dusk[0], t), mix(night[1], dusk[1], t)]; }
+  const t = clamp(e / 28, 0, 1); return [mix(dusk[0], day[0], t), mix(dusk[1], day[1], t)];
+}
+const css = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+function draw(min, e, powFrac, nDay) {
+  const dpr = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== (w * dpr | 0) || cv.height !== (h * dpr | 0)) { cv.width = w * dpr; cv.height = h * dpr; }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+  const [top, bot] = skyCols(e); const g = ctx.createLinearGradient(0, 0, 0, h * .8);
+  g.addColorStop(0, css(top)); g.addColorStop(1, css(bot)); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  const hy = h * .8, cx = w / 2, rx = w * .43, ry = h * .6;
+  if (e < 3) { ctx.fillStyle = 'rgba(255,255,255,' + clamp((3 - e) / 12, 0, .8) + ')'; for (let i = 0; i < 40; i++) { const sx = ((i * 137.5) % w), sy = ((i * 61.7) % (hy * .85)); ctx.fillRect(sx, sy, 1.6, 1.6); } }
+  const pos = (m, el) => { const f = clamp((m - info.rise) / (info.set - info.rise), 0, 1); return [cx - rx * Math.cos(Math.PI * f), hy - ry * (el / info.maxE)]; };
+  ctx.save(); ctx.setLineDash([5, 7]); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.5; ctx.beginPath();
+  for (let i = 0; i <= 60; i++) { const m = info.rise + (info.set - info.rise) * i / 60, [x, y] = pos(m, elev(m, nDay)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  ctx.stroke(); ctx.restore();
+  if (e > -2) {
+    const [x, y] = pos(min, Math.max(e, -1.5));
+    const gr = ctx.createRadialGradient(x, y, 0, x, y, 90); gr.addColorStop(0, 'rgba(255,230,150,.95)'); gr.addColorStop(.25, 'rgba(255,176,32,.5)'); gr.addColorStop(1, 'rgba(255,140,20,0)');
+    ctx.fillStyle = gr; ctx.fillRect(x - 100, y - 100, 200, 200);
+    ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.arc(x, y, 15, 0, 7); ctx.fill();
+  } else { ctx.fillStyle = '#e9eefc'; ctx.beginPath(); ctx.arc(w * .8, h * .22, 13, 0, 7); ctx.fill(); ctx.fillStyle = css(top); ctx.beginPath(); ctx.arc(w * .8 + 6, h * .22 - 3, 12, 0, 7); ctx.fill(); }
+  /* الأرض + الألواح */
+  const gg = ctx.createLinearGradient(0, hy, 0, h); gg.addColorStop(0, '#2a1d12'); gg.addColorStop(1, '#0b0a10'); ctx.fillStyle = gg; ctx.fillRect(0, hy, w, h - hy);
+  ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(0, hy, w, 1.5);
+  const cnt = w < 500 ? 5 : 8, pw = Math.min(70, w / (cnt + 1.5)), ph = (h - hy) * .55;
+  for (let i = 0; i < cnt; i++) {
+    const px = w / 2 - (cnt * (pw + 10)) / 2 + i * (pw + 10), py = hy + 10;
+    ctx.beginPath(); ctx.moveTo(px + 10, py); ctx.lineTo(px + pw + 10, py); ctx.lineTo(px + pw, py + ph); ctx.lineTo(px, py + ph); ctx.closePath();
+    const pg = ctx.createLinearGradient(px, py, px + pw, py + ph); pg.addColorStop(0, `rgba(${40 + 150 * powFrac | 0},${80 + 120 * powFrac | 0},${150 + 60 * powFrac | 0},1)`); pg.addColorStop(1, '#10204a');
+    ctx.fillStyle = pg; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; ctx.stroke();
+    if (powFrac > .05) { ctx.fillStyle = `rgba(255,220,120,${.35 * powFrac})`; ctx.fill(); }
+  }
+  ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '700 12px Tajawal,Arial'; ctx.textAlign = 'center';
+  ctx.fillText('الشرق', 34, hy - 8); ctx.fillText('الغرب', w - 34, hy - 8);
+}
+let lastBars = '';
+function updateBars(minNow, n) {
+  const key = N + '|' + n + '|' + Math.floor(minNow / 60); if (key === lastBars) return; lastBars = key;
+  const mx = Math.max(...info.hours.slice(5, 20)) * N;
+  document.querySelectorAll('#x3Bars .x3-bar').forEach((b) => {
+    const h = +b.dataset.h, v = info.hours[h] * N, hr = Math.floor(minNow / 60);
+    b.className = 'x3-bar' + (h < hr ? ' past' : h === hr ? ' now' : '');
+    b.querySelector('i').style.height = Math.max(3, v / mx * 100 * .72) + '%';
+    b.querySelector('b').textContent = v >= 0.05 ? fmt(v, 1) : '';
+  });
+}
+function tick() {
+  const jn = jeddahNow();
+  if (infoN !== jn.n) { info = dayInfo(jn.n); infoN = jn.n; lastBars = ''; $('#x3Slide').value = Math.round(jn.min); }
+  let min = jn.min;
+  if (mode === 'play') { min = playFrom + (performance.now() - playT0) / 24000 * ((info.set + 30) - (info.rise - 30)); if (min >= info.set + 30) { mode = 'live'; $('#x3Play').textContent = '▶ شغّل اليوم كامل'; min = jn.min; } else { simMin = min; $('#x3Slide').value = Math.round(min); } }
+  else if (mode === 'sim') min = simMin;
+  const e = elev(min, jn.n), p = powerKW(min, jn.n, N), peak = powerKW(info.noon, jn.n, N);
+  let cum = 0; for (let m = 0; m < min; m += 5) cum += powerKW(m + 2.5, jn.n, N) * (5 / 60);
+  cum = Math.min(cum, info.total * N);
+  $('#x3Time').textContent = hm(min);
+  $('#x3Mode').textContent = mode === 'live' ? 'الوقت الحقيقي' : mode === 'play' ? 'تشغيل سريع لليوم' : 'أنت تحرك الوقت';
+  $('#x3Pow').textContent = fmt(p, 1) + ' ك.و';
+  $('#x3Elev').textContent = e > 0 ? `الشمس ${fmt(e, 0)}° فوق الأفق` : 'الشمس تحت الأفق';
+  $('#x3Cum').textContent = fmt(cum, 1) + ' ك.و.س';
+  $('#x3Tot').textContent = `من ${fmt(info.total * N, 1)} متوقع اليوم`;
+  $('#x3SunT').textContent = hm(info.rise) + ' / ' + hm(info.set);
+  $('#x3Peak').textContent = `الذروة ${hm(info.noon)}`;
+  draw(min, e, clamp(p / Math.max(.01, peak), 0, 1), jn.n);
+  updateBars(min, jn.n);
+}
+function loop() { try { tick(); } catch (err) { console.error(err); } setTimeout(() => requestAnimationFrame(loop), mode === 'play' ? 0 : 500); }
+
+/* ---- وضع ورّيها للمعلم ---- */
+const SL = [...document.querySelectorAll('#pres .pr-slide')], SEC = 10000;
+let pi = 0, ptimer = null, pstart = 0, ppaused = false, pel = 0;
+const dots = $('#prDots'); SL.forEach(() => dots.appendChild(document.createElement('i')));
+function showSlide(i) {
+  pi = clamp(i, 0, SL.length - 1); SL.forEach((s, k) => s.classList.toggle('on', k === pi));
+  [...dots.children].forEach((d, k) => d.classList.toggle('on', k === pi)); pel = 0; pstart = performance.now();
+  if (pi === 4) { const r = calc(500, 1); $('#prPanels').textContent = r.panels; $('#prSave').textContent = fmt(r.saveYear, 0); $('#prCo2').textContent = fmt(r.co2, 1); }
+}
+function ploop() {
+  if (!document.body.classList.contains('pres')) return;
+  if (!ppaused) { pel = performance.now() - pstart; if (pel >= SEC) { if (pi < SL.length - 1) showSlide(pi + 1); else { pel = SEC; ppaused = true; $('#prPause').textContent = '↻ من الأول'; } } }
+  const total = (pi + Math.min(1, pel / SEC)) / SL.length; $('#prFill').style.width = (total * 100).toFixed(2) + '%';
+  requestAnimationFrame(ploop);
+}
+function openPres() {
+  document.body.classList.add('pres'); $('#pres').setAttribute('aria-hidden', 'false'); ppaused = false; $('#prPause').textContent = '⏸ إيقاف';
+  showSlide(0); try { (document.documentElement.requestFullscreen || (() => 0)).call(document.documentElement); } catch (e) {} requestAnimationFrame(ploop);
+}
+function closePres() { document.body.classList.remove('pres'); $('#pres').setAttribute('aria-hidden', 'true'); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} }
+$('#prNext').onclick = () => { showSlide(pi + 1); if (ppaused && pi < SL.length - 1) { ppaused = false; $('#prPause').textContent = '⏸ إيقاف'; } };
+$('#prPrev').onclick = () => showSlide(pi - 1);
+$('#prPause').onclick = () => {
+  if (pi === SL.length - 1 && pel >= SEC) { ppaused = false; $('#prPause').textContent = '⏸ إيقاف'; showSlide(0); return; }
+  ppaused = !ppaused; if (!ppaused) pstart = performance.now() - pel; $('#prPause').textContent = ppaused ? '▶ كمّل' : '⏸ إيقاف';
+};
+$('#prClose').onclick = closePres;
+document.addEventListener('keydown', (e) => {
+  if (!document.body.classList.contains('pres')) return;
+  if (e.key === 'Escape') closePres(); else if (e.key === 'ArrowLeft') $('#prNext').click(); else if (e.key === 'ArrowRight') $('#prPrev').click(); else if (e.key === ' ') { e.preventDefault(); $('#prPause').click(); }
+});
+document.addEventListener('click', (e) => { if (e.target.closest('[data-open-pres]')) openPres(); });
+
+buildBars(); setN(); renderCalc(); loop();
+})();
+</script>
+</body>
+</html>
